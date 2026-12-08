@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **14 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.1** (`main`) · **14 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## 小米音乐 (com.miui.player)
 
-**Supported versions:** `4.41.1.22-R`
+**Supported versions:** `4.41.1.23-R`
 
 | Patch | Details |
 |---|---|

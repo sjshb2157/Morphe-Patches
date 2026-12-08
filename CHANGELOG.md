@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0...v1.0.1) (2026-12-08)
+
+### 🚀 Updated App Support
+
+* **小米音乐:** 添加对'4.41.1.23-R'版本支持 ([ae736ce](https://github.com/sjshb57/Morphe-Patches/commit/ae736ce712cbd8b2bee4dcb00ebbdcc5ef24c3ee))
+
 ## 1.0.0 (2026-12-08)
 
 ### ✨ New Features
