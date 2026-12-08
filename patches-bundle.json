@@ -1,7 +1,7 @@
 {
-  "created_at": "",
-  "description": "",
-  "download_url": "",
+  "created_at": "2026-12-08T00:54:04",
+  "description": "## 1.0.0-dev.1 (2026-12-08)\n\n### ✨ New Features\n\n* **小米音乐:** 添加对'4.41.1.22-R'版本的'Hide Ads'支持 ([94709e5](https://github.com/sjshb57/Morphe-Patches/commit/94709e5344738d16a0e402db494adba134d3bbc8))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.0.0-dev.1/patches-1.0.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": ""
+  "version": "1.0.0-dev.1"
 }
