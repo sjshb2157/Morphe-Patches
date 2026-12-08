@@ -1,3 +1,15 @@
+## 1.0.0 (2026-12-08)
+
+### ✨ New Features
+
+* **小米音乐:** 添加对'4.41.1.22-R'版本的'Account Login'支持 ([e8be94a](https://github.com/sjshb57/Morphe-Patches/commit/e8be94a65fc95493b8e82321a3b19df46365313c))
+* **小米音乐:** 添加对'4.41.1.22-R'版本的'Hide Ads'支持 ([94709e5](https://github.com/sjshb57/Morphe-Patches/commit/94709e5344738d16a0e402db494adba134d3bbc8))
+
+### 🔧 Improvements
+
+* **小米音乐:** 使用多美元符号字符串插值 ([9d524d7](https://github.com/sjshb57/Morphe-Patches/commit/9d524d7792d9d5944fa598b164d0871fffddeb32))
+* **小米音乐:** 移除冗余的类型参数 ([e657b37](https://github.com/sjshb57/Morphe-Patches/commit/e657b376929db6fa9570924d6a1cbdbd4453c042))
+
 ## [1.0.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-08)
 
 ### 🔧 Improvements
