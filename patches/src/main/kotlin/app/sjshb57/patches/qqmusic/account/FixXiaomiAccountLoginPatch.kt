@@ -11,7 +11,8 @@ import util.SmaliExtension
 
 private const val ACCOUNT_CHOICE = "Lcom/xiaomi/music/opensdk/account/AccountChoiceFragment;"
 private const val XIAOMI_ACCOUNT = "Lcom/xiaomi/music/account/XiaomiAccount;"
-private const val LOGIN_CALLBACK = "Lcom/xiaomi/music/opensdk/account/MusicAccountManager\$LoginCallback;"
+private const val LOGIN_CALLBACK =
+    $$"Lcom/xiaomi/music/opensdk/account/MusicAccountManager$LoginCallback;"
 
 private object AccountLoginFingerprint : Fingerprint(
     definingClass = "Lcom/xiaomi/music/opensdk/account/MusicAccountManagerImpl;",
