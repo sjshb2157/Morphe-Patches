@@ -1,3 +1,9 @@
+## [1.0.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-08)
+
+### 🔧 Improvements
+
+* **小米音乐:** 移除冗余的类型参数 ([e657b37](https://github.com/sjshb57/Morphe-Patches/commit/e657b376929db6fa9570924d6a1cbdbd4453c042))
+
 ## [1.0.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-08)
 
 ### 🔧 Improvements
