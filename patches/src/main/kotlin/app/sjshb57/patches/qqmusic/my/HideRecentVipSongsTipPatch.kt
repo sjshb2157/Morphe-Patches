@@ -21,7 +21,7 @@ private object RecentVipSongsViewFingerprint : Fingerprint(
     name = "<init>",
     returnType = "V",
     filters = listOf(
-        fieldAccess(definingClass = "Lcom/tencent/qqmusiclite/R\$id;", name = "recent_vip_songs_tips_layout", type = "I", opcode = Opcode.SGET),
+        fieldAccess(definingClass = $$"Lcom/tencent/qqmusiclite/R$id;", name = "recent_vip_songs_tips_layout", type = "I", opcode = Opcode.SGET),
         methodCall(
             definingClass = VIEW_FIND_BY_ID,
             name = "findViewById",

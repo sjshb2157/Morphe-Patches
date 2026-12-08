@@ -31,7 +31,7 @@ internal fun replaceVipCard(
     val context = creation.registerName(init.registerD)
     val lp = creation.registerName(params.registerD)
     val z = creation.registerName(zero)
-    val layoutType = "Landroidx/recyclerview/widget/RecyclerView\$LayoutParams;"
+    val layoutType = $$"Landroidx/recyclerview/widget/RecyclerView$LayoutParams;"
     val replacement = listOf(
         "new-instance $view, Landroid/view/View;",
         "invoke-direct {$view, $context}, Landroid/view/View;-><init>(Landroid/content/Context;)V",
@@ -46,7 +46,7 @@ internal fun replaceVipCard(
         val ins = bindCode[it]
         ins.opcode == Opcode.IGET_OBJECT &&
             ((ins as ReferenceInstruction).reference as FieldReference).let { ref ->
-                ref.definingClass == "Landroidx/recyclerview/widget/RecyclerView\$ViewHolder;" && ref.name == "itemView"
+                ref.definingClass == $$"Landroidx/recyclerview/widget/RecyclerView$ViewHolder;" && ref.name == "itemView"
             }
     }
     check((bindStart until bind).any {

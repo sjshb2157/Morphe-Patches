@@ -41,9 +41,9 @@ val hideHomeVipIconPatch = patch(
         )
         method.addInstructions(
             returnIndex,
-            """
-                sget t0, Lcom/tencent/qqmusiclite/R${'$'}id;->iv_green_vip:I
-                invoke-virtual { $register, t0 }, Landroid/view/View;->findViewById(I)Landroid/view/View;
+            $$"""
+                sget t0, Lcom/tencent/qqmusiclite/R$id;->iv_green_vip:I
+                invoke-virtual { $$register, t0 }, Landroid/view/View;->findViewById(I)Landroid/view/View;
                 move-result-object t0
                 if-eqz t0, :skip_home_vip_icon
                 const/16 t1, 0x8

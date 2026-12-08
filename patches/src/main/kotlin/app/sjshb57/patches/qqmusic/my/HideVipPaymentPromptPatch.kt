@@ -17,7 +17,7 @@ private object VipPaymentPromptFingerprint : Fingerprint(
     name = "<init>",
     returnType = "V",
     filters = listOf(
-        fieldAccess(definingClass = "Lcom/tencent/qqmusiclite/R\$id;", name = "dunning_container", type = "I", opcode = Opcode.SGET),
+        fieldAccess(definingClass = $$"Lcom/tencent/qqmusiclite/R$id;", name = "dunning_container", type = "I", opcode = Opcode.SGET),
         methodCall(
             definingClass = "Landroid/view/View;",
             name = "findViewById",

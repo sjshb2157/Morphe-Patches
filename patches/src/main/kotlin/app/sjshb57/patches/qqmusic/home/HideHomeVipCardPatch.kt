@@ -21,7 +21,7 @@ private object CreateHomeVipCardFingerprint : Fingerprint(
             definingClass = "Landroid/view/View;",
             name = "setLayoutParams",
             returnType = "V",
-            parameters = listOf("Landroid/view/ViewGroup\$LayoutParams;")
+            parameters = listOf($$"Landroid/view/ViewGroup$LayoutParams;")
         )
     )
 )

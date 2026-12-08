@@ -17,7 +17,7 @@ private object MyPageBannerFingerprint : Fingerprint(
     name = "onCreateViewHolder",
     parameters = listOf("Landroid/view/ViewGroup;", "I"),
     filters = listOf(
-        fieldAccess(definingClass = "Lcom/tencent/qqmusiclite/R\$layout;", name = "my_banner_item", type = "I", opcode = Opcode.SGET),
+        fieldAccess(definingClass = $$"Lcom/tencent/qqmusiclite/R$layout;", name = "my_banner_item", type = "I", opcode = Opcode.SGET),
         methodCall(
             definingClass = "Landroid/view/LayoutInflater;",
             name = "inflate",
@@ -43,13 +43,13 @@ val hideMyPageBannerPatch = patch(
         val register = target.method.registerName((target.method.implementation!!.instructions[match.index] as OneRegisterInstruction).registerA)
         target.method.addInstructions(
             match.index + 1,
-            """
+            $$"""
                 const/16 t0, 0x8
-                invoke-virtual { $register, t0 }, Landroid/view/View;->setVisibility(I)V
-                new-instance t0, Landroidx/recyclerview/widget/RecyclerView${'$'}LayoutParams;
+                invoke-virtual { $$register, t0 }, Landroid/view/View;->setVisibility(I)V
+                new-instance t0, Landroidx/recyclerview/widget/RecyclerView$LayoutParams;
                 const/16 t1, 0x0
-                invoke-direct { t0, t1, t1 }, Landroidx/recyclerview/widget/RecyclerView${'$'}LayoutParams;-><init>(II)V
-                invoke-virtual { $register, t0 }, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup${'$'}LayoutParams;)V
+                invoke-direct { t0, t1, t1 }, Landroidx/recyclerview/widget/RecyclerView$LayoutParams;-><init>(II)V
+                invoke-virtual { $$register, t0 }, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
             """
         )
     }

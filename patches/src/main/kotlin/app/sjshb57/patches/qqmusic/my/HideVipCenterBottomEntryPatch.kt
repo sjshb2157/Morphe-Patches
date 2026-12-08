@@ -36,12 +36,12 @@ val hideVipCenterBottomEntryPatch = patch(
 
         target.method.addInstructions(
             match.index + 1,
-            """
+            $$"""
                 move-object/from16 t0, p0
                 iget-object t0, t0, Lcom/tencent/qqmusiclite/ui/MyAssetsView;->loginLayoutViewHolder:Lcom/tencent/qqmusiclite/ui/LoginLayoutViewHolder;
                 invoke-virtual { t0 }, Lcom/tencent/qqmusiclite/ui/LoginLayoutViewHolder;->getRootView()Landroid/view/View;
                 move-result-object t0
-                sget t1, Lcom/tencent/qqmusiclite/R${'$'}id;->vip_center_bottom:I
+                sget t1, Lcom/tencent/qqmusiclite/R$id;->vip_center_bottom:I
                 invoke-virtual { t0, t1 }, Landroid/view/View;->findViewById(I)Landroid/view/View;
                 move-result-object t0
                 if-eqz t0, :skip_vip_center_bottom
