@@ -15,7 +15,7 @@ private object PlayerVipPopupDecisionFingerprint : Fingerprint(
     definingClass = "Lcom/tencent/qqmusiclite/activity/player/MusicPlayerActivity;",
     name = "showDialog",
     returnType = "V",
-    parameters = emptyList<String>(),
+    parameters = emptyList(),
     filters = listOf(
         methodCall(
             definingClass = "Lcom/tencent/qqmusiclite/business/playerpopup/PlayerPageVipPopupRepo;",

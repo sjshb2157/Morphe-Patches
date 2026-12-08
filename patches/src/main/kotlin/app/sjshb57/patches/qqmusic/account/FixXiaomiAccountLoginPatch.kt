@@ -24,14 +24,14 @@ private object AccountChangedFingerprint : Fingerprint(
     definingClass = XIAOMI_ACCOUNT,
     name = "onAccountChanged",
     returnType = "V",
-    parameters = emptyList<String>()
+    parameters = emptyList()
 )
 
 private object MainResumeFingerprint : Fingerprint(
     definingClass = "Lcom/tencent/qqmusiclite/activity/MainActivity;",
     name = "onResume",
     returnType = "V",
-    parameters = emptyList<String>()
+    parameters = emptyList()
 )
 
 @Suppress("unused")

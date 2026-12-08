@@ -24,7 +24,7 @@ private object HeadphoneDialogStartFingerprint : Fingerprint(
     definingClass = HEADPHONE_DIALOG,
     name = "onStart",
     returnType = "V",
-    parameters = emptyList<String>(),
+    parameters = emptyList(),
     filters = listOf(
         methodCall(
             definingClass = "Landroidx/fragment/app/DialogFragment;",
