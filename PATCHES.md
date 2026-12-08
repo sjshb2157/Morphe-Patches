@@ -1,0 +1,27 @@
+# Patches
+
+> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **13 patches** across **1 app** · back to [README](README.md)
+
+---
+
+## 小米音乐 (com.miui.player)
+
+**Supported versions:** `4.41.1.22-R`
+
+| Patch | Details |
+|---|---|
+| **Block Membership Web Pages** | Closes hybrid web pages whose home URL contains vip, including non-promotional membership pages. |
+| **Hide Headphone Promotion Dialog** | Suppresses the Bluetooth headphone promotion dialog. |
+| **Hide Home Ads** | Hides the home page promotional banner card. |
+| **Hide Home Membership Entry** | Hides the green membership entry icon on the home page. |
+| **Hide Home Membership Promotions** | Hides the home page membership promotion card, including its status display. |
+| **Hide Membership Center Bottom Entry** | Hides the bottom membership center entry on the My page. |
+| **Hide Membership Information Text** | Hides the membership information text on the My page. |
+| **Hide Mini Player Promotion Bubbles** | Suppresses promotional and playback-related bubbles handled by the mini player bubble manager. |
+| **Hide My Page Ads** | Hides the promotional banner on the My page. |
+| **Hide Player Membership Promotions** | Suppresses the membership marketing popup in the player. |
+| **Hide Player Progress Bar Ads** | Hides the promotional ad entry on the player progress bar. |
+| **Hide Recent Songs Promotion** | Hides the membership promotion based on recently played VIP songs. |
+| **Hide Subscription Promotions** | Hides membership subscription and renewal prompts on the My page. |
+
+---

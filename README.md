@@ -15,9 +15,11 @@
 ## 补丁列表
 
 <!-- PATCHES_START -->
+> **[v1.0.0-dev.1](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**13 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-补丁列表将在首次发布后自动生成。
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**小米音乐**](PATCHES.md#小米音乐-commiuiplayer) | 13 | `4.41.1.22-R` | [`com.miui.player`](https://play.google.com/store/apps/details?id=com.miui.player) |
 <!-- PATCHES_END -->
 
 ## 本地构建
