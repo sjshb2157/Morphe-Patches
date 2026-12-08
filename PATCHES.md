@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.1** (`main`) · **14 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -24,5 +24,6 @@
 | **Hide Player Progress Bar Ads** | Hides the promotional ad entry on the player progress bar. |
 | **Hide Recent Songs Promotion** | Hides the membership promotion based on recently played VIP songs. |
 | **Hide Subscription Promotions** | Hides membership subscription and renewal prompts on the My page. |
+| **Hide Vocal Accompaniment Badge** | Hides the vocal accompaniment badge in the player. |
 
 ---

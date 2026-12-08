@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.1...v1.1.0) (2026-12-08)
+
+### ✨ New Features
+
+* **小米音乐:** 新增对'4.41.1.23-R'版本的'Hide Vocal'补丁 ([f21758d](https://github.com/sjshb57/Morphe-Patches/commit/f21758d782a7173880927a9583ac9d5f1acbc1f3))
+
 ## [1.0.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0...v1.0.1) (2026-12-08)
 
 ### 🚀 Updated App Support
