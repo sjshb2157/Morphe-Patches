@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **13 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.2** (`dev`) · **14 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -11,6 +11,7 @@
 | Patch | Details |
 |---|---|
 | **Block Membership Web Pages** | Closes hybrid web pages whose home URL contains vip, including non-promotional membership pages. |
+| **Fix Xiaomi Account Login** | Requests system account access when needed. Login remains automatic after authorization. |
 | **Hide Headphone Promotion Dialog** | Suppresses the Bluetooth headphone promotion dialog. |
 | **Hide Home Ads** | Hides the home page promotional banner card. |
 | **Hide Home Membership Entry** | Hides the green membership entry icon on the home page. |

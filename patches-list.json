@@ -1,12 +1,44 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.1",
+  "version": "1.0.0-dev.2",
   "patches": [
     {
       "name": "Block Membership Web Pages",
       "description": "Closes hybrid web pages whose home URL contains vip, including non-promotional membership pages.",
       "default": true,
       "category": "Promotions",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix Xiaomi Account Login",
+      "description": "Requests system account access when needed. Login remains automatic after authorization.",
+      "default": true,
+      "category": "Account",
       "compatiblePackages": [
         {
           "packageName": "com.miui.player",

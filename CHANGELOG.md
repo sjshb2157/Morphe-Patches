@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-08)
+
+### ✨ New Features
+
+* **小米音乐:** 添加对'4.41.1.22-R'版本的'Account Login'支持 ([e8be94a](https://github.com/sjshb57/Morphe-Patches/commit/e8be94a65fc95493b8e82321a3b19df46365313c))
+
 ## 1.0.0-dev.1 (2026-12-08)
 
 ### ✨ New Features
