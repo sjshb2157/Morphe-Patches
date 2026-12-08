@@ -1,5 +1,454 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.0.0",
-  "patches": []
+  "version": "1.0.0-dev.4",
+  "patches": [
+    {
+      "name": "Block Membership Web Pages",
+      "description": "Closes hybrid web pages whose home URL contains vip, including non-promotional membership pages.",
+      "default": true,
+      "category": "Promotions",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix Xiaomi Account Login",
+      "description": "Requests system account access when needed. Login remains automatic after authorization.",
+      "default": true,
+      "category": "Account",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Headphone Promotion Dialog",
+      "description": "Suppresses the Bluetooth headphone promotion dialog.",
+      "default": true,
+      "category": "Promotions",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Home Ads",
+      "description": "Hides the home page promotional banner card.",
+      "default": true,
+      "category": "Home",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Home Membership Entry",
+      "description": "Hides the green membership entry icon on the home page.",
+      "default": true,
+      "category": "Home",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Home Membership Promotions",
+      "description": "Hides the home page membership promotion card, including its status display.",
+      "default": true,
+      "category": "Home",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Membership Center Bottom Entry",
+      "description": "Hides the bottom membership center entry on the My page.",
+      "default": true,
+      "category": "My page",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Membership Information Text",
+      "description": "Hides the membership information text on the My page.",
+      "default": true,
+      "category": "My page",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Mini Player Promotion Bubbles",
+      "description": "Suppresses promotional and playback-related bubbles handled by the mini player bubble manager.",
+      "default": true,
+      "category": "Promotions",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide My Page Ads",
+      "description": "Hides the promotional banner on the My page.",
+      "default": true,
+      "category": "My page",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Player Membership Promotions",
+      "description": "Suppresses the membership marketing popup in the player.",
+      "default": true,
+      "category": "Player",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Player Progress Bar Ads",
+      "description": "Hides the promotional ad entry on the player progress bar.",
+      "default": true,
+      "category": "Player",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Recent Songs Promotion",
+      "description": "Hides the membership promotion based on recently played VIP songs.",
+      "default": true,
+      "category": "My page",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Subscription Promotions",
+      "description": "Hides membership subscription and renewal prompts on the My page.",
+      "default": true,
+      "category": "My page",
+      "compatiblePackages": [
+        {
+          "packageName": "com.miui.player",
+          "name": "小米音乐",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.41.1.22-R",
+              "versionCodes": {
+                "ARM64_V8A": 4410122,
+                "ARMEABI_V7A": 4410122,
+                "X86_64": 4410122,
+                "X86": 4410122
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
 }
