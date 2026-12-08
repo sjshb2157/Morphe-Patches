@@ -1,3 +1,9 @@
+## [1.0.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-08)
+
+### 🔧 Improvements
+
+* **小米音乐:** 使用多美元符号字符串插值 ([9d524d7](https://github.com/sjshb57/Morphe-Patches/commit/9d524d7792d9d5944fa598b164d0871fffddeb32))
+
 ## [1.0.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-08)
 
 ### ✨ New Features
