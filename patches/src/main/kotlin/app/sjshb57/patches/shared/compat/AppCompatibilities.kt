@@ -10,7 +10,7 @@ internal object AppCompatibilities {
         packageName = "com.miui.player",
         apkFileType = ApkFileType.APK,
         targets = listOf(
-            AppTarget(version = "4.41.1.22-R", versionCode = 4410122),
+            AppTarget(version = "4.41.1.23-R", versionCode = 4410123),
         ),
     )
 }
