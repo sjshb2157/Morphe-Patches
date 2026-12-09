@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0-dev.1",
+  "version": "1.3.0-dev.2",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -56,6 +56,38 @@
                 "ARMEABI_V7A": 4410123,
                 "X86_64": 4410123,
                 "X86": 4410123
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clone App",
+      "description": "Changes the installation package, matching DEX strings, and required manifest identifiers.",
+      "default": false,
+      "category": "Misc",
+      "compatiblePackages": [
+        {
+          "packageName": "com.weico.international",
+          "name": "微博国际版",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 7000,
+                "ARMEABI_V7A": 7000,
+                "X86_64": 7000,
+                "X86": 7000
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1087,6 +1119,38 @@
             }
           ]
         },
+        {
+          "packageName": "com.weico.international",
+          "name": "微博国际版",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 7000,
+                "ARMEABI_V7A": 7000,
+                "X86_64": 7000,
+                "X86": 7000
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Rename App",
+      "description": "Replaces Weibo Lite branding in string resources with Weibo.",
+      "default": true,
+      "category": "Misc",
+      "compatiblePackages": [
         {
           "packageName": "com.weico.international",
           "name": "微博国际版",

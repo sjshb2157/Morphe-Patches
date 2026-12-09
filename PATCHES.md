@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.0-dev.1** (`dev`) · **34 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0-dev.2** (`dev`) · **36 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -36,6 +36,7 @@
 
 | Patch | Details |
 |---|---|
+| **Clone App** | Changes the installation package, matching DEX strings, and required manifest identifiers. |
 | **Default Home Tab** | Opens the Recommendations tab by default when available. |
 | **Hide Detail AI Icon** | Hides the AI icon on the post detail page. |
 | **Hide Discovery Banner** | Replaces the discovery banner with a zero-height view. |
@@ -53,5 +54,6 @@
 | **Hide Settings Promotions** | Hides Recommend to friends and Rate us from the settings page. |
 | **Hide VIP Settings** | Filters the VIP-exclusive settings entry from the profile list. |
 | **Remove Unused Languages** | Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations. |
+| **Rename App** | Replaces Weibo Lite branding in string resources with Weibo. |
 
 ---
