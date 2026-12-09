@@ -1,6 +1,24 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.4.0** (`main`) · **50 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.1** (`dev`) · **59 patches** across **4 apps** · back to [README](README.md)
+
+---
+
+## Battery Guru (com.paget96.batteryguru)
+
+**Supported versions:** `2.5.1.3`
+
+| Patch | Details |
+|---|---|
+| **Clean Manifest** | Removes selected advertising, telemetry, billing and CrashGuard declarations. May affect purchases and integrations. |
+| **Disable Ad Consent** | Disables the UMP advertising consent processing entry points. |
+| **Disable Ads** | Disables selected RTB ad loading entry points and the Google Play services availability check. |
+| **Disable Analytics** | Disables Firebase Analytics collection and selected analytics initialization and reporting methods. |
+| **Disable Crash Reporting** | Disables Firebase Crashlytics automatic collection and explicit exception reporting. |
+| **Disable CrashGuard** | Disables CrashGuard native library loading, native calls and startup, and removes its native library. |
+| **Disable Update Check** | Disables the in-app update check and download prompt. |
+| **Hide Premium Icon** | Hides the Premium icon without changing subscription status or click actions. |
+| **Unlock Premium** | Changes local subscription plan flags and subscription state. |
 
 ---
 

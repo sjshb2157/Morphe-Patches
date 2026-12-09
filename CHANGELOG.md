@@ -1,3 +1,9 @@
+## [1.5.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-09)
+
+### ✨ New Features
+
+* **Battery Guru:** 新增对'2.5.1.3'版本的补丁支持 ([40fad48](https://github.com/sjshb57/Morphe-Patches/commit/40fad48ec5185de6b98ec403921cb9e6dfd682e1))
+
 ## [1.4.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.1...v1.4.0) (2026-12-09)
 
 ### ✨ New Features
