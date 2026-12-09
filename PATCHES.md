@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.0-dev.2** (`dev`) · **36 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0-dev.2** (`dev`) · **37 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -38,6 +38,7 @@
 |---|---|
 | **Clone App** | Changes the installation package, matching DEX strings, and required manifest identifiers. |
 | **Default Home Tab** | Opens the Recommendations tab by default when available. |
+| **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
 | **Hide Detail AI Icon** | Hides the AI icon on the post detail page. |
 | **Hide Discovery Banner** | Replaces the discovery banner with a zero-height view. |
 | **Hide Discovery VIP Lite Icon** | Hides the VIP Lite icon on the discovery page. |

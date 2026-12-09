@@ -4,6 +4,16 @@
 
 * **微博国际版:** 新增对'7.0.0'版本的'Clone App'和'Rename App'补丁 ([c1aad4d](https://github.com/sjshb57/Morphe-Patches/commit/c1aad4dc6fdf68bc5970fe1fb68cd77e3df20da7))
 
+### 🐛 Bug Fixes
+
+* **微博国际版:** 修复签名校验导致的兼容性问题 ([a4700d2](https://github.com/sjshb57/Morphe-Patches/commit/a4700d2b52c93f7f8a62222f32065f9d5b8e04d9))
+
+## [1.3.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-09)
+
+### ✨ New Features
+
+* **微博国际版:** 新增对'7.0.0'版本的'Clone App'和'Rename App'补丁 ([c1aad4d](https://github.com/sjshb57/Morphe-Patches/commit/c1aad4dc6fdf68bc5970fe1fb68cd77e3df20da7))
+
 ## [1.3.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.2.2-dev.1...v1.3.0-dev.1) (2026-12-09)
 
 ### ✨ New Features

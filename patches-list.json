@@ -131,6 +131,38 @@
       "options": []
     },
     {
+      "name": "Fix Signature Compatibility",
+      "description": "Uses the original APK certificate for local signature queries after re-signing.",
+      "default": true,
+      "category": "Misc",
+      "compatiblePackages": [
+        {
+          "packageName": "com.weico.international",
+          "name": "微博国际版",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 7000,
+                "ARMEABI_V7A": 7000,
+                "X86_64": 7000,
+                "X86": 7000
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Fix Xiaomi Account Login",
       "description": "Requests system account access when needed. Login remains automatic after authorization.",
       "default": true,
