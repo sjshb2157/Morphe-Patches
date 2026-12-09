@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0-dev.2** (`dev`) · **60 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.3** (`dev`) · **61 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -19,6 +19,7 @@
 | **Disable CrashGuard** | Disables CrashGuard native library loading, native calls and startup, and removes its native library. |
 | **Disable Update Check** | Disables the in-app update check and download prompt. |
 | **Hide Premium Icon** | Hides the Premium icon without changing subscription status or click actions. |
+| **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |
 | **Unlock Premium** | Changes local subscription plan flags and subscription state. |
 
 ---
@@ -37,7 +38,7 @@
 | **Hide Bottom Navigation Items** | Hides the selected cloud and membership tabs from the bottom navigation bar.<br><sub>Options: Hide cloud tab, Hide premium tab</sub> |
 | **Hide Membership Promotions** | Hides membership upgrade controls on the account page. |
 | **Remove Split Resources** | Removes splits0.xml and split and distribution stamp metadata. |
-| **Remove Unused Languages** | Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations. |
+| **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |
 | **Remove pairip protection** | Removes Pairip classes and unused constant holder, and restores the original Application. |
 
 ---
@@ -64,7 +65,7 @@
 | **Hide Recent Songs Promotion** | Hides the membership promotion based on recently played VIP songs. |
 | **Hide Subscription Promotions** | Hides membership subscription and renewal prompts on the My page. |
 | **Hide Vocal Accompaniment Badge** | Hides the vocal accompaniment badge in the player. |
-| **Remove Unused Languages** | Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations. |
+| **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |
 
 ---
 
@@ -95,7 +96,7 @@
 | **Hide Search Hot Icons** | Hides icons next to hot search entries. |
 | **Hide Settings Promotions** | Hides Recommend to friends and Rate us from the settings page. |
 | **Hide VIP Settings** | Filters the VIP-exclusive settings entry from the profile list. |
-| **Remove Unused Languages** | Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations. |
+| **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |
 | **Rename App** | Replaces Weibo Lite branding in string resources with Weibo. |
 
 ---

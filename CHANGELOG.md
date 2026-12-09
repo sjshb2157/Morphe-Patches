@@ -1,3 +1,9 @@
+## [1.5.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* 完善简繁中文语言资源保留规则 ([6dd2451](https://github.com/sjshb57/Morphe-Patches/commit/6dd2451b6407eaeae8f36a463a1b816567215823))
+
 ## [1.5.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-09)
 
 ### 🔧 Improvements
