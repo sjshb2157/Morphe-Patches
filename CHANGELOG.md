@@ -1,3 +1,9 @@
+## [1.3.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.0...v1.3.1-dev.1) (2026-12-09)
+
+### 🔧 Improvements
+
+* 重命名清理语言条目补丁 ([830cdfb](https://github.com/sjshb57/Morphe-Patches/commit/830cdfba5f98d0caa7a8b88812e3305d02c027ab))
+
 ## [1.3.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.2.1...v1.3.0) (2026-12-09)
 
 ### ✨ New Features
