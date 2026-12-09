@@ -15,13 +15,14 @@
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.4.0](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.4.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**50 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.5.0-dev.3](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.5.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**61 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Neat Reader**](PATCHES.md#neat-reader-comgzhineatreaderr2main) | 10 | `8.3.5` | [`com.gzhi.neatreader.r2.main`](https://play.google.com/store/apps/details?id=com.gzhi.neatreader.r2.main) |
-| 2 | [**小米音乐**](PATCHES.md#小米音乐-commiuiplayer) | 17 | `4.41.1.23-R` | [`com.miui.player`](https://play.google.com/store/apps/details?id=com.miui.player) |
-| 3 | [**微博国际版**](PATCHES.md#微博国际版-comweicointernational) | 23 | `7.0.0` | [`com.weico.international`](https://play.google.com/store/apps/details?id=com.weico.international) |
+| 1 | [**Battery Guru**](PATCHES.md#battery-guru-compaget96batteryguru) | 11 | `2.5.1.3` | [`com.paget96.batteryguru`](https://play.google.com/store/apps/details?id=com.paget96.batteryguru) |
+| 2 | [**Neat Reader**](PATCHES.md#neat-reader-comgzhineatreaderr2main) | 10 | `8.3.5` | [`com.gzhi.neatreader.r2.main`](https://play.google.com/store/apps/details?id=com.gzhi.neatreader.r2.main) |
+| 3 | [**小米音乐**](PATCHES.md#小米音乐-commiuiplayer) | 17 | `4.41.1.23-R` | [`com.miui.player`](https://play.google.com/store/apps/details?id=com.miui.player) |
+| 4 | [**微博国际版**](PATCHES.md#微博国际版-comweicointernational) | 23 | `7.0.0` | [`com.weico.international`](https://play.google.com/store/apps/details?id=com.weico.international) |
 <!-- PATCHES_END -->
 
 ## 本地构建

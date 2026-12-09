@@ -1,3 +1,21 @@
+## [1.5.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* 完善简繁中文语言资源保留规则 ([6dd2451](https://github.com/sjshb57/Morphe-Patches/commit/6dd2451b6407eaeae8f36a463a1b816567215823))
+
+## [1.5.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-09)
+
+### 🔧 Improvements
+
+* 扩展 APK 辅助文件清理范围 ([0971b0b](https://github.com/sjshb57/Morphe-Patches/commit/0971b0bdee977a56c28fa95339d59f7696384767))
+
+## [1.5.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-09)
+
+### ✨ New Features
+
+* **Battery Guru:** 新增对'2.5.1.3'版本的补丁支持 ([40fad48](https://github.com/sjshb57/Morphe-Patches/commit/40fad48ec5185de6b98ec403921cb9e6dfd682e1))
+
 ## [1.4.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.1...v1.4.0) (2026-12-09)
 
 ### ✨ New Features

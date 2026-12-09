@@ -31,4 +31,13 @@ internal object AppCompatibilities {
             AppTarget(version = "8.3.5", versionCode = 222),
         ),
     )
+
+    val BATTERY_GURU = Compatibility(
+        name = "Battery Guru",
+        packageName = "com.paget96.batteryguru",
+        apkFileType = ApkFileType.APK,
+        targets = listOf(
+            AppTarget(version = "2.5.1.3", versionCode = 750),
+        ),
+    )
 }
