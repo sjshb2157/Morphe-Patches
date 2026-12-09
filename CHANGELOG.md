@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.2.0...v1.2.1) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* 修正README文档内容 ([0280f37](https://github.com/sjshb57/Morphe-Patches/commit/0280f37b929e5219216286bad1bbd1ba326d5205))
+
 ## [1.2.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.1.0...v1.2.0) (2026-12-09)
 
 ### ✨ New Features
