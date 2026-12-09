@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.1.0...v1.2.0) (2026-12-09)
+
+### ✨ New Features
+
+* **小米音乐:** 新增对'4.41.1.23-R'版本的'Cleanup'补丁 ([4d7b053](https://github.com/sjshb57/Morphe-Patches/commit/4d7b0534430ae56ba230a4276d09cfde41c1ef5c))
+
 ## [1.2.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-08)
 
 ### ✨ New Features
