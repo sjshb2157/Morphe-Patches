@@ -1,3 +1,9 @@
+## [1.2.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.2.1...v1.2.2-dev.1) (2026-12-09)
+
+### 🔧 Improvements
+
+* **小米音乐:** 整合重复的会员控件隐藏逻辑 ([dc37d07](https://github.com/sjshb57/Morphe-Patches/commit/dc37d07b6675bffa9c5c557a5c83806c79881555))
+
 ## [1.2.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.2.0...v1.2.1) (2026-12-09)
 
 ### 🐛 Bug Fixes
