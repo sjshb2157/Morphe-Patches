@@ -11,30 +11,43 @@ val cleanApkFilesPatch = patch(
     description = "Removes selected auxiliary files from the APK root. May affect some features.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU)
     category("Cleanup")
 
     finalize {
         val entries = listApkEntries().toSet()
         listOf(
             "account.proto",
+            "ads-mobile-sdk.properties",
+            "age-signals.properties",
             "agconnect-core.properties",
             "androidsupportmultidexversion.txt",
+            "billing-ktx.properties",
             "billing.properties",
             "client_analytics.proto",
+            "core-common.properties",
+            "cronet-api.properties",
+            "cronet-common.properties",
+            "cronet-fallback.properties",
+            "cronet-shared.properties",
+            "cronet.properties",
             "DebugProbesKt.bin",
             "firebase-analytics.properties",
             "firebase-encoders-proto.properties",
             "firebase-encoders.properties",
             "firebase-measurement-connector.properties",
             "googleid.properties",
+            "hsdp.properties",
+            "httpengine-native-provider.properties",
             "kotlin-tooling-metadata.json",
             "play-services-ads-identifier.properties",
+            "play-services-appset.properties",
             "play-services-auth-api-phone.properties",
             "play-services-auth-base.properties",
             "play-services-auth.properties",
             "play-services-base.properties",
             "play-services-basement.properties",
+            "play-services-cronet.properties",
             "play-services-fido.properties",
             "play-services-location.properties",
             "play-services-measurement-api.properties",
@@ -48,6 +61,7 @@ val cleanApkFilesPatch = patch(
             "play-services-tasks.properties",
             "play-services-wearable.properties",
             "stamp-cert-sha256",
+            "user-messaging-platform.properties",
         ).filter { it in entries }.forEach { deleteResource(it) }
     }
 }
