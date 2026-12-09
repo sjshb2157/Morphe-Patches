@@ -11,7 +11,7 @@ val cleanApkFilesPatch = patch(
     description = "Removes selected auxiliary files from the APK root. May affect some features.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER)
     category("Cleanup")
 
     finalize {

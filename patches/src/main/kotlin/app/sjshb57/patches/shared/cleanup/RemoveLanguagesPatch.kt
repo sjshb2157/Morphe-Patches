@@ -12,12 +12,12 @@ private val localePattern = Regex(
 private val keptLocales = setOf("zh", "zh-rCN", "zh-rTW", "b+zh", "b+zh+CN", "b+zh+TW")
 
 @Suppress("unused")
-val removeUnusedLanguagesPatch = patch(
+val removeLanguagesPatch = patch(
     name = "Remove Unused Languages",
     description = "Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER)
     category("Cleanup")
 
     finalize {

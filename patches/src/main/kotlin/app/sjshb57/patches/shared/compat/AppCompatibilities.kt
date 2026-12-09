@@ -22,4 +22,13 @@ internal object AppCompatibilities {
             AppTarget(version = "7.0.0", versionCode = 7000),
         ),
     )
+
+    val NEAT_READER = Compatibility(
+        name = "Neat Reader",
+        packageName = "com.gzhi.neatreader.r2.main",
+        apkFileType = ApkFileType.APKS,
+        targets = listOf(
+            AppTarget(version = "8.3.5", versionCode = 222),
+        ),
+    )
 }
