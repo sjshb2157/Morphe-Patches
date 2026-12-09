@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.0-dev.2** (`dev`) · **37 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0-dev.2** (`dev`) · **38 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -36,6 +36,7 @@
 
 | Patch | Details |
 |---|---|
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clone App** | Changes the installation package, matching DEX strings, and required manifest identifiers. |
 | **Default Home Tab** | Opens the Recommendations tab by default when available. |
 | **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |

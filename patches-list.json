@@ -67,6 +67,38 @@
       "options": []
     },
     {
+      "name": "Clean APK Files",
+      "description": "Removes selected auxiliary files from the APK root. May affect some features.",
+      "default": true,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.weico.international",
+          "name": "微博国际版",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 7000,
+                "ARMEABI_V7A": 7000,
+                "X86_64": 7000,
+                "X86": 7000
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Clone App",
       "description": "Changes the installation package, matching DEX strings, and required manifest identifiers.",
       "default": false,
@@ -1063,38 +1095,6 @@
       "description": "Hides the vocal accompaniment badge in the player.",
       "default": true,
       "category": "Player",
-      "compatiblePackages": [
-        {
-          "packageName": "com.miui.player",
-          "name": "小米音乐",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "4.41.1.23-R",
-              "versionCodes": {
-                "ARM64_V8A": 4410123,
-                "ARMEABI_V7A": 4410123,
-                "X86_64": 4410123,
-                "X86": 4410123
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Remove Unused Languages",
-      "description": "Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations.",
-      "default": true,
-      "category": "Cleanup",
       "compatiblePackages": [
         {
           "packageName": "com.miui.player",
