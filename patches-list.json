@@ -62,16 +62,7 @@
               "description": null
             }
           ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Clean APK Files",
-      "description": "Removes selected auxiliary files from the APK root. May affect some features.",
-      "default": true,
-      "category": "Cleanup",
-      "compatiblePackages": [
+        },
         {
           "packageName": "com.weico.international",
           "name": "微博国际版",

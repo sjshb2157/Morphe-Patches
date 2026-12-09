@@ -3,6 +3,13 @@
 ### 🔧 Improvements
 
 * 更新'morphe-patcher'依赖为'2.9.0-dev.6'版本 ([8ff13f8](https://github.com/sjshb57/Morphe-Patches/commit/8ff13f80066c356d77b2ad495c7f5cdaf49053de))
+* 迁移清理APK文件补丁到共享包内 ([c07c11c](https://github.com/sjshb57/Morphe-Patches/commit/c07c11c37e7328e6be3dd65553fe6950a8e4470d))
+
+## [1.3.1-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.1-dev.1...v1.3.1-dev.2) (2026-12-09)
+
+### 🔧 Improvements
+
+* 更新'morphe-patcher'依赖为'2.9.0-dev.6'版本 ([8ff13f8](https://github.com/sjshb57/Morphe-Patches/commit/8ff13f80066c356d77b2ad495c7f5cdaf49053de))
 
 ## [1.3.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.0...v1.3.1-dev.1) (2026-12-09)
 
