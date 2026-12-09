@@ -1,3 +1,9 @@
+## [1.3.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.1...v1.3.2-dev.1) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **微博国际版:** 修复图片预览返回后无法滑动的问题 ([232a074](https://github.com/sjshb57/Morphe-Patches/commit/232a0742933bcf729d0ab950626118fb0e3bd186))
+
 ## [1.3.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.0...v1.3.1) (2026-12-09)
 
 ### 🔧 Improvements

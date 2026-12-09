@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.1** (`main`) · **38 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.2-dev.1** (`dev`) · **39 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -39,6 +39,7 @@
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clone App** | Changes the installation package, matching DEX strings, and required manifest identifiers. |
 | **Default Home Tab** | Opens the Recommendations tab by default when available. |
+| **Fix Image Viewer Back** | Finishes the transparent image viewer activity when its dialog is canceled by the system. |
 | **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
 | **Hide Detail AI Icon** | Hides the AI icon on the post detail page. |
 | **Hide Discovery Banner** | Replaces the discovery banner with a zero-height view. |
