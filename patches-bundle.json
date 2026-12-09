@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-09T12:32:19",
-  "description": "## [1.5.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-09)\n\n### 🔧 Improvements\n\n* 扩展 APK 辅助文件清理范围 ([0971b0b](https://github.com/sjshb57/Morphe-Patches/commit/0971b0bdee977a56c28fa95339d59f7696384767))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.5.0-dev.2/patches-1.5.0-dev.2.mpp",
+  "created_at": "2026-12-09T12:36:33",
+  "description": "## [1.5.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-09)\n\n### 🐛 Bug Fixes\n\n* 完善简繁中文语言资源保留规则 ([6dd2451](https://github.com/sjshb57/Morphe-Patches/commit/6dd2451b6407eaeae8f36a463a1b816567215823))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.5.0-dev.3/patches-1.5.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.2"
+  "version": "1.5.0-dev.3"
 }
