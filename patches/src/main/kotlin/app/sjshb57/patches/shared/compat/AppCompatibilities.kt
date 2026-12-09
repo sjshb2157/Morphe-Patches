@@ -13,4 +13,13 @@ internal object AppCompatibilities {
             AppTarget(version = "4.41.1.23-R", versionCode = 4410123),
         ),
     )
+
+    val WEIBO_INTL = Compatibility(
+        name = "微博国际版",
+        packageName = "com.weico.international",
+        apkFileType = ApkFileType.APK,
+        targets = listOf(
+            AppTarget(version = "7.0.0", versionCode = 7000),
+        ),
+    )
 }

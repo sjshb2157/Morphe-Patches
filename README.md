@@ -15,11 +15,12 @@
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.2.1](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.2.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**17 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.3.0-dev.2](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.3.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**38 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**小米音乐**](PATCHES.md#小米音乐-commiuiplayer) | 17 | `4.41.1.23-R` | [`com.miui.player`](https://play.google.com/store/apps/details?id=com.miui.player) |
+| 2 | [**微博国际版**](PATCHES.md#微博国际版-comweicointernational) | 21 | `7.0.0` | [`com.weico.international`](https://play.google.com/store/apps/details?id=com.weico.international) |
 <!-- PATCHES_END -->
 
 ## 本地构建

@@ -1,4 +1,4 @@
-package app.sjshb57.patches.qqmusic.cleanup
+package app.sjshb57.patches.shared.cleanup
 
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.listDecodableFiles
@@ -17,14 +17,14 @@ val removeUnusedLanguagesPatch = patch(
     description = "Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL)
     category("Cleanup")
 
     finalize {
         listDecodableFiles("res/values*").forEach { path ->
             val directory = path.substringAfter('/').substringBefore('/')
             val locale = localePattern.find(directory)?.groupValues?.get(1) ?: return@forEach
-            // car 是车载界面限定符，不是语言。
+            // car 是车载界面限定符，不是语言
             if (locale != "car" && locale !in keptLocales) deleteResource(path)
         }
     }
