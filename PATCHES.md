@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0-dev.1** (`dev`) · **17 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -11,6 +11,7 @@
 | Patch | Details |
 |---|---|
 | **Block Membership Web Pages** | Closes hybrid web pages whose home URL contains vip, including non-promotional membership pages. |
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Fix Xiaomi Account Login** | Requests system account access when needed. Login remains automatic after authorization. |
 | **Hide Headphone Promotion Dialog** | Suppresses the Bluetooth headphone promotion dialog. |
 | **Hide Home Ads** | Hides the home page promotional banner card. |
@@ -25,5 +26,6 @@
 | **Hide Recent Songs Promotion** | Hides the membership promotion based on recently played VIP songs. |
 | **Hide Subscription Promotions** | Hides membership subscription and renewal prompts on the My page. |
 | **Hide Vocal Accompaniment Badge** | Hides the vocal accompaniment badge in the player. |
+| **Remove Unused Languages** | Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations. |
 
 ---
