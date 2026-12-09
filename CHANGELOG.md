@@ -1,3 +1,27 @@
+## [1.4.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-09)
+
+### 🔧 Improvements
+
+* 扩展 APK 辅助文件清理范围 ([b4fb202](https://github.com/sjshb57/Morphe-Patches/commit/b4fb202adc8702a5061d48e41851825c5d2aed2a))
+
+## [1.4.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-09)
+
+### ✨ New Features
+
+* **Neat Reader:** 新增对'8.3.5'版本的补丁支持 ([ba0fb98](https://github.com/sjshb57/Morphe-Patches/commit/ba0fb98d6c19d4052d83e70276033ab6a776de55))
+
+## [1.4.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.2-dev.1...v1.4.0-dev.1) (2026-12-09)
+
+### ✨ New Features
+
+* **微博国际版:** 新增隐藏评论区'荐读'补丁 ([9dc5fb3](https://github.com/sjshb57/Morphe-Patches/commit/9dc5fb33b290307d21a0ed9410c9f1f620cae78c))
+
+## [1.3.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.1...v1.3.2-dev.1) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **微博国际版:** 修复图片预览返回后无法滑动的问题 ([232a074](https://github.com/sjshb57/Morphe-Patches/commit/232a0742933bcf729d0ab950626118fb0e3bd186))
+
 ## [1.3.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.0...v1.3.1) (2026-12-09)
 
 ### 🔧 Improvements

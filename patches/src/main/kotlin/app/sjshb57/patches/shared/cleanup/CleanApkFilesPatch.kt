@@ -11,7 +11,7 @@ val cleanApkFilesPatch = patch(
     description = "Removes selected auxiliary files from the APK root. May affect some features.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER)
     category("Cleanup")
 
     finalize {
@@ -27,10 +27,15 @@ val cleanApkFilesPatch = patch(
             "firebase-encoders-proto.properties",
             "firebase-encoders.properties",
             "firebase-measurement-connector.properties",
+            "googleid.properties",
             "kotlin-tooling-metadata.json",
             "play-services-ads-identifier.properties",
+            "play-services-auth-api-phone.properties",
+            "play-services-auth-base.properties",
+            "play-services-auth.properties",
             "play-services-base.properties",
             "play-services-basement.properties",
+            "play-services-fido.properties",
             "play-services-location.properties",
             "play-services-measurement-api.properties",
             "play-services-measurement-base.properties",
