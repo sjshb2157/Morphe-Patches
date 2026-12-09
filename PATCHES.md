@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.2-dev.1** (`dev`) · **17 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0-dev.1** (`dev`) · **34 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -26,6 +26,32 @@
 | **Hide Recent Songs Promotion** | Hides the membership promotion based on recently played VIP songs. |
 | **Hide Subscription Promotions** | Hides membership subscription and renewal prompts on the My page. |
 | **Hide Vocal Accompaniment Badge** | Hides the vocal accompaniment badge in the player. |
+| **Remove Unused Languages** | Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations. |
+
+---
+
+## 微博国际版 (com.weico.international)
+
+**Supported versions:** `7.0.0`
+
+| Patch | Details |
+|---|---|
+| **Default Home Tab** | Opens the Recommendations tab by default when available. |
+| **Hide Detail AI Icon** | Hides the AI icon on the post detail page. |
+| **Hide Discovery Banner** | Replaces the discovery banner with a zero-height view. |
+| **Hide Discovery VIP Lite Icon** | Hides the VIP Lite icon on the discovery page. |
+| **Hide Feed VIP Icon** | Hides VIP icons in feeds without changing membership state. |
+| **Hide First Discovery Entry** | Hides the first entry in the discovery shortcuts. |
+| **Hide Message Help Menu** | Hides the help menu on the messages page. |
+| **Hide Profile Badge** | Hides the profile tab badge. |
+| **Hide Profile Item Indicators** | Hides right-side text and notification badges in profile items. |
+| **Hide Profile Menu Items** | Hides Customer service and Set home background from the profile page. |
+| **Hide Profile VIP Card** | Hides the VIP promotion card on the profile page. |
+| **Hide Profile VIP Icon** | Hides the VIP icon in the profile header. |
+| **Hide Search Audio** | Hides the hot audio promotion on discovery and search pages. |
+| **Hide Search Hot Icons** | Hides icons next to hot search entries. |
+| **Hide Settings Promotions** | Hides Recommend to friends and Rate us from the settings page. |
+| **Hide VIP Settings** | Filters the VIP-exclusive settings entry from the profile list. |
 | **Remove Unused Languages** | Keeps default resources and Chinese (zh, zh-CN, zh-TW) values, removing other translations. |
 
 ---

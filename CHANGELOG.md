@@ -1,3 +1,9 @@
+## [1.3.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.2.2-dev.1...v1.3.0-dev.1) (2026-12-09)
+
+### ✨ New Features
+
+* **微博国际版:** 添加对'7.0.0'版本的界面精简补丁 ([91ca39a](https://github.com/sjshb57/Morphe-Patches/commit/91ca39a9aae8f2bca23e9bcfc17042cf5da31473))
+
 ## [1.2.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.2.1...v1.2.2-dev.1) (2026-12-09)
 
 ### 🔧 Improvements
