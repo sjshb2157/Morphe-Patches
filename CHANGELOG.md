@@ -1,3 +1,9 @@
+## [1.4.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.2-dev.1...v1.4.0-dev.1) (2026-12-09)
+
+### ✨ New Features
+
+* **微博国际版:** 新增隐藏评论区'荐读'补丁 ([9dc5fb3](https://github.com/sjshb57/Morphe-Patches/commit/9dc5fb33b290307d21a0ed9410c9f1f620cae78c))
+
 ## [1.3.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.1...v1.3.2-dev.1) (2026-12-09)
 
 ### 🐛 Bug Fixes
