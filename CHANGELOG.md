@@ -1,3 +1,9 @@
+## [1.4.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-09)
+
+### ✨ New Features
+
+* **Neat Reader:** 新增对'8.3.5'版本的补丁支持 ([ba0fb98](https://github.com/sjshb57/Morphe-Patches/commit/ba0fb98d6c19d4052d83e70276033ab6a776de55))
+
 ## [1.4.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.3.2-dev.1...v1.4.0-dev.1) (2026-12-09)
 
 ### ✨ New Features
