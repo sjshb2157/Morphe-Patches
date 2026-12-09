@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0-dev.1** (`dev`) · **59 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.2** (`dev`) · **60 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Patch | Details |
 |---|---|
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Manifest** | Removes selected advertising, telemetry, billing and CrashGuard declarations. May affect purchases and integrations. |
 | **Disable Ad Consent** | Disables the UMP advertising consent processing entry points. |
 | **Disable Ads** | Disables selected RTB ad loading entry points and the Google Play services availability check. |

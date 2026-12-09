@@ -1,3 +1,9 @@
+## [1.5.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-09)
+
+### 🔧 Improvements
+
+* 扩展 APK 辅助文件清理范围 ([0971b0b](https://github.com/sjshb57/Morphe-Patches/commit/0971b0bdee977a56c28fa95339d59f7696384767))
+
 ## [1.5.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-09)
 
 ### ✨ New Features
