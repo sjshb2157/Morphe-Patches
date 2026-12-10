@@ -1,10 +1,14 @@
-package app.sjshb57.patches.pixelstudio.cleanup
+package app.sjshb57.patches.pixelstudio.ads
 
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.removeClasses
+import app.sjshb57.patches.pixelstudio.disablesdk.disableAppCenterPatch
+import app.sjshb57.patches.pixelstudio.disablesdk.disableIronSourcePatch
+import app.sjshb57.patches.pixelstudio.disablesdk.disableMetricaPatch
+import app.sjshb57.patches.pixelstudio.disablesdk.disableUnityAdsPatch
 import app.sjshb57.patches.shared.cleanup.cleanPixelStudioManifestPatch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import util.SmaliExtension
@@ -56,8 +60,8 @@ val removeSdkPatch = patch(
     default = true,
 ) {
     compatibleWith(AppCompatibilities.PIXEL_STUDIO)
-    category("Cleanup")
-    dependsOn(cleanPixelStudioManifestPatch, ironSourceCompatibilityPatch, appCenterCompatibilityPatch, metricaCompatibilityPatch, unityAdsCompatibilityPatch)
+    category("Ads")
+    dependsOn(cleanPixelStudioManifestPatch, disableIronSourcePatch, disableAppCenterPatch, disableMetricaPatch, disableUnityAdsPatch)
     extendWith {
         SmaliExtension.compile("extensions/pixelstudio/UnsafeAtomicHelper.smali")
     }

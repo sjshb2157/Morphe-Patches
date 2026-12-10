@@ -1,17 +1,17 @@
-package app.sjshb57.patches.pixelstudio.cleanup
+package app.sjshb57.patches.pixelstudio.disablesdk
 
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.pixelstudio.patchNativeInstruction
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val ironSourceCompatibilityPatch = patch(
+val disableIronSourcePatch = patch(
     name = "Disable IronSource",
     description = "Disables selected IronSource calls to prevent errors when opening the About page.",
     default = true,
 ) {
     compatibleWith(AppCompatibilities.PIXEL_STUDIO)
-    category("Cleanup")
+    category("Disable SDKs")
     execute {
         patchNativeInstruction(
             offsets = listOf(0x171D1D0L, 0x171D230L),

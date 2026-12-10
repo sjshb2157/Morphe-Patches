@@ -1,17 +1,17 @@
-package app.sjshb57.patches.pixelstudio.cleanup
+package app.sjshb57.patches.pixelstudio.disablesdk
 
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.pixelstudio.patchNativeInstruction
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val appCenterCompatibilityPatch = patch(
+val disableAppCenterPatch = patch(
     name = "Disable AppCenter",
     description = "Skips AppCenter initialization and event reporting while preserving startup callbacks.",
     default = true,
 ) {
     compatibleWith(AppCompatibilities.PIXEL_STUDIO)
-    category("Cleanup")
+    category("Disable SDKs")
     execute {
         patchNativeInstruction(
             offsets = listOf(0xEEFCCCL),

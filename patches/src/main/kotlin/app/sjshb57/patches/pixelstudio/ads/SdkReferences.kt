@@ -1,4 +1,4 @@
-package app.sjshb57.patches.pixelstudio.cleanup
+package app.sjshb57.patches.pixelstudio.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
