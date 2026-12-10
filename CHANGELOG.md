@@ -1,3 +1,9 @@
+## [1.6.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-10)
+
+### 🔧 Improvements
+
+* **Neat Reader:** 恢复原有补丁匹配逻辑 ([ee02a7f](https://github.com/sjshb57/Morphe-Patches/commit/ee02a7f5832e3d77a3aa92e1a002b91125085e12))
+
 ## [1.6.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-10)
 
 ### 🔧 Improvements
