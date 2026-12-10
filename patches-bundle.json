@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T10:11:08",
-  "description": "## [1.7.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0...v1.7.0-dev.1) (2026-12-10)\n\n### ✨ New Features\n\n* **Pixel Studio:** 适配 5.57 并完善 SDK 清理及原生库共享工具 ([490a18d](https://github.com/sjshb57/Morphe-Patches/commit/490a18dbfe5608d2647f70b16727b1ab7e63b9ea))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.7.0-dev.1/patches-1.7.0-dev.1.mpp",
+  "created_at": "2026-12-10T10:22:05",
+  "description": "## [1.7.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-10)\n\n### 🔧 Improvements\n\n* **Pixel Studio:** 完善 Yandex SDK 清理范围 ([fde3873](https://github.com/sjshb57/Morphe-Patches/commit/fde3873a9c438949ed8f257b27774d333e93e11d))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.7.0-dev.2/patches-1.7.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.7.0-dev.1"
+  "version": "1.7.0-dev.2"
 }
