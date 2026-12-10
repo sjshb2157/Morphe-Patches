@@ -1,3 +1,13 @@
+## [1.6.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* 新增 vomic漫 1.3.0 支持 ([f279f92](https://github.com/sjshb57/Morphe-Patches/commit/f279f92b38183ba746cf66ae019483447bcef3c4))
+
+### 🔧 Improvements
+
+* 完善 Neat Reader 补丁匹配检查 ([2269664](https://github.com/sjshb57/Morphe-Patches/commit/2269664960aaa07b2a0c4414dc534b18ee410629))
+
 ## [1.5.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0...v1.5.0) (2026-12-09)
 
 ### ✨ New Features

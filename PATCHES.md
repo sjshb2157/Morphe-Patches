@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0** (`main`) · **61 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.1** (`dev`) · **71 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -40,6 +40,25 @@
 | **Remove Split Resources** | Removes splits0.xml and split and distribution stamp metadata. |
 | **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |
 | **Remove pairip protection** | Removes Pairip classes and unused constant holder, and restores the original Application. |
+
+---
+
+## vomic漫 (vomic.v1)
+
+**Supported versions:** `1.3.0`
+
+| Patch | Details |
+|---|---|
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
+| **Clean Manifest** | Removes selected advertising, analytics, advertising ID and Weibo declarations. May affect related integrations. |
+| **Disable Ads** | Disables the Pangle Flutter advertising plugin. |
+| **Disable Advertising ID** | Disables Huawei and Honor advertising ID access while preserving the original error callbacks. |
+| **Disable Analytics** | Disables the Umeng Flutter plugin. |
+| **Disable Reading Ad Dialog** | Disables the automatic reading ad promotion dialog without changing membership status. |
+| **Disable Weibo Integration** | Disables the Weibo Flutter plugin. Weibo login and sharing may be unavailable. |
+| **Hide Reading Ads** | Hides chapter advertising areas and the reward-ad promotion entry without changing membership status. |
+| **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |
+| **Remove Unused SDKs** | Removes the disabled advertising, analytics, advertising ID and Weibo SDK classes and selected files. May affect related integrations. |
 
 ---
 
