@@ -1,3 +1,9 @@
+## [1.7.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0...v1.7.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **Pixel Studio:** 适配 5.57 并完善 SDK 清理及原生库共享工具 ([490a18d](https://github.com/sjshb57/Morphe-Patches/commit/490a18dbfe5608d2647f70b16727b1ab7e63b9ea))
+
 ## [1.6.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0...v1.6.0) (2026-12-10)
 
 ### ✨ New Features
