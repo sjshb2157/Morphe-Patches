@@ -1,3 +1,9 @@
+## [1.7.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.5...v1.7.0-dev.6) (2026-12-10)
+
+### 🔧 Improvements
+
+* **Pixel Studio:** 整理广告及 SDK 禁用补丁目录与分类 ([a2292c1](https://github.com/sjshb57/Morphe-Patches/commit/a2292c11053aa46839c9b96b4035a4104e0fff8b))
+
 ## [1.7.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.4...v1.7.0-dev.5) (2026-12-10)
 
 ### ✨ New Features

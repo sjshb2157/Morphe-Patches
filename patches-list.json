@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0-dev.5",
+  "version": "1.7.0-dev.6",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -643,7 +643,7 @@
       "name": "Disable AppCenter",
       "description": "Skips AppCenter initialization and event reporting while preserving startup callbacks.",
       "default": true,
-      "category": "Cleanup",
+      "category": "Disable SDKs",
       "compatiblePackages": [
         {
           "packageName": "com.PixelStudio",
@@ -739,7 +739,7 @@
       "name": "Disable IronSource",
       "description": "Disables selected IronSource calls to prevent errors when opening the About page.",
       "default": true,
-      "category": "Cleanup",
+      "category": "Disable SDKs",
       "compatiblePackages": [
         {
           "packageName": "com.PixelStudio",
@@ -803,7 +803,7 @@
       "name": "Disable Unity Ads",
       "description": "Uses the unsupported platform implementation instead of initializing the Android ads SDK.",
       "default": true,
-      "category": "Ads",
+      "category": "Disable SDKs",
       "compatiblePackages": [
         {
           "packageName": "com.PixelStudio",
@@ -899,7 +899,7 @@
       "name": "Disable Yandex Metrica",
       "description": "Uses the dummy Metrica implementation instead of the Android SDK.",
       "default": true,
-      "category": "Cleanup",
+      "category": "Disable SDKs",
       "compatiblePackages": [
         {
           "packageName": "com.PixelStudio",
@@ -2432,7 +2432,7 @@
       "name": "Remove Unused SDKs",
       "description": "Removes advertising, Firebase and selected analytics SDKs after repairing shared DEX dependencies. May affect related integrations.",
       "default": true,
-      "category": "Cleanup",
+      "category": "Ads",
       "compatiblePackages": [
         {
           "packageName": "com.PixelStudio",
