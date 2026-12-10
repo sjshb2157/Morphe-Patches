@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T00:38:58",
-  "description": "## [1.6.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-10)\n\n### 🔧 Improvements\n\n* **Neat Reader:** 恢复原有补丁匹配逻辑 ([ee02a7f](https://github.com/sjshb57/Morphe-Patches/commit/ee02a7f5832e3d77a3aa92e1a002b91125085e12))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.6.0-dev.3/patches-1.6.0-dev.3.mpp",
+  "created_at": "2026-12-10T01:06:40",
+  "description": "## [1.6.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2026-12-10)\n\n### ✨ New Features\n\n* **vomic漫:** 新增隐藏个人页广告入口和截图反馈补丁 ([fc0ce58](https://github.com/sjshb57/Morphe-Patches/commit/fc0ce5819e7c4c2f7cb6cc41a8ea0e0525472d2e))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.6.0-dev.4/patches-1.6.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.3"
+  "version": "1.6.0-dev.4"
 }
