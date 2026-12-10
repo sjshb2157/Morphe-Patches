@@ -49,4 +49,13 @@ internal object AppCompatibilities {
             AppTarget(version = "1.3.0", versionCode = 21),
         ),
     )
+
+    val PIXEL_STUDIO = Compatibility(
+        name = "Pixel Studio",
+        packageName = "com.PixelStudio",
+        apkFileType = ApkFileType.APKS,
+        targets = listOf(
+            AppTarget(version = "5.57", versionCode = 557),
+        ),
+    )
 }

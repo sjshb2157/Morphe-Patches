@@ -176,3 +176,85 @@ val cleanVomicManifestPatch = patch(
         )
     }
 }
+
+@Suppress("unused")
+val cleanPixelStudioManifestPatch = patch(
+    name = "Clean Manifest",
+    description = "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
+    default = true,
+) {
+    compatibleWith(AppCompatibilities.PIXEL_STUDIO)
+    category("Cleanup")
+
+    execute {
+        cleanManifest(
+            permissions = commonPermissions + setOf(
+                "android.permission.ACCESS_ADSERVICES_TOPICS",
+                "com.google.android.c2dm.permission.RECEIVE",
+            ),
+            components = commonComponents + setOf(
+                "android.adservices.AD_SERVICES_CONFIG",
+                "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+                "com.microsoft.appcenter.loader.AppCenterLoader",
+                "io.appmetrica.analytics.internal.AppMetricaService",
+                "io.appmetrica.analytics.internal.PreloadInfoContentProvider",
+            ),
+            componentPrefixes = setOf(
+                "com.unity3d.ads.",
+                "com.unity3d.services.ads.",
+                "com.google.firebase.",
+                "com.yandex.",
+                "com.google.android.gms.measurement.",
+                "com.google.android.gms.ads.",
+                "com.ironsource.",
+                "com.google.android.datatransport.",
+                "com.google.unity.ads.",
+            ),
+        )
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            val root = manifest.root
+            val c2dPermission = "com.PixelStudio.permission.C2D_MESSAGE"
+            root.children.filter {
+                (it.tag == "permission" || it.tag == "uses-permission") &&
+                    it.attribute("android:name") == c2dPermission
+            }.forEach { it.remove() }
+
+            root.children("queries").forEach { queries ->
+                queries.children.filter { node ->
+                    when (node.tag) {
+                        "package" -> {
+                            val name = node.attribute("android:name").orEmpty()
+                            name.startsWith("com.yandex.") || name.startsWith("ru.yandex.")
+                        }
+                        "intent" -> node.children("action").any { action ->
+                            when (action.attribute("android:name")) {
+                                "com.yandex.auth.action.YA_SDK_LOGIN",
+                                "com.attribution.REFERRAL_PROVIDER" -> true
+                                "android.intent.action.INSERT" -> node.children("data").any {
+                                    it.attribute("android:mimeType") == "vnd.android.cursor.dir/event"
+                                }
+                                "android.intent.action.VIEW" -> node.children("data").any {
+                                    it.attribute("android:scheme") == "sms"
+                                }
+                                "android.intent.action.DIAL" -> node.children("data").any {
+                                    it.attribute("android:path") == "tel:"
+                                }
+                                else -> false
+                            }
+                        }
+                        else -> false
+                    }
+                }.forEach { it.remove() }
+            }
+
+            root.children("application").single()
+                .children("provider").filter {
+                    it.attribute("android:name") == "androidx.startup.InitializationProvider"
+                }.forEach { provider ->
+                    provider.children("meta-data").filter {
+                        it.attribute("android:name") == "com.unity3d.services.core.configuration.AdsSdkInitializer"
+                    }.forEach { it.remove() }
+                }
+        }
+    }
+}
