@@ -1,3 +1,31 @@
+## [1.6.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2026-12-10)
+
+### ✨ New Features
+
+* **vomic漫:** 新增隐藏个人页广告入口和截图反馈补丁 ([fc0ce58](https://github.com/sjshb57/Morphe-Patches/commit/fc0ce5819e7c4c2f7cb6cc41a8ea0e0525472d2e))
+
+## [1.6.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-10)
+
+### 🔧 Improvements
+
+* **Neat Reader:** 恢复原有补丁匹配逻辑 ([ee02a7f](https://github.com/sjshb57/Morphe-Patches/commit/ee02a7f5832e3d77a3aa92e1a002b91125085e12))
+
+## [1.6.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-10)
+
+### 🔧 Improvements
+
+* **vomic漫:** 重命名 SDK 清理补丁文件 ([69b0503](https://github.com/sjshb57/Morphe-Patches/commit/69b050371dbead3fb7d6880ff5333b476d613796))
+
+## [1.6.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* 新增 vomic漫 1.3.0 支持 ([f279f92](https://github.com/sjshb57/Morphe-Patches/commit/f279f92b38183ba746cf66ae019483447bcef3c4))
+
+### 🔧 Improvements
+
+* 完善 Neat Reader 补丁匹配检查 ([2269664](https://github.com/sjshb57/Morphe-Patches/commit/2269664960aaa07b2a0c4414dc534b18ee410629))
+
 ## [1.5.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.4.0...v1.5.0) (2026-12-09)
 
 ### ✨ New Features

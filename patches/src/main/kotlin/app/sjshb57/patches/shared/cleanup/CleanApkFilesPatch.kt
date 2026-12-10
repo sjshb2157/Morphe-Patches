@@ -11,7 +11,7 @@ val cleanApkFilesPatch = patch(
     description = "Removes selected auxiliary files from the APK root. May affect some features.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU, AppCompatibilities.VOMIC)
     category("Cleanup")
 
     finalize {
@@ -60,6 +60,8 @@ val cleanApkFilesPatch = patch(
             "play-services-stats.properties",
             "play-services-tasks.properties",
             "play-services-wearable.properties",
+            "review-ktx.properties",
+            "review.properties",
             "stamp-cert-sha256",
             "user-messaging-platform.properties",
         ).filter { it in entries }.forEach { deleteResource(it) }

@@ -22,7 +22,7 @@ val removeLanguagesPatch = patch(
     description = "Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU, AppCompatibilities.VOMIC)
     category("Cleanup")
 
     finalize {
