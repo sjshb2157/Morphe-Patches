@@ -1,3 +1,9 @@
+## [1.7.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **Pixel Studio:** 使用 Unity Ads 备用平台避免 SDK 初始化异常 ([fb4b82f](https://github.com/sjshb57/Morphe-Patches/commit/fb4b82f3a00cd5fae311bf1964e614b14146599c))
+
 ## [1.7.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-10)
 
 ### 🔧 Improvements
