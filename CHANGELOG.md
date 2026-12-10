@@ -1,3 +1,9 @@
+## [1.6.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-10)
+
+### 🔧 Improvements
+
+* **vomic漫:** 重命名 SDK 清理补丁文件 ([69b0503](https://github.com/sjshb57/Morphe-Patches/commit/69b050371dbead3fb7d6880ff5333b476d613796))
+
 ## [1.6.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-10)
 
 ### ✨ New Features
