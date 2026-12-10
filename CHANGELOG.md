@@ -1,3 +1,9 @@
+## [1.7.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-10)
+
+### 🔧 Improvements
+
+* **Pixel Studio:** 清理残留 SDK 查询及权限声明 ([ccd45b9](https://github.com/sjshb57/Morphe-Patches/commit/ccd45b9d2dbb0dead9c7876bbc9db7cd53947a8d))
+
 ## [1.7.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-10)
 
 ### 🔧 Improvements
