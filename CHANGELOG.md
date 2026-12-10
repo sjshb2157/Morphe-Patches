@@ -1,3 +1,9 @@
+## [1.8.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0...v1.8.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* 支持自定义保留语言 ([7055e4b](https://github.com/sjshb57/Morphe-Patches/commit/7055e4b5062c084db298d6a2096b8f55f9b7ea23))
+
 ## [1.7.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0...v1.7.0) (2026-12-10)
 
 ### ✨ New Features
