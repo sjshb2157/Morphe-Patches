@@ -57,7 +57,7 @@ val removeSdkPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.PIXEL_STUDIO)
     category("Cleanup")
-    dependsOn(cleanPixelStudioManifestPatch, ironSourceCompatibilityPatch, appCenterCompatibilityPatch, metricaCompatibilityPatch)
+    dependsOn(cleanPixelStudioManifestPatch, ironSourceCompatibilityPatch, appCenterCompatibilityPatch, metricaCompatibilityPatch, unityAdsCompatibilityPatch)
     extendWith {
         SmaliExtension.compile("extensions/pixelstudio/UnsafeAtomicHelper.smali")
     }
