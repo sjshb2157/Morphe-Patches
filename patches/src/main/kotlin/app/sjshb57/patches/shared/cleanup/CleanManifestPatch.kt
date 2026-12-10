@@ -8,6 +8,10 @@ import app.sjshb57.patches.batteryguru.privacy.disableCrashGuardPatch
 import app.sjshb57.patches.batteryguru.privacy.disableCrashReportingPatch
 import app.sjshb57.patches.neatreader.privacy.disableAnalyticsPatch as disableNeatReaderAnalyticsPatch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
+import app.sjshb57.patches.vomic.ads.disableAdsPatch as disableVomicAdsPatch
+import app.sjshb57.patches.vomic.cleanup.removeWeiboSdkPatch
+import app.sjshb57.patches.vomic.privacy.disableAdvertisingIdPatch
+import app.sjshb57.patches.vomic.privacy.disableAnalyticsPatch as disableVomicAnalyticsPatch
 
 private val commonPermissions = setOf(
     "com.android.vending.BILLING",
@@ -56,22 +60,56 @@ private val billingActions = setOf(
     "com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND",
 )
 
+private val vomicPermissions = setOf(
+    "com.asus.msa.SupplementaryDID.ACCESS",
+    "com.google.android.gms.permission.AD_ID",
+    "freemme.permission.msa",
+    "vomic.v1.openadsdk.permission.TT_PANGOLIN",
+)
+
+private val vomicComponents = setOf(
+    "com.google.android.gms.common.api.GoogleApiActivity",
+    "com.google.android.gms.version",
+    "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+    "com.huawei.hms.client.service.name:ads-identifier",
+)
+
+private val vomicComponentPrefixes = setOf(
+    "com.byazt.",
+    "com.byted.live.lite.",
+    "com.bytedance.android.openliveplugin.",
+    "com.bytedance.msdk.api.activity.",
+    "com.bytedance.sdk.openadsdk.",
+    "com.qq.e.ads.",
+    "com.qq.e.comm.",
+    "com.sina.weibo.sdk.",
+    "com.ss.android.downloadlib.",
+    "com.ss.android.socialbase.appdownloader.",
+)
+
+private enum class QueryCleanup {
+    BILLING,
+    PACKAGES,
+    ALL,
+}
+
 private fun cleanManifest(
     permissions: Set<String> = commonPermissions,
     components: Set<String> = commonComponents,
-    removeAllQueries: Boolean = false,
+    queryCleanup: QueryCleanup = QueryCleanup.BILLING,
+    componentPrefixes: Set<String> = emptySet(),
 ) {
     resourceXml("AndroidManifest.xml").use { manifest ->
         val root = manifest.root
         root.children("uses-permission").filter { it.attribute("android:name") in permissions }.forEach { it.remove() }
-        if (removeAllQueries) {
-            root.children("queries").forEach { it.remove() }
-        } else {
-            root.children("queries").forEach { queries ->
+        root.children("queries").forEach { queries ->
+            if (queryCleanup == QueryCleanup.ALL) {
+                queries.remove()
+            } else {
                 queries.children.filter { node ->
                     when (node.tag) {
-                        "package" -> node.attribute("android:name") == "com.android.vending"
-                        "intent" -> node.children("action").any { it.attribute("android:name") in billingActions }
+                        "package" -> queryCleanup == QueryCleanup.PACKAGES || node.attribute("android:name") == "com.android.vending"
+                        "intent" -> queryCleanup == QueryCleanup.BILLING && node.children("action").any { it.attribute("android:name") in billingActions }
                         else -> false
                     }
                 }.forEach { it.remove() }
@@ -79,7 +117,10 @@ private fun cleanManifest(
         }
         val application = root.children("application").single()
         application.removeAttribute("android:extractNativeLibs")
-        application.children.filter { it.attribute("android:name") in components }.forEach { it.remove() }
+        application.children.filter { node ->
+            val name = node.attribute("android:name") ?: return@filter false
+            name in components || componentPrefixes.any { name.startsWith(it) }
+        }.forEach { it.remove() }
     }
 }
 
@@ -96,7 +137,7 @@ val cleanNeatReaderManifestPatch = patch(
     execute {
         cleanManifest(
             permissions = commonPermissions + "android.permission.RECEIVE_BOOT_COMPLETED",
-            removeAllQueries = true,
+            queryCleanup = QueryCleanup.ALL,
         )
     }
 }
@@ -113,5 +154,25 @@ val cleanBatteryGuruManifestPatch = patch(
 
     execute {
         cleanManifest(components = commonComponents + batteryGuruComponents)
+    }
+}
+
+@Suppress("unused")
+val cleanVomicManifestPatch = patch(
+    name = "Clean Manifest",
+    description = "Removes selected advertising, analytics, advertising ID and Weibo declarations. May affect related integrations.",
+    default = true,
+) {
+    compatibleWith(AppCompatibilities.VOMIC)
+    category("Cleanup")
+    dependsOn(disableVomicAdsPatch, disableVomicAnalyticsPatch, disableAdvertisingIdPatch, removeWeiboSdkPatch)
+
+    execute {
+        cleanManifest(
+            permissions = vomicPermissions,
+            components = vomicComponents,
+            componentPrefixes = vomicComponentPrefixes,
+            queryCleanup = QueryCleanup.PACKAGES,
+        )
     }
 }

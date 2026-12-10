@@ -40,4 +40,13 @@ internal object AppCompatibilities {
             AppTarget(version = "2.5.1.3", versionCode = 750),
         ),
     )
+
+    val VOMIC = Compatibility(
+        name = "vomic漫",
+        packageName = "vomic.v1",
+        apkFileType = ApkFileType.APK,
+        targets = listOf(
+            AppTarget(version = "1.3.0", versionCode = 21),
+        ),
+    )
 }
