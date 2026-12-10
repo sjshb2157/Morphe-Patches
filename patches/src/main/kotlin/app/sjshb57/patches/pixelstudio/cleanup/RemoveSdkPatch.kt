@@ -33,10 +33,13 @@ private val sdkPrefixes = setOf(
     "Lcom/unity3d/ads/",
     "Lcom/unity3d/scar/",
     "Lcom/unity3d/services/",
-    "Lcom/yandex/metrica/",
-    "Lcom/yandex/mobile/",
+    "Lcom/yandex/",
     "Lgatewayprotocol/v1/",
     "Lio/appmetrica/analytics/",
+)
+private val sdkClasses = setOf(
+    "Landroidx/recyclerview/widget/DivLinearLayoutManager;",
+    "Landroidx/recyclerview/widget/DivLinearLayoutManager\$DivRecyclerViewLayoutParams;",
 )
 private val sdkFiles = setOf(
     "assets/ad-viewer/omid-session-client-v1.js",
@@ -63,7 +66,7 @@ val removeSdkPatch = patch(
         val types = mutableSetOf<String>()
         classDefForEach { classDef ->
             val type = classDef.type
-            if (sdkPrefixes.any { type.startsWith(it) }) {
+            if (type in sdkClasses || sdkPrefixes.any { type.startsWith(it) }) {
                 types += type
             }
         }
