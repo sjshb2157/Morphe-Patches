@@ -50,6 +50,7 @@ val hideBookUploadIndicatorPatch = patch(
             },
         ).matchAll()
 
+        check(uploadSites.isNotEmpty()) { "No book upload indicator sites found" }
         uploadSites.forEach { match ->
             val method = match.method
             val code = method.implementation!!.instructions

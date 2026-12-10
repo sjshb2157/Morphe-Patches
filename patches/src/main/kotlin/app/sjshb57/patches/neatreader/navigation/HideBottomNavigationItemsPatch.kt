@@ -94,9 +94,11 @@ val hideBottomNavigationItemsPatch = patch(
         val removePromotion = removePromotionFingerprint.matchAll().single().method
         if (premium) {
             addPromotion.returnEarly()
-            if (removePromotion.returnType == "V" && removePromotion.parameterTypes.map { it.toString() } == listOf(NAVIGATION_VIEW)) {
-                removePromotion.returnEarly()
+            check(removePromotion.returnType == "V" &&
+                removePromotion.parameterTypes.map { it.toString() } == listOf(NAVIGATION_VIEW)) {
+                "Unexpected promotion removal method signature"
             }
+            removePromotion.returnEarly()
         } else {
             addPromotion.replaceMenuSize(4)
             removePromotion.replaceMenuSize(4)
