@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.3** (`dev`) · **71 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.4** (`dev`) · **73 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -56,7 +56,9 @@
 | **Disable Analytics** | Disables the Umeng Flutter plugin. |
 | **Disable Reading Ad Dialog** | Disables the automatic reading ad promotion dialog without changing membership status. |
 | **Disable Weibo Integration** | Disables the Weibo Flutter plugin. Weibo login and sharing may be unavailable. |
+| **Hide Profile Ad Entry** | Hides the advertising entry in the profile toolbar. |
 | **Hide Reading Ads** | Hides chapter advertising areas and the reward-ad promotion entry without changing membership status. |
+| **Hide Screenshot Feedback** | Hides the feedback overlay shown after taking a screenshot. |
 | **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |
 | **Remove Unused SDKs** | Removes the disabled advertising, analytics, advertising ID and Weibo SDK classes and selected files. May affect related integrations. |
 

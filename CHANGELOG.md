@@ -1,3 +1,9 @@
+## [1.6.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2026-12-10)
+
+### ✨ New Features
+
+* **vomic漫:** 新增隐藏个人页广告入口和截图反馈补丁 ([fc0ce58](https://github.com/sjshb57/Morphe-Patches/commit/fc0ce5819e7c4c2f7cb6cc41a8ea0e0525472d2e))
+
 ## [1.6.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-10)
 
 ### 🔧 Improvements
