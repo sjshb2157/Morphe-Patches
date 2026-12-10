@@ -176,3 +176,52 @@ val cleanVomicManifestPatch = patch(
         )
     }
 }
+
+@Suppress("unused")
+val cleanPixelStudioManifestPatch = patch(
+    name = "Clean Manifest",
+    description = "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
+    default = true,
+) {
+    compatibleWith(AppCompatibilities.PIXEL_STUDIO)
+    category("Cleanup")
+
+    execute {
+        cleanManifest(
+            permissions = commonPermissions + setOf(
+                "android.permission.ACCESS_ADSERVICES_TOPICS",
+                "com.google.android.c2dm.permission.RECEIVE",
+            ),
+            components = commonComponents + setOf(
+                "android.adservices.AD_SERVICES_CONFIG",
+                "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+                "com.microsoft.appcenter.loader.AppCenterLoader",
+                "com.yandex.metrica.MetricaService",
+                "com.yandex.metrica.PreloadInfoContentProvider",
+                "io.appmetrica.analytics.internal.AppMetricaService",
+                "io.appmetrica.analytics.internal.PreloadInfoContentProvider",
+            ),
+            componentPrefixes = setOf(
+                "com.unity3d.ads.",
+                "com.unity3d.services.ads.",
+                "com.google.firebase.",
+                "com.yandex.mobile.ads.",
+                "com.google.android.gms.measurement.",
+                "com.google.android.gms.ads.",
+                "com.ironsource.",
+                "com.google.android.datatransport.",
+                "com.google.unity.ads.",
+            ),
+        )
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            manifest.root.children("application").single()
+                .children("provider").filter {
+                    it.attribute("android:name") == "androidx.startup.InitializationProvider"
+                }.forEach { provider ->
+                    provider.children("meta-data").filter {
+                        it.attribute("android:name") == "com.unity3d.services.core.configuration.AdsSdkInitializer"
+                    }.forEach { it.remove() }
+                }
+        }
+    }
+}

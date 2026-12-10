@@ -1,0 +1,19 @@
+package app.sjshb57.patches.pixelstudio.cleanup
+
+import app.morphe.patcher.patch.patch
+import app.sjshb57.patches.pixelstudio.patchNativeInstruction
+
+internal val appCenterCompatibilityPatch = patch {
+    execute {
+        patchNativeInstruction(
+            offsets = listOf(0xEEFCCCL),
+            expected = byteArrayOf(0x99.toByte(), 0x99.toByte(), 0x00, 0xD0.toByte()),
+            replacement = byteArrayOf(0xAE.toByte(), 0x00, 0x00, 0x14),
+        )
+        patchNativeInstruction(
+            offsets = listOf(0xEF2E50L, 0xEF2F94L),
+            expected = byteArrayOf(0xFE.toByte(), 0x57, 0xBE.toByte(), 0xA9.toByte()),
+            replacement = byteArrayOf(0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte()),
+        )
+    }
+}
