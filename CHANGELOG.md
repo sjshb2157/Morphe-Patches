@@ -1,3 +1,20 @@
+## [1.7.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0...v1.7.0) (2026-12-10)
+
+### ✨ New Features
+
+* **Pixel Studio:** 独立显示四个 SDK 禁用补丁 ([642242d](https://github.com/sjshb57/Morphe-Patches/commit/642242ddcc573a238f822917b1c2aacc04c9e1b9))
+* **Pixel Studio:** 适配 5.57 并完善 SDK 清理及原生库共享工具 ([490a18d](https://github.com/sjshb57/Morphe-Patches/commit/490a18dbfe5608d2647f70b16727b1ab7e63b9ea))
+
+### 🔧 Improvements
+
+* **Pixel Studio:** 完善 Yandex SDK 清理范围 ([fde3873](https://github.com/sjshb57/Morphe-Patches/commit/fde3873a9c438949ed8f257b27774d333e93e11d))
+* **Pixel Studio:** 整理广告及 SDK 禁用补丁目录与分类 ([a2292c1](https://github.com/sjshb57/Morphe-Patches/commit/a2292c11053aa46839c9b96b4035a4104e0fff8b))
+* **Pixel Studio:** 清理残留 SDK 查询及权限声明 ([ccd45b9](https://github.com/sjshb57/Morphe-Patches/commit/ccd45b9d2dbb0dead9c7876bbc9db7cd53947a8d))
+
+### 🐛 Bug Fixes
+
+* **Pixel Studio:** 使用 Unity Ads 备用平台避免 SDK 初始化异常 ([fb4b82f](https://github.com/sjshb57/Morphe-Patches/commit/fb4b82f3a00cd5fae311bf1964e614b14146599c))
+
 ## [1.7.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.5...v1.7.0-dev.6) (2026-12-10)
 
 ### 🔧 Improvements
