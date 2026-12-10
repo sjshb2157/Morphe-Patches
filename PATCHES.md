@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.7.0-dev.4** (`dev`) · **79 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.7.0-dev.5** (`dev`) · **83 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -51,6 +51,10 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Manifest** | Removes selected advertising, analytics, billing and unused integration declarations. May affect related features. |
+| **Disable AppCenter** | Skips AppCenter initialization and event reporting while preserving startup callbacks. |
+| **Disable IronSource** | Disables selected IronSource calls to prevent errors when opening the About page. |
+| **Disable Unity Ads** | Uses the unsupported platform implementation instead of initializing the Android ads SDK. |
+| **Disable Yandex Metrica** | Uses the dummy Metrica implementation instead of the Android SDK. |
 | **Enable Pro** | Unlocks Pro features. |
 | **Remove Split Resources** | Removes splits0.xml and split and distribution stamp metadata. |
 | **Remove Unused Languages** | Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations. |

@@ -1,3 +1,9 @@
+## [1.7.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.4...v1.7.0-dev.5) (2026-12-10)
+
+### ✨ New Features
+
+* **Pixel Studio:** 独立显示四个 SDK 禁用补丁 ([642242d](https://github.com/sjshb57/Morphe-Patches/commit/642242ddcc573a238f822917b1c2aacc04c9e1b9))
+
 ## [1.7.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2026-12-10)
 
 ### 🐛 Bug Fixes
