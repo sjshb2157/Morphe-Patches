@@ -212,7 +212,42 @@ val cleanPixelStudioManifestPatch = patch(
             ),
         )
         resourceXml("AndroidManifest.xml").use { manifest ->
-            manifest.root.children("application").single()
+            val root = manifest.root
+            val c2dPermission = "com.PixelStudio.permission.C2D_MESSAGE"
+            root.children.filter {
+                (it.tag == "permission" || it.tag == "uses-permission") &&
+                    it.attribute("android:name") == c2dPermission
+            }.forEach { it.remove() }
+
+            root.children("queries").forEach { queries ->
+                queries.children.filter { node ->
+                    when (node.tag) {
+                        "package" -> {
+                            val name = node.attribute("android:name").orEmpty()
+                            name.startsWith("com.yandex.") || name.startsWith("ru.yandex.")
+                        }
+                        "intent" -> node.children("action").any { action ->
+                            when (action.attribute("android:name")) {
+                                "com.yandex.auth.action.YA_SDK_LOGIN",
+                                "com.attribution.REFERRAL_PROVIDER" -> true
+                                "android.intent.action.INSERT" -> node.children("data").any {
+                                    it.attribute("android:mimeType") == "vnd.android.cursor.dir/event"
+                                }
+                                "android.intent.action.VIEW" -> node.children("data").any {
+                                    it.attribute("android:scheme") == "sms"
+                                }
+                                "android.intent.action.DIAL" -> node.children("data").any {
+                                    it.attribute("android:path") == "tel:"
+                                }
+                                else -> false
+                            }
+                        }
+                        else -> false
+                    }
+                }.forEach { it.remove() }
+            }
+
+            root.children("application").single()
                 .children("provider").filter {
                     it.attribute("android:name") == "androidx.startup.InitializationProvider"
                 }.forEach { provider ->
