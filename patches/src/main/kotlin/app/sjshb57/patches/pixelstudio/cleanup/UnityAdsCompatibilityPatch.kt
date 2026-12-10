@@ -2,8 +2,16 @@ package app.sjshb57.patches.pixelstudio.cleanup
 
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.pixelstudio.patchNativeInstruction
+import app.sjshb57.patches.shared.compat.AppCompatibilities
 
-internal val unityAdsCompatibilityPatch = patch {
+@Suppress("unused")
+val unityAdsCompatibilityPatch = patch(
+    name = "Disable Unity Ads",
+    description = "Uses the unsupported platform implementation instead of initializing the Android ads SDK.",
+    default = true,
+) {
+    compatibleWith(AppCompatibilities.PIXEL_STUDIO)
+    category("Ads")
     execute {
         patchNativeInstruction(
             offsets = listOf(0x1E491CCL),

@@ -2,8 +2,16 @@ package app.sjshb57.patches.pixelstudio.cleanup
 
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.pixelstudio.patchNativeInstruction
+import app.sjshb57.patches.shared.compat.AppCompatibilities
 
-internal val appCenterCompatibilityPatch = patch {
+@Suppress("unused")
+val appCenterCompatibilityPatch = patch(
+    name = "Disable AppCenter",
+    description = "Skips AppCenter initialization and event reporting while preserving startup callbacks.",
+    default = true,
+) {
+    compatibleWith(AppCompatibilities.PIXEL_STUDIO)
+    category("Cleanup")
     execute {
         patchNativeInstruction(
             offsets = listOf(0xEEFCCCL),
