@@ -62,7 +62,7 @@ private val sdkFiles = setOf(
 )
 
 @Suppress("unused")
-val removeUnusedSdkPatch = patch(
+val removeSdkPatch = patch(
     name = "Remove Unused SDKs",
     description = "Removes the disabled advertising, analytics, advertising ID and Weibo SDK classes and selected files. May affect related integrations.",
     default = true,
