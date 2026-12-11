@@ -1,3 +1,9 @@
+## [1.8.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-11)
+
+### 🔧 Improvements
+
+* 更新'patcher'依赖版本'2.9.0-dev.11' ([b27707f](https://github.com/sjshb57/Morphe-Patches/commit/b27707f9b40d7991cc6272881371e30c1efe71de))
+
 ## [1.8.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0...v1.8.0-dev.1) (2026-12-10)
 
 ### ✨ New Features
