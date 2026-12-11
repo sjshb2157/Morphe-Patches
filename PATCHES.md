@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.8.0-dev.2** (`dev`) · **83 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.8.0-dev.3** (`dev`) · **85 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -118,6 +118,8 @@
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clone App** | Changes the installation package, matching DEX strings, and required manifest identifiers. |
 | **Default Home Tab** | Opens the Recommendations tab by default when available. |
+| **Disable Feed Ads** | Prevents feed ad insertion and filters existing ad posts. |
+| **Disable Splash Ads** | Disables splash ads on cold and warm starts. |
 | **Fix Image Viewer Back** | Finishes the transparent image viewer activity when its dialog is canceled by the system. |
 | **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
 | **Hide Comment Recommendations** | Prevents recommendation cards from being inserted between comments. |

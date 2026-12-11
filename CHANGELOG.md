@@ -1,3 +1,9 @@
+## [1.8.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-11)
+
+### ✨ New Features
+
+* **weibo:** disable splash and feed ads ([7d68785](https://github.com/sjshb57/Morphe-Patches/commit/7d687851cd76c9c7cf23f71404ff823c69ed6551))
+
 ## [1.8.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-11)
 
 ### 🔧 Improvements
