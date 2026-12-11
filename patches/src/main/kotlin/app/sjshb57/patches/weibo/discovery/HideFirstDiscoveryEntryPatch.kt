@@ -30,7 +30,7 @@ val hideFirstDiscoveryEntryPatch = patch(
         val display = method.referenceIndices(Opcode.INVOKE_DIRECT_RANGE,
             "Lcom/weico/international/ui/discoverytrend/ui/DTHeaderDiscovery;->displayItemDiscovery(Lcom/weico/international/flux/model/DiscoverInfo;IIILcom/weico/international/activity/v4/ViewHolder;)V").first()
         check(display > first)
-        method.replaceInstruction(first + 1, "const/16 v$result, 0x0")
+        method.replaceInstruction(first + 1, "const/4 v$result, 0x0")
         val tipId = resourceId(ResourceType.ID, "trend_tip1").toString(16)
         method.addInstructions(display + 1, """
             const v0, 0x$tipId

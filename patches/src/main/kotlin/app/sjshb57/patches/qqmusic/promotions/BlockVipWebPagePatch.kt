@@ -46,7 +46,7 @@ val blockVipWebPagePatch = patch(
                 invoke-virtual { t0, t1 }, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
                 move-result t0
                 if-eqz t0, :skip_vip_web_page
-                invoke-virtual/range { p0 .. p0 }, Lcom/tencent/qqmusiccommon/hybrid/HybridViewActivity;->finish()V
+                invoke-virtual { p0 }, Lcom/tencent/qqmusiccommon/hybrid/HybridViewActivity;->finish()V
                 :skip_vip_web_page
             """
         )

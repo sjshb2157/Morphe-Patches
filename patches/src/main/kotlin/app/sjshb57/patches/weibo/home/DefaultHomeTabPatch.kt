@@ -27,6 +27,6 @@ val defaultWeiboHomeTabPatch = patch(
         val register = (instructions[index] as TwoRegisterInstruction).registerA
         check(instructions[index + 1].opcode == Opcode.RETURN &&
             (instructions[index + 1] as OneRegisterInstruction).registerA == register)
-        method.replaceInstruction(index, "const/16 v$register, 0x1")
+        method.replaceInstruction(index, "const/4 v$register, 0x1")
     }
 }

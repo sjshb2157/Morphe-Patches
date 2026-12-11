@@ -47,7 +47,7 @@ val hideMyPageBannerPatch = patch(
                 const/16 t0, 0x8
                 invoke-virtual { $$register, t0 }, Landroid/view/View;->setVisibility(I)V
                 new-instance t0, Landroidx/recyclerview/widget/RecyclerView$LayoutParams;
-                const/16 t1, 0x0
+                const/4 t1, 0x0
                 invoke-direct { t0, t1, t1 }, Landroidx/recyclerview/widget/RecyclerView$LayoutParams;-><init>(II)V
                 invoke-virtual { $$register, t0 }, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
             """

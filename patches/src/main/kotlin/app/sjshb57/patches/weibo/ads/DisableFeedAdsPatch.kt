@@ -66,7 +66,7 @@ val disableFeedAdsPatch = patch(
         val result = instructions[config + 1]
         check(result.opcode == Opcode.MOVE_RESULT)
         val register = (result as OneRegisterInstruction).registerA
-        filter.replaceInstruction(config + 1, "const/16 v$register, 0x1")
+        filter.replaceInstruction(config + 1, "const/4 v$register, 0x1")
 
         val decorateFilter = weiboMethod(
             "patch/impl/DefaultStatusFilterImpl",

@@ -21,7 +21,7 @@ val disableCrashReportingPatch = patch(
             parameters = listOf("Z"),
             strings = listOf("firebase_crashlytics_collection_enabled"),
         ).matchAll().single().method
-        collection.addInstruction(0, "const/16 p0, 0x0")
+        collection.addInstruction(0, "const/4 p0, 0x0")
 
         val arbiter = Fingerprint(
             returnType = "V",
