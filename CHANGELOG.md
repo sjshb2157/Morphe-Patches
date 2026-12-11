@@ -1,3 +1,9 @@
+## [1.8.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0...v1.8.1-dev.1) (2026-12-11)
+
+### 🔧 Improvements
+
+* **微博国际版:** 优化补丁方法构建及寄存器处理 ([a521987](https://github.com/sjshb57/Morphe-Patches/commit/a52198721ce09a219c4acb0bcda7af2037a007b2))
+
 ## [1.8.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0...v1.8.0) (2026-12-11)
 
 ### ✨ New Features
