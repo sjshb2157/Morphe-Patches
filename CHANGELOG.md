@@ -1,3 +1,21 @@
+## [1.8.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-11)
+
+### ✨ New Features
+
+* **weibo:** disable splash and feed ads ([7d68785](https://github.com/sjshb57/Morphe-Patches/commit/7d687851cd76c9c7cf23f71404ff823c69ed6551))
+
+## [1.8.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-11)
+
+### 🔧 Improvements
+
+* 更新'patcher'依赖版本'2.9.0-dev.11' ([b27707f](https://github.com/sjshb57/Morphe-Patches/commit/b27707f9b40d7991cc6272881371e30c1efe71de))
+
+## [1.8.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.7.0...v1.8.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* 支持自定义保留语言 ([7055e4b](https://github.com/sjshb57/Morphe-Patches/commit/7055e4b5062c084db298d6a2096b8f55f9b7ea23))
+
 ## [1.7.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.6.0...v1.7.0) (2026-12-10)
 
 ### ✨ New Features
