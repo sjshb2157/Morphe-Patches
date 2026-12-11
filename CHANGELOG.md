@@ -1,3 +1,9 @@
+## [1.8.1-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.1...v1.8.1-dev.2) (2026-12-11)
+
+### 🔧 Improvements
+
+* **小米音乐:** 简化补丁寄存器处理 ([5a6fd9b](https://github.com/sjshb57/Morphe-Patches/commit/5a6fd9b27cd5954038cb68429e2141d6c3a6898b))
+
 ## [1.8.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0...v1.8.1-dev.1) (2026-12-11)
 
 ### 🔧 Improvements
