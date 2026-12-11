@@ -27,7 +27,7 @@ val disableCrashReportingPatch = patch(
             returnType = "V",
             parameters = listOf("Z"),
             strings = listOf("firebase_crashlytics_collection_enabled manifest flag", "Crashlytics automatic data collection "),
-        ).matchAll().single().classDef
+        ).matchAllClasses(1..1).single()
         arbiter.methods.single { it.returnType == "Z" && it.parameterTypes.isEmpty() }.returnEarly(false)
 
         mutableClassDefBy("Lcom/google/firebase/crashlytics/FirebaseCrashlytics;")

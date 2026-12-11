@@ -29,7 +29,7 @@ val disableAnalyticsPatch = patch(
     category("Privacy")
 
     execute {
-        val reporter = analyticsFingerprint.matchAll().single().classDef
+        val reporter = analyticsFingerprint.matchAllClasses(1..1).single()
         val methods = reporter.methods.filter { method ->
             method.returnType == "V" && method.name != "<init>" && method.name != "<clinit>" &&
                 method.implementation?.instructions?.any {
