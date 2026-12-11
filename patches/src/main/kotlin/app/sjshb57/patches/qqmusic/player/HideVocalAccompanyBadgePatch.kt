@@ -38,7 +38,6 @@ val hideVocalAccompanyBadgePatch = patch(
         val method = VocalAccompanyBadgeFingerprint.method
         val index = VocalAccompanyBadgeFingerprint.instructionMatches[1].index
         val register = (method.implementation!!.instructions[index] as OneRegisterInstruction).registerA
-        val opcode = if (register <= 15) "const/4" else "const/16"
-        method.replaceInstruction(index, "$opcode ${method.registerName(register)}, 0x0")
+        method.replaceInstruction(index, "const/4 ${method.registerName(register)}, 0x0")
     }
 }

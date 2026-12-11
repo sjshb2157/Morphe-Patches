@@ -33,8 +33,7 @@ val blockVipWebPagePatch = patch(
         method.addInstructions(
             returnIndex,
             """
-                move-object/from16 t0, p0
-                iget-object t0, t0, Lcom/tencent/qqmusiccommon/hybrid/HybridViewActivity;->entryWR:Ljava/lang/ref/WeakReference;
+                iget-object t0, p0, Lcom/tencent/qqmusiccommon/hybrid/HybridViewActivity;->entryWR:Ljava/lang/ref/WeakReference;
                 if-eqz t0, :skip_vip_web_page
                 invoke-virtual { t0 }, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
                 move-result-object t0
