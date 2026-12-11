@@ -1,3 +1,9 @@
+## [1.8.1-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.3...v1.8.1-dev.4) (2026-12-11)
+
+### 🔧 Improvements
+
+* 统一补丁指令格式并利用新版寄存器适配 ([506ed93](https://github.com/sjshb57/Morphe-Patches/commit/506ed9375e602a05a968e1a164e24d594aa78f57))
+
 ## [1.8.1-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.2...v1.8.1-dev.3) (2026-12-11)
 
 ### 🔧 Improvements
