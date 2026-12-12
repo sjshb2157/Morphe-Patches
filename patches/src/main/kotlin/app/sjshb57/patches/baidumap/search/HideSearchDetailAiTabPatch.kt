@@ -21,6 +21,14 @@ val hideSearchDetailAiTabPatch = patch(
     extendWith("extensions/baidumap.mpe")
 
     execute {
+        baiduMapMethod(
+            "poi/newpoi/detail/wiget/DetailTabLayout",
+            "updateViews(Ljava/util/List;ZZLcom/baidu/baidumaps/poi/newpoi/detail/wiget/f;Z)V"
+        ).addInstructions(0, """
+            invoke-static/range {p1 .. p1}, Lapp/morphe/extension/baidumap/search/SearchDetailNativeFilter;->filterAiTabs(Ljava/util/List;)Ljava/util/List;
+            move-result-object p1
+        """.trimIndent())
+
         val callback = "Lcom/baidu/mapframework/braavos/CallbackContext;"
         val method = baiduMapMethod(
             "poi/newpoi/detail/presenter/PoiDetailTitlePresenter",
