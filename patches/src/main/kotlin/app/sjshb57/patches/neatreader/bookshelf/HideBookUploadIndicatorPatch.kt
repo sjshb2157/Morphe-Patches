@@ -21,7 +21,7 @@ private val displayFingerprint = Fingerprint(
     isStatic = true,
     custom = { method, owner ->
         val parameters = method.parameterTypes.map { it.toString() }
-        val instructions = method.instructionsOrNull.orEmpty()
+        val instructions = method.instructionsOrNull ?: emptyList()
         parameters == listOf(owner.type, "Z", "Ljava/lang/Integer;", "Ljava/lang/Integer;", "Ljava/lang/Integer;", "I") &&
             instructions.any { it.getReference<FieldReference>()?.toString() == DOWNLOAD } &&
             instructions.any { it.getReference<MethodReference>()?.toString() == SET_STATUS }
@@ -45,7 +45,7 @@ val hideBookUploadIndicatorPatch = patch(
         val uploadSites = Fingerprint(
             returnType = "V",
             custom = { method, _ ->
-                val instructions = method.instructionsOrNull.orEmpty()
+                val instructions = method.instructionsOrNull ?: emptyList()
                 instructions.any { it.getReference<FieldReference>()?.toString() == UPLOAD } &&
                     instructions.any { it.getReference<MethodReference>()?.isDisplay() == true }
             },
@@ -73,9 +73,9 @@ val hideBookUploadIndicatorPatch = patch(
                 } ?: error("Upload visibility flag not found")
             }
             check(visibilityConstants.distinct().size == fields.size)
-            visibilityConstants.forEach { index ->
+            visibilityConstants.asReversed().forEach { index ->
                 val register = code[index].registersUsed.single()
-                method.replaceInstruction(index, "const/4 v$register, 0x0")
+                method.replaceInstructions(index, "const/4 v$register, 0x0")
             }
         }
     }

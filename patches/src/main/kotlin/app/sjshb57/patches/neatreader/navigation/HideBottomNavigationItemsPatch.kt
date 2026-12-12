@@ -25,9 +25,9 @@ private const val MENU_REMOVE = "Landroid/view/Menu;->removeItem(I)V"
 private const val PREMIUM = "Lcom/gzhi/neatreader/r2/main/R${'$'}id;->im_premium:I"
 
 private fun Method.hasReferences(vararg references: String): Boolean {
-    val found = instructionsOrNull.orEmpty().mapNotNull {
+    val found = instructionsOrNull?.mapNotNull {
         it.getReference<Reference>()?.toString()
-    }
+    } ?: emptyList()
     return references.all { it in found }
 }
 

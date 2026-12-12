@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -56,10 +57,18 @@ internal fun rewriteForwarders(removedTypes: Set<String>) {
                     "Unexpected forwarding instruction: $reference"
                 }
                 val registers = instruction.registersUsed
-                check(registers.size in 1..5) { "Unexpected forwarding registers for $reference: $registers" }
-                val args = registers.joinToString(", ") { "v$it" }
+                check(registers.isNotEmpty()) { "Unexpected forwarding registers for $reference" }
+                val isRange = instruction.opcode == Opcode.INVOKE_STATIC_RANGE ||
+                    registers.size > 5 || registers.zipWithNext().all { (first, second) -> second == first + 1 }
+                val arguments = if (isRange) {
+                    check(registers.zipWithNext().all { (first, second) -> second == first + 1 })
+                    "/range {v${registers.first()} .. v${registers.last()}}"
+                } else {
+                    check(registers.size <= 5)
+                    " {${registers.joinToString(", ") { "v$it" }}}"
+                }
                 counts[key] = (counts[key] ?: 0) + 1
-                index to "${forwarder.opcode} {$args}, ${forwarder.target}"
+                index to "${forwarder.opcode}$arguments, ${forwarder.target}"
             }.orEmpty()
             if (edits.isNotEmpty()) {
                 val mutable = method.getMutableMethod()

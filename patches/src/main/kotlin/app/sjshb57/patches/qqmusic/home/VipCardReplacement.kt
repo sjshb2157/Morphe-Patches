@@ -50,7 +50,7 @@ internal fun replaceVipCard(
         ins.opcode == Opcode.IGET_OBJECT &&
             ins.getReference<FieldReference>()?.let { ref ->
                 ref.definingClass == $$"Landroidx/recyclerview/widget/RecyclerView$ViewHolder;" && ref.name == "itemView"
-            }
+            } == true
     }
     check((bindStart until bind).any {
         bindCode[it].opcode == Opcode.CHECK_CAST &&
