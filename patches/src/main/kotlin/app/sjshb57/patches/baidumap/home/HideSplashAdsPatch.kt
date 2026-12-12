@@ -1,0 +1,99 @@
+package app.sjshb57.patches.baidumap.home
+
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.sjshb57.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
+
+@Suppress("unused")
+val hideSplashAdsPatch = patch(
+    name = "Hide Splash Ads",
+    description = "Skips the home map startup and resume advertisement display paths.",
+    default = true
+) {
+    compatibleWith(AppCompatibilities.BAIDU_MAP)
+    category("Ads")
+
+    execute {
+        val owner = "Lcom/baidu/baidumaps/operation/splash/HomeSplashPresenter;"
+        val methods = mutableClassDefBy(owner).methods
+        val display = methods.single { method ->
+            method.returnType == "V" && method.parameterTypes.map(CharSequence::toString) ==
+                listOf("Ljava/lang/String;", "Z", "Ljava/lang/String;") &&
+                method.implementation?.instructions?.any {
+                    it.opcode == Opcode.NEW_INSTANCE && (it as? ReferenceInstruction)?.reference.toString() ==
+                        "Lcom/baidu/baidumaps/splash/view/SplashViewContainer;"
+                } == true && method.implementation?.instructions?.any {
+                    (it as? ReferenceInstruction)?.reference.toString() ==
+                        "Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V"
+                } == true
+        }
+        val show = "$owner->${display.name}(Ljava/lang/String;ZLjava/lang/String;)V"
+        val callers = methods.filter { method ->
+            method.implementation?.instructions?.any {
+                it.opcode == Opcode.INVOKE_VIRTUAL && (it as? ReferenceInstruction)?.reference.toString() == show
+            } == true
+        }
+        check(callers.size == 2) { "Unexpected splash display callers" }
+        val cold = callers.single { it.parameterTypes.isEmpty() && it.returnType == "V" }
+        val warm = callers.single { it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;") && it.returnType == "V" }
+        val coldImpl = checkNotNull(cold.implementation)
+        val warmImpl = checkNotNull(warm.implementation)
+        val ci = coldImpl.instructions
+        val wi = warmImpl.instructions
+        fun ref(instruction: Any?) = (instruction as? ReferenceInstruction)?.reference
+        fun isText(instruction: Any?, text: String) = (ref(instruction) as? StringReference)?.string == text
+        val coldCall = ci.indices.single { ref(ci[it]).toString() == show }
+        val warmCall = wi.indices.single { ref(wi[it]).toString() == show }
+
+        // Reuse the existing no-ad startup notification; do not report an ad impression.
+        val notLauncher = ci.indices.single { isText(ci[it], "notLauncher") }
+        val fallback = notLauncher + 2
+        val pattern = listOf(Opcode.SGET_OBJECT, Opcode.IGET_OBJECT, Opcode.INVOKE_STATIC,
+            Opcode.MOVE_RESULT, Opcode.XOR_INT_2ADDR, Opcode.INVOKE_VIRTUAL, Opcode.RETURN_VOID)
+        check(ci.drop(fallback).take(pattern.size).map { it.opcode } == pattern &&
+            ref(ci[fallback + 2]).toString() == "Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z" &&
+            (0 until fallback).count { index ->
+                ci.drop(index).take(pattern.size).map { it.opcode } == pattern &&
+                    ref(ci[index + 5]) == ref(ci[fallback + 5])
+            } >= 2 && fallback + pattern.size <= coldCall &&
+            ci.getOrNull(coldCall + 1)?.opcode == Opcode.RETURN_VOID) { "Unexpected startup notification path" }
+
+        // Redirect before loading the ad string, while the notification flag is still an int.
+        val coldStart = coldCall - 2
+        val result = ci.getOrNull(coldCall - 1) as? OneRegisterInstruction
+        val flag = ci[fallback + 4] as TwoRegisterInstruction
+        val source = ref(ci.getOrNull(coldStart)).toString()
+        check(coldStart == fallback + pattern.size &&
+            ci[coldStart].opcode == Opcode.INVOKE_STATIC &&
+            source.startsWith("Lcom/baidu/baidumaps/splash/SplashAdManager;->") &&
+            source.endsWith("()Ljava/lang/String;") &&
+            result?.opcode == Opcode.MOVE_RESULT_OBJECT && result.registerA == flag.registerA &&
+            coldImpl.tryBlocks.isEmpty() &&
+            ci.filterIsInstance<BuilderOffsetInstruction>().none {
+                it.target.location.index in (coldStart + 1)..coldCall
+            }) { "Unexpected cold splash data path" }
+
+        // Reuse the existing resume branch that does not display an ad.
+        val warmBranch = warmCall - 3
+        check(wi.getOrNull(warmBranch)?.opcode == Opcode.IF_EQZ &&
+            isText(wi.getOrNull(warmBranch + 1), "active") &&
+            wi.getOrNull(warmBranch + 2)?.opcode == Opcode.IPUT_OBJECT &&
+            ref(wi[warmBranch + 2]) == ref(ci[fallback + 1]) &&
+            (wi[warmBranch] as BuilderOffsetInstruction).target.location.index == warmCall + 1) {
+            "Unexpected resume splash branch"
+        }
+
+        cold.replaceInstruction(coldStart, BuilderInstruction30t(Opcode.GOTO_32, coldImpl.newLabelForIndex(fallback)))
+        cold.removeInstructions(coldStart + 1, 2)
+        warm.replaceInstruction(warmBranch, BuilderInstruction30t(Opcode.GOTO_32, warmImpl.newLabelForIndex(warmCall + 1)))
+    }
+}
