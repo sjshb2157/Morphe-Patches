@@ -63,7 +63,6 @@ val hideAiTabPatch = patch(
         method.addInstructions(overlay, """
             iget-object t0, p0, Lcom/baidu/mapframework/uicomponent/mvvm/MVVMPresenter;->component:Lcom/baidu/mapframework/uicomponent/mvvm/MVVMComponent;
             check-cast t0, Lcom/baidu/baidumaps/aihome/panel/HomeUIComponent;
-            if-eqz t0, :morphe_ai_tab_done
             iget-object t0, t0, Lcom/baidu/baidumaps/aihome/panel/HomeUIComponent;->ufoBinding:$binding
             if-eqz t0, :morphe_ai_tab_done
             const/16 t2, 0x8
@@ -111,20 +110,13 @@ val hideAiTabPatch = patch(
         panel.addInstructions(panelOverlay, """
             invoke-virtual {p0}, $panelOwner->getAihomeBinding()$binding
             move-result-object t0
-            if-eqz t0, :morphe_ai_panel_done
             const/16 t2, 0x8
             iget-object t1, t0, $binding->homeAiContainer:Landroid/widget/FrameLayout;
-            if-eqz t1, :morphe_ai_panel_touch
             invoke-virtual {t1, t2}, Landroid/view/View;->setVisibility(I)V
-            :morphe_ai_panel_touch
             iget-object t1, t0, $binding->newHomeAiTouchView:Landroid/view/View;
-            if-eqz t1, :morphe_ai_panel_shadow
             invoke-virtual {t1, t2}, Landroid/view/View;->setVisibility(I)V
-            :morphe_ai_panel_shadow
             iget-object t1, t0, $binding->newAiHomeTopShadow:Landroid/widget/ImageView;
-            if-eqz t1, :morphe_ai_panel_done
             invoke-virtual {t1, t2}, Landroid/view/View;->setVisibility(I)V
-            :morphe_ai_panel_done
         """.trimIndent())
         panel.addInstruction(configCall + 2, "const/4 $panelRegister, 0x0")
     }
