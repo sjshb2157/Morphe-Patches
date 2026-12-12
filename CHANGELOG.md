@@ -1,3 +1,9 @@
+## [1.9.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.3...v1.9.0-dev.4) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **百度地图:** 完善界面补丁控制流和空值处理 ([44ab637](https://github.com/sjshb57/Morphe-Patches/commit/44ab63762b0453cc510114179d4ccdf401bd4b75))
+
 ## [1.9.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.2...v1.9.0-dev.3) (2026-12-12)
 
 ### 🔧 Improvements
