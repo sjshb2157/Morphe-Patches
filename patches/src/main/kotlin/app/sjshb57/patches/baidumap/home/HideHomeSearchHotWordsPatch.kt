@@ -1,14 +1,14 @@
 package app.sjshb57.patches.baidumap.home
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
+import app.sjshb57.patches.baidumap.baiduMapMethod
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 
 @Suppress("unused")
@@ -22,9 +22,7 @@ val hideHomeSearchHotWordsPatch = patch(
 
     execute {
         val owner = "Lcom/baidu/baidumaps/aihome/search/SearchPresenter;"
-        val method = mutableClassDefBy(owner).methods.single {
-            it.name == "showSwitcherResult" && it.parameterTypes.isEmpty() && it.returnType == "V"
-        }
+        val method = baiduMapMethod("aihome/search/SearchPresenter", "showSwitcherResult()V")
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
         fun referenceAt(index: Int) = instructions.getOrNull(index)?.getReference<Reference>()?.toString()
@@ -35,7 +33,7 @@ val hideHomeSearchHotWordsPatch = patch(
         val result = instructions[linkage + 1]
         val branch = instructions[linkage + 2] as BuilderOffsetInstruction
         check(result.opcode == Opcode.MOVE_RESULT && branch.opcode == Opcode.IF_EQZ &&
-            (result as OneRegisterInstruction).registerA == (branch as OneRegisterInstruction).registerA &&
+            result.registersUsed.single() == branch.registersUsed.single() &&
             instructions[linkage + 3].opcode == Opcode.RETURN_VOID) { "Unexpected search linkage branch" }
         val start = branch.target.location.index
         check(instructions.getOrNull(start)?.opcode == Opcode.IGET_OBJECT &&
