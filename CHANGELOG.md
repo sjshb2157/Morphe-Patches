@@ -1,3 +1,9 @@
+## [1.8.1-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.5...v1.8.1-dev.6) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* 保留指令替换的控制流和调用格式 ([07a0267](https://github.com/sjshb57/Morphe-Patches/commit/07a0267889ab75eb86294e273c4fa4b8ff135b1e))
+
 ## [1.8.1-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.4...v1.8.1-dev.5) (2026-12-12)
 
 ### 🔧 Improvements
