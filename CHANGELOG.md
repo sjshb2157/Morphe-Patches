@@ -1,3 +1,9 @@
+## [1.9.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 统一运行时扩展模块命名 ([8446ab0](https://github.com/sjshb57/Morphe-Patches/commit/8446ab0949639dbbbad247ceaf99bc7eb1078e26))
+
 ## [1.9.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1...v1.9.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
