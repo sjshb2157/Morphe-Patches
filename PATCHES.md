@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.9.0-dev.6** (`dev`) · **125 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.9.0-dev.7** (`dev`) · **126 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -177,6 +177,7 @@
 | **Hide Search Corner Badges** | Hides promotional corner badges on the search page shortcuts. |
 | **Hide Search Detail AI Tab** | Hides the AI assistant tab on the place detail page. |
 | **Hide Search Detail Taxi Promotions** | Hides the taxi button promotional badge, banner and animation on the place detail page. |
+| **Hide Search Detail Toolbar Buttons** | Hides the write review and report buttons on the place detail toolbar. |
 | **Hide Search Trending Rank** | Hides the ranking card on the search page while retaining search history. |
 | **Hide Search Voice Bar** | Hides the floating voice prompt on the search page while retaining the keyboard. |
 | **Hide Splash Ads** | Skips the home map startup and resume advertisement display paths. |

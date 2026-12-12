@@ -1,3 +1,9 @@
+## [1.9.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.6...v1.9.0-dev.7) (2026-12-12)
+
+### ✨ New Features
+
+* **百度地图:** 完善全屏详情页标签及工具栏精简 ([813e815](https://github.com/sjshb57/Morphe-Patches/commit/813e815305988060f05f2a7831c582394637e962))
+
 ## [1.9.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2026-12-12)
 
 ### 🔧 Improvements
