@@ -30,7 +30,6 @@ val hideHomeEventEntryPatch = patch(
                 it.references("$owner->doEventEntryShowAnim()V")
         }
 
-        // Suppress only the two promotional entry display paths.
         normal.returnEarly()
         splash.returnEarly()
     }

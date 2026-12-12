@@ -32,7 +32,6 @@ val hideHomeYellowBannerPatch = patch(
                 it.references("$owner->showYbBannerAnim()V")
         }
 
-        // Keep banner initialization, cleanup and other map components intact.
         single.returnEarly()
         rotating.returnEarly()
     }

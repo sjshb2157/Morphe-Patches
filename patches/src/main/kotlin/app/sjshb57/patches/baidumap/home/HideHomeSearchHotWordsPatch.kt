@@ -49,7 +49,6 @@ val hideHomeSearchHotWordsPatch = patch(
             "Unexpected default search hint path"
         }
 
-        // Reuse the native default hint path; keep the independent linkage path intact.
         method.replaceInstruction(start, BuilderInstruction30t(Opcode.GOTO_32, implementation.newLabelForIndex(fallback)))
     }
 }

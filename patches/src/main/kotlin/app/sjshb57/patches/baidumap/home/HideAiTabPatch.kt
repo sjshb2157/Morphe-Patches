@@ -33,7 +33,6 @@ val hideAiTabPatch = patch(
         fun referenceAt(index: Int) = instructions.getOrNull(index)?.getReference<Reference>()
         fun callIndex(name: String) = method.referenceIndex(Opcode.INVOKE_DIRECT, "$owner->$name()V")
 
-        // Identify the branch that skips the third tab, not the obfuscated configuration getter.
         val update = callIndex("updateThirdTab")
         val branch = (0 until update).single { index ->
             val jump = instructions[index] as? BuilderOffsetInstruction
@@ -59,7 +58,6 @@ val hideAiTabPatch = patch(
         check(overlay > hidden) { "Unexpected AI overlay placement" }
         val resultRegister = method.registerName(register)
 
-        // Keep the original visibility branches, tab count and alignment.
         method.addInstructions(overlay, """
             iget-object t0, p0, Lcom/baidu/mapframework/uicomponent/mvvm/MVVMPresenter;->component:Lcom/baidu/mapframework/uicomponent/mvvm/MVVMComponent;
             check-cast t0, Lcom/baidu/baidumaps/aihome/panel/HomeUIComponent;

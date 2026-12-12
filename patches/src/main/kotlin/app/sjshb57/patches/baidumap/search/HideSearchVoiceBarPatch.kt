@@ -54,7 +54,6 @@ val hideSearchVoiceBarPatch = patch(
             implementation.tryBlocks.isEmpty() &&
             !instructions.hasBranchTargetIn(start until end)) { "Unexpected search voice bar creation path" }
 
-        // Keep the previous bar cleanup and native keyboard lifecycle.
         method.removeInstructions(start, pattern.size)
     }
 }

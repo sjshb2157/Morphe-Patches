@@ -44,7 +44,6 @@ val hideSearchTrendingRankPatch = patch(
             result.opcode == Opcode.RETURN_OBJECT && result.registerA == allocation.registerA &&
             target > field + 1) { "Unexpected search ranking empty-list path" }
 
-        // Return the native empty ranking list before creating the card model.
         method.replaceInstruction(field + 1, BuilderInstruction30t(Opcode.GOTO_32, branch.target))
     }
 }

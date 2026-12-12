@@ -59,7 +59,6 @@ val hideSplashAdsPatch = patch(
         val coldCall = ci.indices.single { ref(ci[it]).toString() == show }
         val warmCall = wi.indices.single { ref(wi[it]).toString() == show }
 
-        // Reuse the existing no-ad startup notification; do not report an ad impression.
         val notLauncher = ci.indices.single { isText(ci[it], "notLauncher") }
         val fallback = notLauncher + 2
         val pattern = listOf(Opcode.SGET_OBJECT, Opcode.IGET_OBJECT, Opcode.INVOKE_STATIC,
@@ -72,7 +71,6 @@ val hideSplashAdsPatch = patch(
             } >= 2 && fallback + pattern.size <= coldCall &&
             ci.getOrNull(coldCall + 1)?.opcode == Opcode.RETURN_VOID) { "Unexpected startup notification path" }
 
-        // Redirect before loading the ad string, while the notification flag is still an int.
         val coldStart = coldCall - 2
         val result = ci.getOrNull(coldCall - 1) as? OneRegisterInstruction
         val flag = ci[fallback + 4] as TwoRegisterInstruction
@@ -85,7 +83,6 @@ val hideSplashAdsPatch = patch(
             coldImpl.tryBlocks.isEmpty() &&
             !ci.hasBranchTargetIn((coldStart + 1)..coldCall)) { "Unexpected cold splash data path" }
 
-        // Reuse the existing resume branch that does not display an ad.
         val warmBranch = warmCall - 3
         check(wi.getOrNull(warmBranch)?.opcode == Opcode.IF_EQZ &&
             isText(wi.getOrNull(warmBranch + 1), "active") &&
