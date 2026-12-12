@@ -1,3 +1,9 @@
+## [1.9.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简首页 AI 容器空值判断 ([7f5cb00](https://github.com/sjshb57/Morphe-Patches/commit/7f5cb005e90c2c327309e7f1bc0873509c2a9c85))
+
 ## [1.9.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.3...v1.9.0-dev.4) (2026-12-12)
 
 ### 🐛 Bug Fixes
