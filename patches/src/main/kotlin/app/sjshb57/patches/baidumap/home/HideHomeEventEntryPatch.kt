@@ -1,8 +1,8 @@
 package app.sjshb57.patches.baidumap.home
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.baidumap.references
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
@@ -31,7 +31,7 @@ val hideHomeEventEntryPatch = patch(
         }
 
         // Suppress only the two promotional entry display paths.
-        normal.addInstruction(0, "return-void")
-        splash.addInstruction(0, "return-void")
+        normal.returnEarly()
+        splash.returnEarly()
     }
 }

@@ -1,12 +1,16 @@
 package app.sjshb57.patches.baidumap.search
 
+import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.reference.Reference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 @Suppress("unused")
 val hideSearchVoiceBarPatch = patch(
@@ -22,15 +26,15 @@ val hideSearchVoiceBarPatch = patch(
         val voice = "Lcom/baidu/baidumaps/poi/newpoi/home/widget/VoiceBar;"
         val method = mutableClassDefBy(owner).methods.single { method ->
             method.parameterTypes.map(CharSequence::toString) == listOf("Z", owner) &&
-                method.returnType == "V" && method.implementation?.instructions?.any {
+                method.returnType == "V" && (method as Method).instructionsOrNull?.any {
                     it.opcode == Opcode.NEW_INSTANCE &&
-                        (it as? ReferenceInstruction)?.reference?.toString() == voice
+                        it.getReference<TypeReference>()?.type == voice
                 } == true
         }
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
         fun referenceAt(index: Int) =
-            (instructions.getOrNull(index) as? ReferenceInstruction)?.reference?.toString()
+            instructions.getOrNull(index)?.getReference<Reference>()?.toString()
 
         val start = instructions.indices.single {
             instructions[it].opcode == Opcode.NEW_INSTANCE && referenceAt(it) == voice

@@ -3,12 +3,11 @@ package app.sjshb57.patches.baidumap.taxi
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.referenceIndex
 import app.sjshb57.patches.baidumap.references
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 @Suppress("unused")
 val hideTaxiMyPromotionsPatch = patch(
@@ -33,10 +32,10 @@ val hideTaxiMyPromotionsPatch = patch(
         val instructions = checkNotNull(method.implementation).instructions
         val matches = fields.map { field ->
             val index = method.referenceIndex(Opcode.IGET_OBJECT, field)
-            val register = (instructions[index] as TwoRegisterInstruction).registerA
+            val register = instructions[index].registersUsed.first()
             val branch = instructions.getOrNull(index + 1)
             check(branch?.opcode == Opcode.IF_EQZ &&
-                (branch as OneRegisterInstruction).registerA == register) {
+                branch.registersUsed.singleOrNull() == register) {
                 "Unexpected taxi user center list branch: $field"
             }
             index to register

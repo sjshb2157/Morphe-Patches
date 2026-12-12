@@ -6,11 +6,11 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -53,14 +53,14 @@ val hideTaxiCornerBadgesPatch = patch(
                 instructions.getOrNull(i + 3)?.opcode == Opcode.CONST &&
                 instructions.getOrNull(i + 4)?.opcode == Opcode.IF_NEZ
         }
-        val result = instructions[index + 2] as OneRegisterInstruction
+        val result = instructions[index + 2].registersUsed.single()
         val branch = instructions[index + 4] as BuilderOffsetInstruction
         val target = branch.target.location.index
-        check((branch as OneRegisterInstruction).registerA == result.registerA &&
+        check(branch.registersUsed.singleOrNull() == result &&
             (instructions.getOrNull(target) as? NarrowLiteralInstruction)?.narrowLiteral == 0 &&
             instructions.getOrNull(target + 1)?.getReference<MethodReference>()?.toString() ==
                 "$holder->setVisible(IZ)$holder") { "Unexpected taxi badge visibility branch" }
 
-        method.addInstruction(index + 3, "const/16 v${result.registerA}, 0x1")
+        method.addInstruction(index + 3, "const/16 v$result, 0x1")
     }
 }

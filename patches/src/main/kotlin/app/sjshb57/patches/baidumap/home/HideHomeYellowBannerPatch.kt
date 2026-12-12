@@ -1,8 +1,8 @@
 package app.sjshb57.patches.baidumap.home
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.baidumap.references
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
@@ -33,7 +33,7 @@ val hideHomeYellowBannerPatch = patch(
         }
 
         // Keep banner initialization, cleanup and other map components intact.
-        single.addInstruction(0, "return-void")
-        rotating.addInstruction(0, "return-void")
+        single.returnEarly()
+        rotating.returnEarly()
     }
 }

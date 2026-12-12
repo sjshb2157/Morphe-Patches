@@ -1,12 +1,15 @@
 package app.sjshb57.patches.baidumap.misc
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 @Suppress("unused")
@@ -26,11 +29,10 @@ val hideVersionUpdateDialogPatch = patch(
         val popupDate = "Lcom/baidu/mapframework/common/customize/util/CstmUtility;->recordLastPopupDate()V"
         val utility = "Lcom/baidu/mapframework/common/customize/util/CstmUtility;"
 
-        fun reference(instruction: Any?) =
-            (instruction as? ReferenceInstruction)?.reference?.toString()
+        fun reference(instruction: Instruction?) = instruction?.getReference<MethodReference>()?.toString()
 
         val method = mutableClassDefBy(owner).methods.single { candidate ->
-            val instructions = candidate.implementation?.instructions ?: return@single false
+            val instructions = (candidate as Method).instructionsOrNull ?: return@single false
             candidate.returnType == "V" && candidate.parameterTypes.isEmpty() &&
                 instructions.any { reference(it) == showDialog } &&
                 instructions.any { reference(it) == homeDialog } &&
@@ -39,7 +41,7 @@ val hideVersionUpdateDialogPatch = patch(
         }
         val instructions = checkNotNull(method.implementation).instructions
         val index = instructions.indices.single { i ->
-            val call = (instructions[i] as? ReferenceInstruction)?.reference as? MethodReference
+            val call = instructions[i].getReference<MethodReference>()
             instructions[i].opcode == Opcode.INVOKE_VIRTUAL &&
                 call != null && call.definingClass == owner && call.parameterTypes.isEmpty() &&
                 call.returnType == "Landroid/view/View;" &&

@@ -1,16 +1,20 @@
 package app.sjshb57.patches.baidumap.home
 
+import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
+import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.Reference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 @Suppress("unused")
@@ -28,18 +32,18 @@ val hideSplashAdsPatch = patch(
         val display = methods.single { method ->
             method.returnType == "V" && method.parameterTypes.map(CharSequence::toString) ==
                 listOf("Ljava/lang/String;", "Z", "Ljava/lang/String;") &&
-                method.implementation?.instructions?.any {
-                    it.opcode == Opcode.NEW_INSTANCE && (it as? ReferenceInstruction)?.reference.toString() ==
+                (method as Method).instructionsOrNull?.any {
+                    it.opcode == Opcode.NEW_INSTANCE && it.getReference<Reference>().toString() ==
                         "Lcom/baidu/baidumaps/splash/view/SplashViewContainer;"
-                } == true && method.implementation?.instructions?.any {
-                    (it as? ReferenceInstruction)?.reference.toString() ==
+                } == true && (method as Method).instructionsOrNull?.any {
+                    it.getReference<Reference>().toString() ==
                         "Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V"
                 } == true
         }
         val show = "$owner->${display.name}(Ljava/lang/String;ZLjava/lang/String;)V"
         val callers = methods.filter { method ->
-            method.implementation?.instructions?.any {
-                it.opcode == Opcode.INVOKE_VIRTUAL && (it as? ReferenceInstruction)?.reference.toString() == show
+            (method as Method).instructionsOrNull?.any {
+                it.opcode == Opcode.INVOKE_VIRTUAL && it.getReference<Reference>().toString() == show
             } == true
         }
         check(callers.size == 2) { "Unexpected splash display callers" }
@@ -49,8 +53,8 @@ val hideSplashAdsPatch = patch(
         val warmImpl = checkNotNull(warm.implementation)
         val ci = coldImpl.instructions
         val wi = warmImpl.instructions
-        fun ref(instruction: Any?) = (instruction as? ReferenceInstruction)?.reference
-        fun isText(instruction: Any?, text: String) = (ref(instruction) as? StringReference)?.string == text
+        fun ref(instruction: Instruction?) = instruction?.getReference<Reference>()
+        fun isText(instruction: Instruction?, text: String) = instruction?.getReference<StringReference>()?.string == text
         val coldCall = ci.indices.single { ref(ci[it]).toString() == show }
         val warmCall = wi.indices.single { ref(wi[it]).toString() == show }
 

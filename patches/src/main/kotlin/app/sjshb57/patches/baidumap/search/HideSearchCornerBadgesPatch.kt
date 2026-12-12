@@ -46,7 +46,7 @@ val hideSearchCornerBadgesPatch = patch(
             hidden.registerA == visible.registerA &&
             condition.opcode == Opcode.IF_EQZ && condition.target.location.index == index - 1 &&
             jump.opcode == Opcode.GOTO && jump.target.location.index == index &&
-            instructions[index].registersUsed.toList().getOrNull(1) == visible.registerA &&
+            instructions[index].registersUsed.getOrNull(1) == visible.registerA &&
             instructions.getOrNull(index + 1)?.getReference<MethodReference>()?.toString() == badge) {
             "Unexpected search corner badge visibility branch"
         }

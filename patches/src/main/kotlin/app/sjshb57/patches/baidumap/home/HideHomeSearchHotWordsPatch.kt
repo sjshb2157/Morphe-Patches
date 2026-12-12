@@ -3,12 +3,13 @@ package app.sjshb57.patches.baidumap.home
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.Reference
 
 @Suppress("unused")
 val hideHomeSearchHotWordsPatch = patch(
@@ -26,7 +27,7 @@ val hideHomeSearchHotWordsPatch = patch(
         }
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
-        fun referenceAt(index: Int) = (instructions.getOrNull(index) as? ReferenceInstruction)?.reference?.toString()
+        fun referenceAt(index: Int) = instructions.getOrNull(index)?.getReference<Reference>()?.toString()
         fun calls(index: Int, name: String) = instructions.getOrNull(index)?.opcode == Opcode.INVOKE_DIRECT &&
             referenceAt(index) == "$owner->$name"
 

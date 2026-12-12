@@ -3,12 +3,11 @@ package app.sjshb57.patches.baidumap.search
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.baiduMapMethod
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 @Suppress("unused")
@@ -37,12 +36,12 @@ val hideSearchDetailAiTabPatch = patch(
                 instructions[i + 2].getReference<MethodReference>()?.toString() ==
                 "$callback->success(Ljava/lang/String;)V"
         }
-        val result = instructions[index + 1] as OneRegisterInstruction
-        val call = instructions[index + 2] as FiveRegisterInstruction
-        check(call.registerCount == 2 && call.registerD == result.registerA) {
+        val result = instructions[index + 1].registersUsed.single()
+        val call = instructions[index + 2].registersUsed
+        check(call.size == 2 && call[1] == result) {
             "Unexpected detail tab callback data flow"
         }
-        val register = method.registerName(result.registerA)
+        val register = method.registerName(result)
         method.addInstructions(index + 2, """
             invoke-static/range {$register .. $register}, Lapp/morphe/extension/baidumap/search/SearchDetailAiTabFilter;->filter(Ljava/lang/String;)Ljava/lang/String;
             move-result-object $register

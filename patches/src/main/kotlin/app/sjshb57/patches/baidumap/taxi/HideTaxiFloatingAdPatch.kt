@@ -1,7 +1,7 @@
 package app.sjshb57.patches.baidumap.taxi
 
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getMutableMethod
@@ -100,7 +100,7 @@ val hideTaxiFloatingAdPatch = patch(
         val displayRegister = displayMatch.value.registersUsed.single()
         check(hideRegister == displayRegister) { "Controller receiver mismatch" }
 
-        target.replaceInstructions(
+        target.replaceInstruction(
             displayIndex,
             "invoke-virtual { v$displayRegister }, $disableReference"
         )

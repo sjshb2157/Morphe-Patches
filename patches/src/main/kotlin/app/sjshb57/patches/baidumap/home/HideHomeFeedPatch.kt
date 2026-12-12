@@ -2,13 +2,15 @@ package app.sjshb57.patches.baidumap.home
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.p0Register
 import app.sjshb57.patches.baidumap.baiduMapMethod
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
 val hideHomeFeedPatch = patch(
@@ -24,11 +26,11 @@ val hideHomeFeedPatch = patch(
         val method = baiduMapMethod("duhelper/commute/FeedUIComponent", "getView()Landroid/view/View;")
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
-        val receiver = implementation.registerCount - 1
+        val receiver = method.p0Register
         val index = instructions.indices.single { index ->
             val instruction = instructions[index]
             instruction.opcode == Opcode.IGET_OBJECT &&
-                (instruction as? ReferenceInstruction)?.reference?.toString() ==
+                instruction.getReference<FieldReference>()?.toString() ==
                 "$owner->rootView:Landroid/widget/FrameLayout;" &&
                 instructions.getOrNull(index + 1)?.opcode == Opcode.RETURN_OBJECT
         }
