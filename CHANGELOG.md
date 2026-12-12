@@ -1,3 +1,9 @@
+## [1.9.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简运行时扩展与诊断代码 ([d40b8f2](https://github.com/sjshb57/Morphe-Patches/commit/d40b8f298bcac9a027f55dcf99506e59b376fddf))
+
 ## [1.9.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2026-12-12)
 
 ### 🔧 Improvements
