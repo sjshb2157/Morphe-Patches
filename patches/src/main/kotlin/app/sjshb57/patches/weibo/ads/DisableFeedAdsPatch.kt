@@ -8,9 +8,9 @@ import app.sjshb57.patches.weibo.referenceIndex
 import app.sjshb57.patches.weibo.requireReference
 import app.sjshb57.patches.weibo.weiboMethod
 import com.android.tools.smali.dexlib2.Opcode
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 @Suppress("unused")
@@ -61,11 +61,11 @@ val disableFeedAdsPatch = patch(
             "Lcom/weico/international/flux/manager/UMConfig;->getConfigBool\$default(Ljava/lang/String;ZILjava/lang/Object;)Z"
         )
         val instructions = filter.implementation!!.instructions
-        val key = ((instructions[config - 3] as? ReferenceInstruction)?.reference as? StringReference)?.string
+        val key = instructions[config - 3].getReference<StringReference>()?.string
         check(key == "BOOL_UVE_FEED_AD_BLOCK")
         val result = instructions[config + 1]
         check(result.opcode == Opcode.MOVE_RESULT)
-        val register = (result as OneRegisterInstruction).registerA
+        val register = result.registersUsed.single()
         filter.replaceInstruction(config + 1, "const/4 v$register, 0x1")
 
         val decorateFilter = weiboMethod(
@@ -82,8 +82,8 @@ val disableFeedAdsPatch = patch(
         check(filterInstructions[predicate + 1].opcode == Opcode.MOVE_RESULT &&
             value.opcode == Opcode.CONST_4 && (value as NarrowLiteralInstruction).narrowLiteral == 0 &&
             filterInstructions[predicate + 3].opcode == Opcode.IF_EQZ && returnValue.opcode == Opcode.RETURN)
-        val valueRegister = (value as OneRegisterInstruction).registerA
-        check((returnValue as OneRegisterInstruction).registerA == valueRegister)
+        val valueRegister = value.registersUsed.single()
+        check(returnValue.registersUsed.single() == valueRegister)
         decorateFilter.replaceInstruction(predicate + 2, "const/4 v$valueRegister, 0x1")
     }
 }

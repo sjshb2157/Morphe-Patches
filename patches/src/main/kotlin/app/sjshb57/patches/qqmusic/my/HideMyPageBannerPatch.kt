@@ -1,6 +1,6 @@
 package app.sjshb57.patches.qqmusic.my
 
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -40,7 +40,7 @@ val hideMyPageBannerPatch = patch(
     execute {
         val target = MyPageBannerFingerprint.matchAll().single()
         val match = target.instructionMatches.last()
-        val register = target.method.registerName((target.method.implementation!!.instructions[match.index] as OneRegisterInstruction).registerA)
+        val register = target.method.registerName(target.method.implementation!!.instructions[match.index].registersUsed.single())
         target.method.addInstructions(
             match.index + 1,
             $$"""
