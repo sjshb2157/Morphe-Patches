@@ -1,3 +1,9 @@
+## [1.9.0-dev.8](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.7...v1.9.0-dev.8) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 统一 Patcher API 使用 ([b9a25ff](https://github.com/sjshb57/Morphe-Patches/commit/b9a25ffaa7119bec5882763eea7f0801157e6936))
+
 ## [1.9.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0-dev.6...v1.9.0-dev.7) (2026-12-12)
 
 ### ✨ New Features
