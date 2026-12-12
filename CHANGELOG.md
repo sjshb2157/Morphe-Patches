@@ -1,3 +1,13 @@
+## [1.8.1-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.4...v1.8.1-dev.5) (2026-12-12)
+
+### 🔧 Improvements
+
+* 统一 Patcher 2.9.0 指令与寄存器 API ([98e1575](https://github.com/sjshb57/Morphe-Patches/commit/98e157581dbfe9dad6bfed3918b56bcccdee6f8a))
+
+### 🐛 Bug Fixes
+
+* 修复 Patcher API 迁移后的编译与范围调用 ([3264d18](https://github.com/sjshb57/Morphe-Patches/commit/3264d1846623fe87d87f75daf42e5f68a2e2eed4))
+
 ## [1.8.1-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.3...v1.8.1-dev.4) (2026-12-11)
 
 ### 🔧 Improvements
