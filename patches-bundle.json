@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T03:15:04",
-  "description": "## [1.8.1-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.4...v1.8.1-dev.5) (2026-12-12)\n\n### 🔧 Improvements\n\n* 统一 Patcher 2.9.0 指令与寄存器 API ([98e1575](https://github.com/sjshb57/Morphe-Patches/commit/98e157581dbfe9dad6bfed3918b56bcccdee6f8a))\n\n### 🐛 Bug Fixes\n\n* 修复 Patcher API 迁移后的编译与范围调用 ([3264d18](https://github.com/sjshb57/Morphe-Patches/commit/3264d1846623fe87d87f75daf42e5f68a2e2eed4))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.8.1-dev.5/patches-1.8.1-dev.5.mpp",
+  "created_at": "2026-12-12T03:51:32",
+  "description": "## [1.8.1-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1-dev.5...v1.8.1-dev.6) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* 保留指令替换的控制流和调用格式 ([07a0267](https://github.com/sjshb57/Morphe-Patches/commit/07a0267889ab75eb86294e273c4fa4b8ff135b1e))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.8.1-dev.6/patches-1.8.1-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.8.1-dev.5"
+  "version": "1.8.1-dev.6"
 }
