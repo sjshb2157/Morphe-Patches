@@ -1,11 +1,11 @@
 package app.sjshb57.patches.neatreader.account
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -47,7 +47,7 @@ val hideMembershipPromotionsPatch = patch(
         calls.asReversed().forEach { index ->
             val registers = code[index].registersUsed
             check(registers.size == 2)
-            method.addInstructions(index, "const/16 v${registers[1]}, 0x8")
+            method.addInstructionsAtControlFlowLabel(index, "const/16 v${registers[1]}, 0x8")
         }
     }
 }

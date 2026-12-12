@@ -35,7 +35,7 @@ val disableUpdateCheckPatch = patch(
             it.opcode == Opcode.SGET_OBJECT && it.registersUsed.singleOrNull() == resultRegister
         }
         val unit = unitLoad.getReference<FieldReference>() ?: error("Update Unit field not found")
-        prompt.addInstructions(0, "sget-object t0, $unit\nreturn-object t0")
+        prompt.addInstructions(0, "sget-object v0, $unit\nreturn-object v0")
 
         val checkVersion = Fingerprint(
             name = "invokeSuspend",
@@ -46,9 +46,10 @@ val disableUpdateCheckPatch = patch(
         val url = code.indices.single { code[it].getReference<StringReference>()?.string == VERSION_URL }
         check(code[url - 1].opcode == Opcode.NEW_INSTANCE &&
             code[url - 1].getReference<TypeReference>()?.type == "Ljava/net/URL;")
-        check((url - 1 downTo 0).any {
+        val versionUnitLoad = (url - 1 downTo 0).first {
             code[it].opcode == Opcode.SGET_OBJECT && code[it].getReference<FieldReference>() == unit
-        })
-        checkVersion.addInstructions(url - 1, "sget-object t0, $unit\nreturn-object t0")
+        }
+        val register = code[versionUnitLoad].registersUsed.single()
+        checkVersion.addInstructions(url - 1, "sget-object v$register, $unit\nreturn-object v$register")
     }
 }

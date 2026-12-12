@@ -42,7 +42,7 @@ val disableAdvertisingIdPatch = patch(
         matches.values.forEach { (classDef, originalMethod) ->
             val clazz = mutableClassDefBy(classDef)
             val method = clazz.methods.single {
-                it.name == originalMethod.name && it.returnType == originalMethod.returnType &&
+                it.name == originalMethod.name && it.returnType == "V" && it.parameterTypes.size == 1 &&
                     it.parameterTypes.map { p -> p.toString() } == originalMethod.parameterTypes.map { p -> p.toString() }
             }
             val body = method.implementation!!

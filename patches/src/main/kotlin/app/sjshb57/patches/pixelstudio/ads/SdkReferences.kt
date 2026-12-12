@@ -2,7 +2,7 @@ package app.sjshb57.patches.pixelstudio.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getMutableMethod
@@ -58,9 +58,7 @@ internal fun rewriteForwarders(removedTypes: Set<String>) {
                 }
                 val registers = instruction.registersUsed
                 check(registers.isNotEmpty()) { "Unexpected forwarding registers for $reference" }
-                val isRange = instruction.opcode == Opcode.INVOKE_STATIC_RANGE ||
-                    registers.size > 5 || registers.zipWithNext().all { (first, second) -> second == first + 1 }
-                val arguments = if (isRange) {
+                val arguments = if (instruction.opcode == Opcode.INVOKE_STATIC_RANGE) {
                     check(registers.zipWithNext().all { (first, second) -> second == first + 1 })
                     "/range {v${registers.first()} .. v${registers.last()}}"
                 } else {
@@ -73,7 +71,7 @@ internal fun rewriteForwarders(removedTypes: Set<String>) {
             if (edits.isNotEmpty()) {
                 val mutable = method.getMutableMethod()
                 edits.sortedByDescending { it.first }.forEach { (index, replacement) ->
-                    mutable.replaceInstructions(index, replacement)
+                    mutable.replaceInstruction(index, replacement)
                 }
             }
         }

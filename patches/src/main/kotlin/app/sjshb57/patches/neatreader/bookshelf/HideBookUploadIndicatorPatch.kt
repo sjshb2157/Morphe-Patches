@@ -1,7 +1,7 @@
 package app.sjshb57.patches.neatreader.bookshelf
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
@@ -75,7 +75,7 @@ val hideBookUploadIndicatorPatch = patch(
             check(visibilityConstants.distinct().size == fields.size)
             visibilityConstants.asReversed().forEach { index ->
                 val register = code[index].registersUsed.single()
-                method.replaceInstructions(index, "const/4 v$register, 0x0")
+                method.replaceInstruction(index, "const/4 v$register, 0x0")
             }
         }
     }

@@ -1,5 +1,6 @@
 package app.sjshb57.patches.vomic.cleanup
 
+import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
@@ -70,13 +71,15 @@ val removeSdkPatch = patch(
     category("Cleanup")
     dependsOn(cleanVomicManifestPatch)
     execute {
-        val removed = removeClasses { classDef ->
+        val types = mutableSetOf<String>()
+        classDefForEach { classDef ->
             val type = classDef.type
             val name = type.substringAfterLast('/')
-            type !in retainedClasses && name != "R;" && !name.startsWith("R$") &&
-                (type in sdkClasses || sdkPrefixes.any { type.startsWith(it) })
+            if (type !in retainedClasses && name != "R;" && !name.startsWith("R$") &&
+                (type in sdkClasses || sdkPrefixes.any { type.startsWith(it) })) types += type
         }
-        check(removed == 10964) { "Unexpected vomic SDK class count: $removed"}
+        check(types.size == 10964) { "Unexpected vomic SDK class count: ${types.size}" }
+        check(removeClasses(types) == types.size)
     }
     finalize {
         val entries = listApkEntries().toSet()

@@ -1,6 +1,6 @@
 package app.sjshb57.patches.weibo.discovery
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.registersUsed
@@ -33,16 +33,16 @@ val hideFirstDiscoveryEntryPatch = patch(
         val displayRegisters = instructions[display].registersUsed
         check(displayRegisters.size == 6)
         val holder = displayRegisters.last()
+        method.replaceInstruction(first + 1, "const/4 v$result, 0x0")
         val tipId = resourceId(ResourceType.ID, "trend_tip1").toString(16)
         method.addInstructions(display + 1, """
-            const t0, 0x$tipId
-            invoke-virtual { v$holder, t0 }, Lcom/weico/international/activity/v4/ViewHolder;->getImageView(I)Landroid/widget/ImageView;
-            move-result-object t0
-            if-eqz t0, :done
-            const/16 t1, 0x8
-            invoke-virtual { t0, t1 }, Landroid/widget/ImageView;->setVisibility(I)V
+            const v0, 0x$tipId
+            invoke-virtual {v$holder, v0}, Lcom/weico/international/activity/v4/ViewHolder;->getImageView(I)Landroid/widget/ImageView;
+            move-result-object v0
+            if-eqz v0, :done
+            const/16 v2, 0x8
+            invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setVisibility(I)V
             :done
         """.trimIndent())
-        method.replaceInstructions(first + 1, "const/4 v$result, 0x0")
     }
 }

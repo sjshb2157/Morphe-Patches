@@ -1,9 +1,9 @@
 package app.sjshb57.patches.weibo
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
@@ -52,7 +52,7 @@ internal fun MutableMethod.forceGone(index: Int) {
     requireReference(index, Opcode.INVOKE_VIRTUAL, "Landroid/view/View;->setVisibility(I)V")
     val registers = implementation!!.instructions[index].registersUsed
     check(registers.size == 2)
-    addInstructions(index, "const/16 v${registers[1]}, 0x8")
+    addInstructionsAtControlFlowLabel(index, "const/16 v${registers[1]}, 0x8")
 }
 
 internal fun replaceWeiboBody(owner: String, signature: String, registers: Int, code: String) {

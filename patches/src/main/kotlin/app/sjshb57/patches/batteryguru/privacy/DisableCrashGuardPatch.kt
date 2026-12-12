@@ -52,12 +52,13 @@ val disableCrashGuardPatch = patch(
             listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/lang/String;") }.returnEarly()
         val read = guard.methods.single { it.returnType == "Ljava/io/ByteArrayInputStream;" &&
             it.parameterTypes.map { p -> p.toString() } == listOf("I") }
+        check(read.implementation!!.registerCount >= 2)
         read.addInstructions(0, """
-            const/4 t0, 0x0
-            new-array t1, t0, [B
-            new-instance t0, Ljava/io/ByteArrayInputStream;
-            invoke-direct {t0, t1}, Ljava/io/ByteArrayInputStream;-><init>([B)V
-            return-object t0
+            const/4 v1, 0x0
+            new-array v1, v1, [B
+            new-instance v0, Ljava/io/ByteArrayInputStream;
+            invoke-direct {v0, v1}, Ljava/io/ByteArrayInputStream;-><init>([B)V
+            return-object v0
         """)
         mutableClassDefBy("Lcrashguard/android/library/CrashGuard;")
             .methods.single { it.name == "start" && it.returnType == "V" && it.parameterTypes.isEmpty() }.returnEarly()
