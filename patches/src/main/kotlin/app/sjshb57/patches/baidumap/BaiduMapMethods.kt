@@ -5,6 +5,9 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderInstruction
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
+import com.android.tools.smali.dexlib2.builder.BuilderSwitchPayload
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 
@@ -25,3 +28,11 @@ internal fun MutableMethod.referenceIndex(opcode: Opcode, reference: String): In
 internal fun Method.references(reference: String): Boolean = instructionsOrNull?.any {
     it.getReference<Reference>()?.toString() == reference
 } == true
+
+internal fun List<BuilderInstruction>.hasBranchTargetIn(range: IntRange): Boolean = any { instruction ->
+    when (instruction) {
+        is BuilderOffsetInstruction -> instruction.target.location.index in range
+        is BuilderSwitchPayload -> instruction.switchElements.any { it.target.location.index in range }
+        else -> false
+    }
+}

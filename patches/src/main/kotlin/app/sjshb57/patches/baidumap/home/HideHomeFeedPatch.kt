@@ -1,7 +1,7 @@
 package app.sjshb57.patches.baidumap.home
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
 import app.sjshb57.patches.baidumap.baiduMapMethod
@@ -40,9 +40,11 @@ val hideHomeFeedPatch = patch(
             "Unexpected home feed root register"
         }
         val rootRegister = method.registerName(root)
-        method.addInstructions(index + 1, """
+        method.addInstructionsAtControlFlowLabel(index + 1, """
+            if-eqz $rootRegister, :morphe_feed_done
             const/16 t0, 0x8
             invoke-virtual {$rootRegister, t0}, Landroid/view/View;->setVisibility(I)V
+            :morphe_feed_done
         """.trimIndent())
     }
 }

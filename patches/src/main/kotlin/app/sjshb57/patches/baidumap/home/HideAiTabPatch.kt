@@ -1,9 +1,9 @@
 package app.sjshb57.patches.baidumap.home
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.baidumap.baiduMapMethod
 import app.sjshb57.patches.baidumap.referenceIndex
@@ -60,9 +60,10 @@ val hideAiTabPatch = patch(
         val resultRegister = method.registerName(register)
 
         // Keep the original visibility branches, tab count and alignment.
-        method.addInstructions(overlay, """
+        method.addInstructionsAtControlFlowLabel(overlay, """
             iget-object t0, p0, Lcom/baidu/mapframework/uicomponent/mvvm/MVVMPresenter;->component:Lcom/baidu/mapframework/uicomponent/mvvm/MVVMComponent;
             check-cast t0, Lcom/baidu/baidumaps/aihome/panel/HomeUIComponent;
+            if-eqz t0, :morphe_ai_tab_done
             iget-object t0, t0, Lcom/baidu/baidumaps/aihome/panel/HomeUIComponent;->ufoBinding:$binding
             if-eqz t0, :morphe_ai_tab_done
             const/16 t2, 0x8
@@ -107,16 +108,23 @@ val hideAiTabPatch = patch(
             "Unexpected secondary tab binding flow"
         }
         val panelRegister = panel.registerName(panelResult.registerA)
-        panel.addInstructions(panelOverlay, """
+        panel.addInstructionsAtControlFlowLabel(panelOverlay, """
             invoke-virtual {p0}, $panelOwner->getAihomeBinding()$binding
             move-result-object t0
+            if-eqz t0, :morphe_ai_panel_done
             const/16 t2, 0x8
             iget-object t1, t0, $binding->homeAiContainer:Landroid/widget/FrameLayout;
+            if-eqz t1, :morphe_ai_panel_touch
             invoke-virtual {t1, t2}, Landroid/view/View;->setVisibility(I)V
+            :morphe_ai_panel_touch
             iget-object t1, t0, $binding->newHomeAiTouchView:Landroid/view/View;
+            if-eqz t1, :morphe_ai_panel_shadow
             invoke-virtual {t1, t2}, Landroid/view/View;->setVisibility(I)V
+            :morphe_ai_panel_shadow
             iget-object t1, t0, $binding->newAiHomeTopShadow:Landroid/widget/ImageView;
+            if-eqz t1, :morphe_ai_panel_done
             invoke-virtual {t1, t2}, Landroid/view/View;->setVisibility(I)V
+            :morphe_ai_panel_done
         """.trimIndent())
         panel.addInstruction(configCall + 2, "const/4 $panelRegister, 0x0")
     }

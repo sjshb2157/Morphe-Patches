@@ -5,9 +5,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.sjshb57.patches.baidumap.hasBranchTargetIn
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -52,9 +52,7 @@ val hideSearchVoiceBarPatch = patch(
             referenceAt(start + 8) == "$owner->voiceBar:$voice" &&
             instructions.getOrNull(end)?.opcode == Opcode.RETURN_VOID &&
             implementation.tryBlocks.isEmpty() &&
-            instructions.filterIsInstance<BuilderOffsetInstruction>().none {
-                it.target.location.index in start until end
-            }) { "Unexpected search voice bar creation path" }
+            !instructions.hasBranchTargetIn(start until end)) { "Unexpected search voice bar creation path" }
 
         // Keep the previous bar cleanup and native keyboard lifecycle.
         method.removeInstructions(start, pattern.size)

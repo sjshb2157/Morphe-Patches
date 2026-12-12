@@ -6,6 +6,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.sjshb57.patches.baidumap.hasBranchTargetIn
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
@@ -82,9 +83,7 @@ val hideSplashAdsPatch = patch(
             source.endsWith("()Ljava/lang/String;") &&
             result?.opcode == Opcode.MOVE_RESULT_OBJECT && result.registerA == flag.registerA &&
             coldImpl.tryBlocks.isEmpty() &&
-            ci.filterIsInstance<BuilderOffsetInstruction>().none {
-                it.target.location.index in (coldStart + 1)..coldCall
-            }) { "Unexpected cold splash data path" }
+            !ci.hasBranchTargetIn((coldStart + 1)..coldCall)) { "Unexpected cold splash data path" }
 
         // Reuse the existing resume branch that does not display an ad.
         val warmBranch = warmCall - 3

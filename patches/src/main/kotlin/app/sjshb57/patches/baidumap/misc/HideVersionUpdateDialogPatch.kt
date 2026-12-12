@@ -5,9 +5,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.sjshb57.patches.baidumap.hasBranchTargetIn
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -50,9 +50,7 @@ val hideVersionUpdateDialogPatch = patch(
                 instructions.getOrNull(i + 3)?.opcode == Opcode.RETURN_VOID
         }
 
-        check(instructions.filterIsInstance<BuilderOffsetInstruction>().none {
-            it.target.location.index == index
-        }) { "Unexpected branch into update dialog creation" }
+        check(!instructions.hasBranchTargetIn(index..index)) { "Unexpected branch into update dialog creation" }
 
         method.addInstructions(index, """
             invoke-static {}, $utility->getInstance()$utility
