@@ -19,7 +19,7 @@ val hideSearchDetailAiTabPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_MAP)
     category("Search")
-    extendWith("extensions/baidumap/diagnostics.mpe")
+    extendWith("extensions/baidumap.mpe")
 
     execute {
         val callback = "Lcom/baidu/mapframework/braavos/CallbackContext;"

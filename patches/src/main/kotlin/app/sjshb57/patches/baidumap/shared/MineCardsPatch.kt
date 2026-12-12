@@ -86,7 +86,7 @@ private fun talosFeaturePatch(
 }
 
 internal val mineCardsPatch = patch {
-    extendWith("extensions/baidumap/diagnostics.mpe")
+    extendWith("extensions/baidumap.mpe")
 
     execute {
         hiddenCardIds.clear()
