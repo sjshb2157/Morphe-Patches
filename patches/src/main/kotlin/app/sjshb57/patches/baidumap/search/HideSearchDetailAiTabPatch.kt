@@ -1,7 +1,7 @@
 package app.sjshb57.patches.baidumap.search
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.baiduMapMethod
@@ -42,7 +42,7 @@ val hideSearchDetailAiTabPatch = patch(
             "Unexpected detail tab callback data flow"
         }
         val register = method.registerName(result)
-        method.addInstructionsAtControlFlowLabel(index + 2, """
+        method.addInstructions(index + 2, """
             invoke-static/range {$register .. $register}, Lapp/morphe/extension/baidumap/search/SearchDetailAiTabFilter;->filter(Ljava/lang/String;)Ljava/lang/String;
             move-result-object $register
         """.trimIndent())

@@ -1,9 +1,9 @@
 package app.sjshb57.patches.baidumap.home
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.baidumap.baiduMapMethod
 import app.sjshb57.patches.baidumap.referenceIndex
@@ -60,7 +60,7 @@ val hideAiTabPatch = patch(
         val resultRegister = method.registerName(register)
 
         // Keep the original visibility branches, tab count and alignment.
-        method.addInstructionsAtControlFlowLabel(overlay, """
+        method.addInstructions(overlay, """
             iget-object t0, p0, Lcom/baidu/mapframework/uicomponent/mvvm/MVVMPresenter;->component:Lcom/baidu/mapframework/uicomponent/mvvm/MVVMComponent;
             check-cast t0, Lcom/baidu/baidumaps/aihome/panel/HomeUIComponent;
             if-eqz t0, :morphe_ai_tab_done
@@ -108,7 +108,7 @@ val hideAiTabPatch = patch(
             "Unexpected secondary tab binding flow"
         }
         val panelRegister = panel.registerName(panelResult.registerA)
-        panel.addInstructionsAtControlFlowLabel(panelOverlay, """
+        panel.addInstructions(panelOverlay, """
             invoke-virtual {p0}, $panelOwner->getAihomeBinding()$binding
             move-result-object t0
             if-eqz t0, :morphe_ai_panel_done
