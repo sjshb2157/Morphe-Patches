@@ -1,3 +1,9 @@
+## [1.9.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.1...v1.9.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **百度地图:** 适配 22.3.0 并新增界面精简补丁 ([b647b04](https://github.com/sjshb57/Morphe-Patches/commit/b647b04bca561cd087819bd9017042679406093d))
+
 ## [1.8.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0...v1.8.1) (2026-12-12)
 
 ### 🔧 Improvements
