@@ -46,8 +46,11 @@ public final class SearchDetailAiTabFilter {
     }
 
     private static boolean isActive(Object value) {
+        if (value instanceof String) {
+            String text = ((String) value).trim();
+            return !text.isEmpty() && !"0".equals(text) && !"false".equalsIgnoreCase(text);
+        }
         return value != null && value != JSONObject.NULL && !Boolean.FALSE.equals(value)
-            && (!(value instanceof Number) || ((Number) value).doubleValue() != 0)
-            && !"".equals(value);
+            && (!(value instanceof Number) || ((Number) value).doubleValue() != 0);
     }
 }
