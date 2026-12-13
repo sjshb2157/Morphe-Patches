@@ -1,3 +1,9 @@
+## [1.10.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.2...v1.10.0-dev.3) (2026-12-13)
+
+### 🚀 Updated App Support
+
+* 同步上游模板 ([d3a0a0e](https://github.com/sjshb57/Morphe-Patches/commit/d3a0a0ecd778aef3c89bbe6f45ee8456670bc132))
+
 ## [1.10.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.1...v1.10.0-dev.2) (2026-12-12)
 
 ### 🔧 Improvements
