@@ -64,7 +64,7 @@ internal fun nearbyFeaturePatch(
     default = default,
 )
 
-private fun talosFeaturePatch(
+internal fun talosFeaturePatch(
     name: String,
     description: String,
     categoryName: String,

@@ -96,7 +96,8 @@ public final class MineCardAdapter {
             String canonicalPath = original.getPath();
             if (!canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapclient.userCenter/")
                     && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapclient.userSystem/")
-                    && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapcjh.pano/")) {
+                    && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapcjh.pano/")
+                    && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.pubTravel.rtBus/BMPTBus/")) {
                 return pkgPath;
             }
 
@@ -141,7 +142,8 @@ public final class MineCardAdapter {
         return "userCore".equals(pkgName)
                 || "userCenter".equals(pkgName)
                 || "messageCenter".equals(pkgName)
-                || "NearbyTalosPage".equals(pkgName);
+                || "NearbyTalosPage".equals(pkgName)
+                || ("BMPTBus".equals(pkgName) && HIDDEN_FEATURES.contains("busTaxiCornerBadge"));
     }
 
     static String filterBundle(
@@ -152,6 +154,11 @@ public final class MineCardAdapter {
         }
         if ("NearbyTalosPage".equals(pkgName)) {
             return filterNearbyFeatures(source, hiddenFeatures);
+        }
+        if ("BMPTBus".equals(pkgName)) {
+            return hiddenFeatures != null && hiddenFeatures.contains("busTaxiCornerBadge")
+                    ? replaceUnique(source, "s-if=\"item.red_name\"", "s-if=\"false\"")
+                    : source;
         }
         String result = filterCardList(source, hiddenIds);
         return filterFeatures(result, hiddenFeatures);
