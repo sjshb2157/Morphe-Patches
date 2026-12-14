@@ -1,3 +1,9 @@
+## [1.11.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.5...v1.11.0-dev.6) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 优化详情卡片过滤及导航界面补丁 ([5b899d0](https://github.com/sjshb57/Morphe-Patches/commit/5b899d0c79b5c2c892193ca06f2e59cf7aa9d274))
+
 ## [1.11.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.4...v1.11.0-dev.5) (2026-12-14)
 
 ### ✨ New Features
