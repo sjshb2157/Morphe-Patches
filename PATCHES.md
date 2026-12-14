@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0-dev.4** (`dev`) · **128 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0-dev.5** (`dev`) · **129 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -171,6 +171,7 @@
 | **Hide Mine Sign-in** | Hides the sign-in button and cash reward prompt on the Mine page. |
 | **Hide Mine Sports** | Hides the Baidu Sports card on the Mine page. |
 | **Hide Mine Voice Recommendations** | Hides the voice pack recommendation cards on the Mine page. |
+| **Hide Navigation Floating Ad** | Hides floating promotions on the driving route result page. |
 | **Hide Nearby Corner Badges** | Hides promotional corner badges on Nearby page grid items. |
 | **Hide Nearby Floating Ad** | Hides the bottom-right floating ad widget on the Nearby page. |
 | **Hide Search AI Tab** | Hides the AI recommendation tab on the search results page. |
