@@ -1,3 +1,9 @@
+## [1.10.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.5...v1.10.0-dev.6) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **百度地图:** 补充打车路线结果页安全中心图标隐藏 ([9cb1635](https://github.com/sjshb57/Morphe-Patches/commit/9cb163525a266ca4bae6a2632f6c66109751b766))
+
 ## [1.10.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.4...v1.10.0-dev.5) (2026-12-14)
 
 ### ✨ New Features
