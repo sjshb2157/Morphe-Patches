@@ -1,3 +1,9 @@
+## [1.11.0-dev.8](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.7...v1.11.0-dev.8) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增打车下拉推广横幅隐藏补丁 ([d90b39d](https://github.com/sjshb57/Morphe-Patches/commit/d90b39dbf31e1d3815c4b6e34e6c6cec82e2f407))
+
 ## [1.11.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.6...v1.11.0-dev.7) (2026-12-14)
 
 ### 🔧 Improvements

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.11.0-dev.7",
+  "version": "1.11.0-dev.8",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -183,6 +183,38 @@
     },
     {
       "name": "Clean Manifest",
+      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
+      "default": true,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.PixelStudio",
+          "name": "Pixel Studio",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.57",
+              "versionCodes": {
+                "ARM64_V8A": 557,
+                "ARMEABI_V7A": 557,
+                "X86_64": 557,
+                "X86": 557
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Manifest",
       "description": "Removes selected telemetry, advertising and unused integration declarations. May affect purchases, WeChat and background tasks.",
       "default": true,
       "category": "Cleanup",
@@ -267,38 +299,6 @@
                 "ARMEABI_V7A": 21,
                 "X86_64": 21,
                 "X86": 21
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Clean Manifest",
-      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
-      "default": true,
-      "category": "Cleanup",
-      "compatiblePackages": [
-        {
-          "packageName": "com.PixelStudio",
-          "name": "Pixel Studio",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.57",
-              "versionCodes": {
-                "ARM64_V8A": 557,
-                "ARMEABI_V7A": 557,
-                "X86_64": 557,
-                "X86": 557
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3797,6 +3797,38 @@
     {
       "name": "Hide Taxi Promotion Popup",
       "description": "Hides promotional popups on the taxi home page.",
+      "default": true,
+      "category": "Taxi",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.BaiduMap",
+          "name": "百度地图",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 1680,
+                "ARMEABI_V7A": 1680,
+                "X86_64": 1680,
+                "X86": 1680
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Taxi Pull-down Promotion",
+      "description": "Hides promotional pull-down banners on taxi home and route result pages while retaining order notices.",
       "default": true,
       "category": "Taxi",
       "compatiblePackages": [
