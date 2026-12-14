@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T10:24:47",
-  "description": "## [1.10.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.6...v1.10.0-dev.7) (2026-12-14)\n\n### ✨ New Features\n\n* **百度地图:** 新增打车路线结果页我的入口隐藏补丁 ([ea59a34](https://github.com/sjshb57/Morphe-Patches/commit/ea59a3481f6af3b88a96053169f1408aac3f3d6d))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.10.0-dev.7/patches-1.10.0-dev.7.mpp",
+  "created_at": "2026-12-14T10:58:10",
+  "description": "## [1.10.0-dev.8](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.7...v1.10.0-dev.8) (2026-12-14)\n\n### ✨ New Features\n\n* **百度地图:** 新增步行骑行打车推广隐藏补丁 ([8f52b64](https://github.com/sjshb57/Morphe-Patches/commit/8f52b640b7333e2110c90e80f5a252a2039639a3))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.10.0-dev.8/patches-1.10.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.10.0-dev.7"
+  "version": "1.10.0-dev.8"
 }
