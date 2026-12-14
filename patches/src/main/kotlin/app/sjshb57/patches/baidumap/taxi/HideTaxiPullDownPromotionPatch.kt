@@ -35,11 +35,12 @@ val hideTaxiPullDownPromotionPatch = patch(
         val getter = instructions.getOrNull(index - 2)
         val result = instructions.getOrNull(index - 1)
         val (receiver, page) = instructions[index].registersUsed
+        val receiverRegister = method.p0Register
         check(getter?.opcode == Opcode.INVOKE_STATIC &&
             getter.getReference<MethodReference>()?.toString() == "$helper->getInstance()$helper" &&
             result?.opcode == Opcode.MOVE_RESULT_OBJECT &&
-            result.registersUsed == listOf(receiver) && receiver < method.p0Register &&
-            page == method.p0Register + 1 &&
+            result.registersUsed == listOf(receiver) && receiver < receiverRegister &&
+            page == receiverRegister + 1 &&
             instructions.getOrNull(index + 1)?.opcode == Opcode.RETURN_VOID &&
             implementation.tryBlocks.isEmpty() &&
             !instructions.hasBranchTargetIn(index - 1..index)) {
