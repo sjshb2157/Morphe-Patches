@@ -1,3 +1,29 @@
+## [1.10.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1...v1.10.0) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增公交路线打车动画隐藏补丁 ([9c9bfaf](https://github.com/sjshb57/Morphe-Patches/commit/9c9bfafc1dfa7953d7c1d03061743cab11f5fccd))
+* **百度地图:** 新增公交路线浮动广告隐藏补丁 ([81adf4f](https://github.com/sjshb57/Morphe-Patches/commit/81adf4f12456ecdb7e5b16ce5aab029ab5f54430))
+* **百度地图:** 新增导航浮动广告隐藏补丁 ([2fd1c86](https://github.com/sjshb57/Morphe-Patches/commit/2fd1c8672583ddf1629380e99c33c513a1a8d646))
+* **百度地图:** 新增开始导航角标隐藏补丁 ([dd9e788](https://github.com/sjshb57/Morphe-Patches/commit/dd9e788c41db0aa0677f3429b80ec87f0e43be99))
+* **百度地图:** 新增打车路线结果页我的入口隐藏补丁 ([ea59a34](https://github.com/sjshb57/Morphe-Patches/commit/ea59a3481f6af3b88a96053169f1408aac3f3d6d))
+* **百度地图:** 新增步行路线浮动广告隐藏补丁 ([c5bcc10](https://github.com/sjshb57/Morphe-Patches/commit/c5bcc10a8478b7bf023db0ed99ede30e8c17f551))
+* **百度地图:** 新增步行骑行打车推广隐藏补丁 ([8f52b64](https://github.com/sjshb57/Morphe-Patches/commit/8f52b640b7333e2110c90e80f5a252a2039639a3))
+* **百度地图:** 新增骑行路线浮动广告隐藏补丁 ([f70b864](https://github.com/sjshb57/Morphe-Patches/commit/f70b864b0abd32ad18058cc2b0d209a69305deea))
+* **百度地图:** 隐藏打车推广弹窗 ([8e11d20](https://github.com/sjshb57/Morphe-Patches/commit/8e11d2085d57a9e1098a0bf58c7e6a63bc504716))
+
+### 🔧 Improvements
+
+* **百度地图:** 精简打车推广弹窗隐藏逻辑 ([fb51823](https://github.com/sjshb57/Morphe-Patches/commit/fb51823b8046bd3c70d73902008f36ae256da519))
+
+### 🐛 Bug Fixes
+
+* **百度地图:** 补充打车路线结果页安全中心图标隐藏 ([9cb1635](https://github.com/sjshb57/Morphe-Patches/commit/9cb163525a266ca4bae6a2632f6c66109751b766))
+
+### 🚀 Updated App Support
+
+* 同步上游模板 ([d3a0a0e](https://github.com/sjshb57/Morphe-Patches/commit/d3a0a0ecd778aef3c89bbe6f45ee8456670bc132))
+
 ## [1.10.0-dev.12](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.11...v1.10.0-dev.12) (2026-12-14)
 
 ### ✨ New Features
