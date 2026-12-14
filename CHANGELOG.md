@@ -1,3 +1,9 @@
+## [1.11.1-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.1-dev.1...v1.11.1-dev.2) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简 AI 标签及搜索热榜隐藏逻辑 ([f2cd215](https://github.com/sjshb57/Morphe-Patches/commit/f2cd2158651e4cc82d3564edcd5dd9048dae4c32))
+
 ## [1.11.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0...v1.11.1-dev.1) (2026-12-14)
 
 ### 🔧 Improvements
