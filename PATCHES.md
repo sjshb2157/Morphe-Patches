@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.0-dev.2** (`dev`) · **137 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0-dev.3** (`dev`) · **138 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -151,6 +151,7 @@
 |---|---|
 | **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
 | **Hide AI Tab** | Hides the changeable third navigation entry and its AI overlay. |
+| **Hide Bus Feedback Animation** | Keeps the default feedback icon on bus route detail maps instead of promotional animated icons. |
 | **Hide Bus Floating Ad** | Hides the floating carbon energy and promotional entries on bus route detail maps. |
 | **Hide Bus Taxi Animation** | Hides the animated taxi shortcut icon on bus route detail pages while retaining the taxi button. |
 | **Hide Bus Taxi Corner Badge** | Hides the promotional corner badge on the taxi combination filter in bus route results. |

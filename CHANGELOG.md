@@ -1,3 +1,9 @@
+## [1.11.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增公交路线反馈动画隐藏补丁 ([d48d523](https://github.com/sjshb57/Morphe-Patches/commit/d48d5239edb2ff4ed8690a375675fe5f94bbc94b))
+
 ## [1.11.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-12-14)
 
 ### ✨ New Features
