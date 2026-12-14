@@ -1,6 +1,7 @@
 package app.sjshb57.patches.baidumap.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -8,6 +9,7 @@ import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.referenceAt
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val ADAPTER_CLASS = "Lapp/morphe/extension/baidumap/talos/TalosBundleAdapter;"
 private const val DATA_BUFFER_TRANSLATE = "Lcom/baidu/talos/core/data/DataBuffer;->translate(Ljava/lang/Object;)[B"
@@ -142,12 +144,16 @@ private fun setCsvGetter(
     val method = adapterClass.methods.single {
         it.name == methodName && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
     }
+    val implementation = checkNotNull(method.implementation)
+    val instructions = implementation.instructions
+    check(instructions.size == 2 && implementation.tryBlocks.isEmpty() &&
+        instructions[0].opcode in listOf(Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO) &&
+        (instructions.referenceAt(0) as? StringReference)?.string == "" &&
+        instructions[1].opcode == Opcode.RETURN_OBJECT &&
+        instructions[0].registersUsed == instructions[1].registersUsed) {
+        "Unexpected Talos configuration getter: $methodName"
+    }
+    val register = instructions[0].registersUsed.single()
     val csv = values.sorted().joinToString(",")
-    method.addInstructions(
-        0,
-        """
-            const-string v0, "$csv"
-            return-object v0
-        """.trimIndent(),
-    )
+    method.replaceInstruction(0, "const-string v$register, \"$csv\"")
 }

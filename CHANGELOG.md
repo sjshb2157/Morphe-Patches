@@ -1,3 +1,16 @@
+## [1.11.1-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.1-dev.1...v1.11.1-dev.2) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简 AI 标签及搜索热榜隐藏逻辑 ([f2cd215](https://github.com/sjshb57/Morphe-Patches/commit/f2cd2158651e4cc82d3564edcd5dd9048dae4c32))
+
+## [1.11.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0...v1.11.1-dev.1) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简打车下拉推广隐藏逻辑 ([bee57a6](https://github.com/sjshb57/Morphe-Patches/commit/bee57a60d508a0f0acee50d76e033952ed9d4ff5))
+* **百度地图:** 精简推广字段及 Talos 配置取值 ([1bdbedb](https://github.com/sjshb57/Morphe-Patches/commit/1bdbedb5a2d070f383e553a5097da0741bb62d95))
+
 ## [1.11.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0...v1.11.0) (2026-12-14)
 
 ### ✨ New Features
