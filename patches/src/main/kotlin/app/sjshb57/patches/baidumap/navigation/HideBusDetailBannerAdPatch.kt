@@ -35,7 +35,8 @@ val hideBusDetailBannerAdPatch = patch(
         }.getMutableMethod()
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
-        val parent = method.p0Register + 1
+        val receiverRegister = method.p0Register
+        val parent = receiverRegister + 1
         val clearIndex = method.referenceIndex(Opcode.INVOKE_VIRTUAL, clear)
         val index = instructions.indices.single { i ->
             val read = instructions[i]
@@ -43,7 +44,7 @@ val hideBusDetailBannerAdPatch = patch(
             val create = instructions.getOrNull(i + 2)
             read.opcode == Opcode.IGET_OBJECT &&
                 read.getReference<FieldReference>()?.toString() == "$owner->mBannerRotateView:$banner" &&
-                read.registersUsed.last() == method.p0Register &&
+                read.registersUsed.last() == receiverRegister &&
                 branch?.opcode == Opcode.IF_NEZ &&
                 branch.registersUsed == listOf(read.registersUsed.first()) &&
                 branch.target.location.index > i + 2 &&
@@ -60,7 +61,7 @@ val hideBusDetailBannerAdPatch = patch(
         check(parentGuard?.opcode == Opcode.IF_EQZ && parentGuard.registersUsed == listOf(parent) &&
             contextCall?.opcode == Opcode.INVOKE_DIRECT &&
             contextCall.getReference<MethodReference>()?.toString() == "$owner->getMyContext()Landroid/content/Context;" &&
-            contextCall.registersUsed == listOf(method.p0Register) &&
+            contextCall.registersUsed == listOf(receiverRegister) &&
             contextResult?.opcode == Opcode.MOVE_RESULT_OBJECT &&
             contextGuard?.opcode == Opcode.IF_NEZ && contextGuard.registersUsed == contextResult.registersUsed &&
             contextGuard.target.location.index == index &&

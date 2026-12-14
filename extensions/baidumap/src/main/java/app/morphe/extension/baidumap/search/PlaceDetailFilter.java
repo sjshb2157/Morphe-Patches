@@ -8,15 +8,22 @@ public final class PlaceDetailFilter {
     private PlaceDetailFilter() {}
 
     public static String hideFeed(String json) {
-        return filter(json, "mediafeedcard");
+        return filter(json, true, false);
     }
 
     public static String hideHotels(String json) {
-        return filter(json, "hotelnearbyhotsale2");
+        return filter(json, false, true);
     }
 
-    private static String filter(String json, String module) {
-        if (json == null || !json.contains("avocado") || !json.contains(module)) return json;
+    public static String hideBoth(String json) {
+        return filter(json, true, true);
+    }
+
+    private static String filter(String json, boolean feed, boolean hotels) {
+        if (json == null || !json.contains("avocado")) return json;
+        feed = feed && json.contains("mediafeedcard");
+        hotels = hotels && json.contains("hotelnearbyhotsale2");
+        if (!feed && !hotels) return json;
         try {
             JSONObject root = new JSONObject(json);
             JSONObject avocado = root.optJSONObject("avocado");
@@ -27,8 +34,11 @@ public final class PlaceDetailFilter {
             JSONArray filtered = new JSONArray();
             for (int i = 0; i < cards.length(); i++) {
                 JSONObject card = cards.optJSONObject(i);
-                if (card != null && card.optJSONObject("card_info") != null
-                        && matches(card.optJSONObject("info"), module)) continue;
+                if (card != null && card.optJSONObject("card_info") != null) {
+                    JSONObject info = card.optJSONObject("info");
+                    if ((feed && matches(info, "mediafeedcard"))
+                            || (hotels && matches(info, "hotelnearbyhotsale2"))) continue;
+                }
                 filtered.put(cards.opt(i));
             }
             if (filtered.length() == cards.length()) return json;
