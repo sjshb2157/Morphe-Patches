@@ -1,3 +1,9 @@
+## [1.11.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.3...v1.11.0-dev.4) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增公交路线详情横幅广告隐藏补丁 ([601960c](https://github.com/sjshb57/Morphe-Patches/commit/601960c3f5f8ba0f40d73456440dd6d8cf81e3e6))
+
 ## [1.11.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-14)
 
 ### ✨ New Features
