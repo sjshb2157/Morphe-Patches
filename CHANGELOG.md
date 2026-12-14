@@ -1,3 +1,9 @@
+## [1.10.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.3...v1.10.0-dev.4) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增开始导航角标隐藏补丁 ([dd9e788](https://github.com/sjshb57/Morphe-Patches/commit/dd9e788c41db0aa0677f3429b80ec87f0e43be99))
+
 ## [1.10.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.2...v1.10.0-dev.3) (2026-12-13)
 
 ### 🚀 Updated App Support

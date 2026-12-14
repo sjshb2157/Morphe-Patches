@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0-dev.3** (`dev`) · **127 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0-dev.4** (`dev`) · **128 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -181,6 +181,7 @@
 | **Hide Search Trending Rank** | Hides the ranking card on the search page while retaining search history. |
 | **Hide Search Voice Bar** | Hides the floating voice prompt on the search page while retaining the keyboard. |
 | **Hide Splash Ads** | Skips the home map startup and resume advertisement display paths. |
+| **Hide Start Navigation Tag** | Hides promotional tags above the start navigation button. |
 | **Hide Taxi Corner Badges** | Hides dynamic text badges on taxi home function shortcuts. |
 | **Hide Taxi Feed** | Hides promotional banners and the recommendation feed on the taxi home page. |
 | **Hide Taxi Floating Ad** | Hides the floating promotion on the phone taxi map page. |
