@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.9.1** (`main`) · **126 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0-dev.12** (`dev`) · **135 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -151,6 +151,9 @@
 |---|---|
 | **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
 | **Hide AI Tab** | Hides the changeable third navigation entry and its AI overlay. |
+| **Hide Bus Floating Ad** | Hides the floating carbon energy and promotional entries on bus route detail maps. |
+| **Hide Bus Taxi Animation** | Hides the animated taxi shortcut icon on bus route detail pages while retaining the taxi button. |
+| **Hide Cycling Floating Ad** | Hides the floating promotional entry on cycling route result maps. |
 | **Hide Home Event Entry** | Hides the floating promotional event entry on the home map. |
 | **Hide Home Feed** | Hides the home recommendation feed while preserving the route shortcuts and address controls. |
 | **Hide Home Search Hot Words** | Restores the default search hint instead of rotating or static recommended queries. |
@@ -171,6 +174,7 @@
 | **Hide Mine Sign-in** | Hides the sign-in button and cash reward prompt on the Mine page. |
 | **Hide Mine Sports** | Hides the Baidu Sports card on the Mine page. |
 | **Hide Mine Voice Recommendations** | Hides the voice pack recommendation cards on the Mine page. |
+| **Hide Navigation Floating Ad** | Hides floating promotions on the driving route result page. |
 | **Hide Nearby Corner Badges** | Hides promotional corner badges on Nearby page grid items. |
 | **Hide Nearby Floating Ad** | Hides the bottom-right floating ad widget on the Nearby page. |
 | **Hide Search AI Tab** | Hides the AI recommendation tab on the search results page. |
@@ -181,14 +185,19 @@
 | **Hide Search Trending Rank** | Hides the ranking card on the search page while retaining search history. |
 | **Hide Search Voice Bar** | Hides the floating voice prompt on the search page while retaining the keyboard. |
 | **Hide Splash Ads** | Skips the home map startup and resume advertisement display paths. |
+| **Hide Start Navigation Tag** | Hides promotional tags above the start navigation button. |
 | **Hide Taxi Corner Badges** | Hides dynamic text badges on taxi home function shortcuts. |
 | **Hide Taxi Feed** | Hides promotional banners and the recommendation feed on the taxi home page. |
 | **Hide Taxi Floating Ad** | Hides the floating promotion on the phone taxi map page. |
 | **Hide Taxi Hot Pickup Label** | Hides the popular pickup location label while preserving the address and other status hints. |
 | **Hide Taxi My Promotions** | Hides coupon and badge entries and the promotional banner in the taxi user center. |
 | **Hide Taxi Notice Banner** | Hides the promotional notice banner on the taxi home page. |
-| **Hide Taxi Security Center Icon** | Hides the security center shortcut on the taxi home map without disabling other safety features. |
+| **Hide Taxi Promotion Popup** | Hides promotional popups on the taxi home page. |
+| **Hide Taxi Result My Entry** | Hides the My shortcut on the taxi route result page while retaining it on the taxi home page. |
+| **Hide Taxi Security Center Icon** | Hides the security center shortcut on the taxi home and route result maps. |
 | **Hide Taxi VIP Avatar Frame** | Uses the normal avatar layout instead of the VIP avatar decoration on taxi pages. |
 | **Hide Version Update Dialog** | Hides the optional application update dialog without changing the update-check flow. |
+| **Hide Walk Bike Taxi Promotions** | Hides the animated taxi shortcut icon and promotional badge on walking and cycling route result pages. |
+| **Hide Walking Floating Ad** | Hides the floating promotional entry on walking route result maps. |
 
 ---
