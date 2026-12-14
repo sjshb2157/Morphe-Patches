@@ -1,6 +1,6 @@
 package app.sjshb57.patches.baidumap.taxi
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getMutableMethod
@@ -47,6 +47,6 @@ val hideTaxiPullDownPromotionPatch = patch(
             "Unexpected taxi pull-down promotion request flow"
         }
 
-        method.replaceInstruction(index, "return-void")
+        method.removeInstructions(index - 2, 3)
     }
 }
