@@ -28,9 +28,11 @@ val hideStartNavigationTagPatch = patch(
         val pager = "Lcom/baidu/navisdk/ui/navtag/BNAutoScrollViewPager;"
         val methods = classDefBy(owner).methods
         val cancel = "$pager->cancelAutoScroll()V"
-        val hideCalls = methods.single {
+        val hide = methods.single {
             it.name == "hideNavTag" && it.parameterTypes.isEmpty() && it.returnType == "V"
-        }.instructionsOrNull.orEmpty().filter { it.opcode == Opcode.INVOKE_VIRTUAL }
+        }
+        val hideCalls = checkNotNull(hide.instructionsOrNull)
+            .filter { it.opcode == Opcode.INVOKE_VIRTUAL }
             .mapNotNull { it.getReference<MethodReference>() }
         check(hideCalls.any { it.toString() == cancel }) { "Unexpected navigation tag cancel method" }
         val controller = hideCalls.single {
