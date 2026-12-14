@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0-dev.8** (`dev`) · **131 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0-dev.9** (`dev`) · **132 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -195,5 +195,6 @@
 | **Hide Taxi VIP Avatar Frame** | Uses the normal avatar layout instead of the VIP avatar decoration on taxi pages. |
 | **Hide Version Update Dialog** | Hides the optional application update dialog without changing the update-check flow. |
 | **Hide Walk Bike Taxi Promotions** | Hides the animated taxi shortcut icon and promotional badge on walking and cycling route result pages. |
+| **Hide Walking Floating Ad** | Hides the floating promotional entry on walking route result maps. |
 
 ---

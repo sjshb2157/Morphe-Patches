@@ -1,3 +1,9 @@
+## [1.10.0-dev.9](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.8...v1.10.0-dev.9) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增步行路线浮动广告隐藏补丁 ([c5bcc10](https://github.com/sjshb57/Morphe-Patches/commit/c5bcc10a8478b7bf023db0ed99ede30e8c17f551))
+
 ## [1.10.0-dev.8](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.7...v1.10.0-dev.8) (2026-12-14)
 
 ### ✨ New Features
