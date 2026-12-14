@@ -1,3 +1,9 @@
+## [1.11.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0...v1.11.1-dev.1) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简打车下拉推广隐藏逻辑 ([bee57a6](https://github.com/sjshb57/Morphe-Patches/commit/bee57a60d508a0f0acee50d76e033952ed9d4ff5))
+
 ## [1.11.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0...v1.11.0) (2026-12-14)
 
 ### ✨ New Features
