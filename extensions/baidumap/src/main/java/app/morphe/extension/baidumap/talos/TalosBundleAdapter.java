@@ -1,4 +1,4 @@
-package app.morphe.extension.baidumap.mine;
+package app.morphe.extension.baidumap.talos;
 
 import android.util.Log;
 import java.io.ByteArrayOutputStream;
@@ -17,11 +17,11 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Runtime Talos bundle adapter for hiding selected Mine page cards and UI elements.
+ * Runtime Talos bundle adapter for hiding selected cards and UI elements.
  * Keeps original bundles intact and writes a content-hashed adapted copy (minSdk 24+).
  */
-public final class MineCardAdapter {
-    private static final String TAG = "MorpheMineCards";
+public final class TalosBundleAdapter {
+    private static final String TAG = "MorpheTalosBundle";
     private static final String COMPUTED_PROP = "__morpheMineCards";
     private static final String BUNDLE_PREFIX = "index.android.morphe-";
     private static final String BUNDLE_SUFFIX = ".bundle";
@@ -48,7 +48,7 @@ public final class MineCardAdapter {
         }
     }
 
-    private MineCardAdapter() {}
+    private TalosBundleAdapter() {}
 
     /** Replaced at patch time with a comma-separated list of hidden card IDs. */
     private static String getHiddenCardIdsCsv() {

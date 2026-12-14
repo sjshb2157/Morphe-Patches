@@ -9,7 +9,7 @@ import app.sjshb57.patches.baidumap.referenceAt
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val ADAPTER_CLASS = "Lapp/morphe/extension/baidumap/mine/MineCardAdapter;"
+private const val ADAPTER_CLASS = "Lapp/morphe/extension/baidumap/talos/TalosBundleAdapter;"
 private const val DATA_BUFFER_TRANSLATE = "Lcom/baidu/talos/core/data/DataBuffer;->translate(Ljava/lang/Object;)[B"
 private val BRIDGE_RUNNERS = listOf(
     "Lcom/baidu/talos/core/bridge/TalosBridge\$2;",
@@ -31,7 +31,7 @@ internal fun mineCardPatch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_MAP)
     category("Mine")
-    dependsOn(mineCardsPatch)
+    dependsOn(talosBundlePatch)
 
     execute {
         hiddenCardIds.addAll(cardIds)
@@ -77,14 +77,14 @@ internal fun talosFeaturePatch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_MAP)
     category(categoryName)
-    dependsOn(mineCardsPatch)
+    dependsOn(talosBundlePatch)
 
     execute {
         hiddenFeatures.add(featureKey)
     }
 }
 
-internal val mineCardsPatch = patch {
+internal val talosBundlePatch = patch {
     extendWith("extensions/baidumap.mpe")
 
     execute {
