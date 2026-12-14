@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0** (`main`) · **135 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0-dev.1** (`dev`) · **136 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -153,6 +153,7 @@
 | **Hide AI Tab** | Hides the changeable third navigation entry and its AI overlay. |
 | **Hide Bus Floating Ad** | Hides the floating carbon energy and promotional entries on bus route detail maps. |
 | **Hide Bus Taxi Animation** | Hides the animated taxi shortcut icon on bus route detail pages while retaining the taxi button. |
+| **Hide Bus Taxi Corner Badge** | Hides the promotional corner badge on the taxi combination filter in bus route results. |
 | **Hide Cycling Floating Ad** | Hides the floating promotional entry on cycling route result maps. |
 | **Hide Home Event Entry** | Hides the floating promotional event entry on the home map. |
 | **Hide Home Feed** | Hides the home recommendation feed while preserving the route shortcuts and address controls. |

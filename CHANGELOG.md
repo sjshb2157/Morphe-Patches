@@ -1,3 +1,9 @@
+## [1.11.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0...v1.11.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增公交打车组合优惠角标隐藏补丁 ([9168e44](https://github.com/sjshb57/Morphe-Patches/commit/9168e444f43708f77922845c6a9fe2a061cbe3af))
+
 ## [1.10.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1...v1.10.0) (2026-12-14)
 
 ### ✨ New Features
