@@ -1,3 +1,9 @@
+## [1.11.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增首页打车标签角标隐藏补丁 ([10d79ab](https://github.com/sjshb57/Morphe-Patches/commit/10d79ab317c78152303bd746a2ea93130006b62f))
+
 ## [1.11.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0...v1.11.0-dev.1) (2026-12-14)
 
 ### ✨ New Features

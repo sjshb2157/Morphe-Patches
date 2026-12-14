@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.0-dev.1** (`dev`) · **136 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0-dev.2** (`dev`) · **137 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -158,6 +158,7 @@
 | **Hide Home Event Entry** | Hides the floating promotional event entry on the home map. |
 | **Hide Home Feed** | Hides the home recommendation feed while preserving the route shortcuts and address controls. |
 | **Hide Home Search Hot Words** | Restores the default search hint instead of rotating or static recommended queries. |
+| **Hide Home Taxi Corner Badge** | Hides the promotional badge on the taxi tab of the home bottom bar. |
 | **Hide Home Yellow Banner** | Hides the horizontal banner on the home map, including rotating banners and notices. |
 | **Hide Message Center Banner** | Hides the top promotional banner ad in the Message Center. |
 | **Hide Mine Banner** | Hides the activity banner card on the Mine page. |
