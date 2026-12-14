@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.11.0-dev.4",
+  "version": "1.11.0-dev.5",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -2711,6 +2711,70 @@
       "description": "Hides the bottom-right floating ad widget on the Nearby page.",
       "default": true,
       "category": "Nearby",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.BaiduMap",
+          "name": "百度地图",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 1680,
+                "ARMEABI_V7A": 1680,
+                "X86_64": 1680,
+                "X86": 1680
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Place Detail Feed",
+      "description": "Hides the recommendation feed on place detail pages.",
+      "default": true,
+      "category": "Search",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.BaiduMap",
+          "name": "百度地图",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 1680,
+                "ARMEABI_V7A": 1680,
+                "X86_64": 1680,
+                "X86": 1680
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Place Detail Hotel Recommendations",
+      "description": "Hides nearby hotel recommendations on place detail pages.",
+      "default": true,
+      "category": "Search",
       "compatiblePackages": [
         {
           "packageName": "com.baidu.BaiduMap",

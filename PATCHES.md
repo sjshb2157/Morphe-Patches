@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.0-dev.4** (`dev`) · **139 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0-dev.5** (`dev`) · **141 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -181,6 +181,8 @@
 | **Hide Navigation Floating Ad** | Hides floating promotions on the driving route result page. |
 | **Hide Nearby Corner Badges** | Hides promotional corner badges on Nearby page grid items. |
 | **Hide Nearby Floating Ad** | Hides the bottom-right floating ad widget on the Nearby page. |
+| **Hide Place Detail Feed** | Hides the recommendation feed on place detail pages. |
+| **Hide Place Detail Hotel Recommendations** | Hides nearby hotel recommendations on place detail pages. |
 | **Hide Search AI Tab** | Hides the AI recommendation tab on the search results page. |
 | **Hide Search Corner Badges** | Hides promotional corner badges on the search page shortcuts. |
 | **Hide Search Detail AI Tab** | Hides the AI assistant tab on the place detail page. |

@@ -1,3 +1,9 @@
+## [1.11.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.4...v1.11.0-dev.5) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增地点详情信息流及酒店推荐隐藏补丁 ([9d1823c](https://github.com/sjshb57/Morphe-Patches/commit/9d1823cb4f1296ccc7ac8ea9264c12c6cb88d46d))
+
 ## [1.11.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.3...v1.11.0-dev.4) (2026-12-14)
 
 ### ✨ New Features
