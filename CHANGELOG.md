@@ -1,3 +1,9 @@
+## [1.10.0-dev.8](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.7...v1.10.0-dev.8) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增步行骑行打车推广隐藏补丁 ([8f52b64](https://github.com/sjshb57/Morphe-Patches/commit/8f52b640b7333e2110c90e80f5a252a2039639a3))
+
 ## [1.10.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.6...v1.10.0-dev.7) (2026-12-14)
 
 ### ✨ New Features

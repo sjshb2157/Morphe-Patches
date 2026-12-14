@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0-dev.7** (`dev`) · **130 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0-dev.8** (`dev`) · **131 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -194,5 +194,6 @@
 | **Hide Taxi Security Center Icon** | Hides the security center shortcut on the taxi home and route result maps. |
 | **Hide Taxi VIP Avatar Frame** | Uses the normal avatar layout instead of the VIP avatar decoration on taxi pages. |
 | **Hide Version Update Dialog** | Hides the optional application update dialog without changing the update-check flow. |
+| **Hide Walk Bike Taxi Promotions** | Hides the animated taxi shortcut icon and promotional badge on walking and cycling route result pages. |
 
 ---
