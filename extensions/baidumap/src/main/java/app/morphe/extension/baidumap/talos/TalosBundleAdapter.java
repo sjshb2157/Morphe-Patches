@@ -1,4 +1,4 @@
-package app.morphe.extension.baidumap.mine;
+package app.morphe.extension.baidumap.talos;
 
 import android.util.Log;
 import java.io.ByteArrayOutputStream;
@@ -17,11 +17,11 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Runtime Talos bundle adapter for hiding selected Mine page cards and UI elements.
+ * Runtime Talos bundle adapter for hiding selected cards and UI elements.
  * Keeps original bundles intact and writes a content-hashed adapted copy (minSdk 24+).
  */
-public final class MineCardAdapter {
-    private static final String TAG = "MorpheMineCards";
+public final class TalosBundleAdapter {
+    private static final String TAG = "MorpheTalosBundle";
     private static final String COMPUTED_PROP = "__morpheMineCards";
     private static final String BUNDLE_PREFIX = "index.android.morphe-";
     private static final String BUNDLE_SUFFIX = ".bundle";
@@ -48,7 +48,7 @@ public final class MineCardAdapter {
         }
     }
 
-    private MineCardAdapter() {}
+    private TalosBundleAdapter() {}
 
     /** Replaced at patch time with a comma-separated list of hidden card IDs. */
     private static String getHiddenCardIdsCsv() {
@@ -96,7 +96,8 @@ public final class MineCardAdapter {
             String canonicalPath = original.getPath();
             if (!canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapclient.userCenter/")
                     && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapclient.userSystem/")
-                    && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapcjh.pano/")) {
+                    && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.mapcjh.pano/")
+                    && !canonicalPath.contains("/files/talos/dpmbundles/bdmap.pubTravel.rtBus/BMPTBus/")) {
                 return pkgPath;
             }
 
@@ -141,7 +142,8 @@ public final class MineCardAdapter {
         return "userCore".equals(pkgName)
                 || "userCenter".equals(pkgName)
                 || "messageCenter".equals(pkgName)
-                || "NearbyTalosPage".equals(pkgName);
+                || "NearbyTalosPage".equals(pkgName)
+                || ("BMPTBus".equals(pkgName) && HIDDEN_FEATURES.contains("busTaxiCornerBadge"));
     }
 
     static String filterBundle(
@@ -152,6 +154,11 @@ public final class MineCardAdapter {
         }
         if ("NearbyTalosPage".equals(pkgName)) {
             return filterNearbyFeatures(source, hiddenFeatures);
+        }
+        if ("BMPTBus".equals(pkgName)) {
+            return hiddenFeatures != null && hiddenFeatures.contains("busTaxiCornerBadge")
+                    ? replaceUnique(source, "s-if=\"item.red_name\"", "s-if=\"false\"")
+                    : source;
         }
         String result = filterCardList(source, hiddenIds);
         return filterFeatures(result, hiddenFeatures);

@@ -1,3 +1,51 @@
+## [1.11.0-dev.8](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.7...v1.11.0-dev.8) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增打车下拉推广横幅隐藏补丁 ([d90b39d](https://github.com/sjshb57/Morphe-Patches/commit/d90b39dbf31e1d3815c4b6e34e6c6cec82e2f407))
+
+## [1.11.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.6...v1.11.0-dev.7) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 统一 Talos 公共组件命名 ([8750b16](https://github.com/sjshb57/Morphe-Patches/commit/8750b16b7e1ab12e8c121116102ef79f70eff39e))
+
+## [1.11.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.5...v1.11.0-dev.6) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 优化详情卡片过滤及导航界面补丁 ([5b899d0](https://github.com/sjshb57/Morphe-Patches/commit/5b899d0c79b5c2c892193ca06f2e59cf7aa9d274))
+
+## [1.11.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.4...v1.11.0-dev.5) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增地点详情信息流及酒店推荐隐藏补丁 ([9d1823c](https://github.com/sjshb57/Morphe-Patches/commit/9d1823cb4f1296ccc7ac8ea9264c12c6cb88d46d))
+
+## [1.11.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.3...v1.11.0-dev.4) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增公交路线详情横幅广告隐藏补丁 ([601960c](https://github.com/sjshb57/Morphe-Patches/commit/601960c3f5f8ba0f40d73456440dd6d8cf81e3e6))
+
+## [1.11.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增公交路线反馈动画隐藏补丁 ([d48d523](https://github.com/sjshb57/Morphe-Patches/commit/d48d5239edb2ff4ed8690a375675fe5f94bbc94b))
+
+## [1.11.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增首页打车标签角标隐藏补丁 ([10d79ab](https://github.com/sjshb57/Morphe-Patches/commit/10d79ab317c78152303bd746a2ea93130006b62f))
+
+## [1.11.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0...v1.11.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增公交打车组合优惠角标隐藏补丁 ([9168e44](https://github.com/sjshb57/Morphe-Patches/commit/9168e444f43708f77922845c6a9fe2a061cbe3af))
+
 ## [1.10.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1...v1.10.0) (2026-12-14)
 
 ### ✨ New Features
