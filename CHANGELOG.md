@@ -1,3 +1,9 @@
+## [1.11.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.6...v1.11.0-dev.7) (2026-12-14)
+
+### 🔧 Improvements
+
+* **百度地图:** 统一 Talos 公共组件命名 ([8750b16](https://github.com/sjshb57/Morphe-Patches/commit/8750b16b7e1ab12e8c121116102ef79f70eff39e))
+
 ## [1.11.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0-dev.5...v1.11.0-dev.6) (2026-12-14)
 
 ### 🔧 Improvements
