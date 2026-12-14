@@ -1,3 +1,9 @@
+## [1.10.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.6...v1.10.0-dev.7) (2026-12-14)
+
+### ✨ New Features
+
+* **百度地图:** 新增打车路线结果页我的入口隐藏补丁 ([ea59a34](https://github.com/sjshb57/Morphe-Patches/commit/ea59a3481f6af3b88a96053169f1408aac3f3d6d))
+
 ## [1.10.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.5...v1.10.0-dev.6) (2026-12-14)
 
 ### 🐛 Bug Fixes
