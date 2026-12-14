@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getMutableMethod
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.referenceIndex
 import app.sjshb57.patches.shared.compat.AppCompatibilities
@@ -29,7 +30,7 @@ val hideTaxiResultMyEntryPatch = patch(
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
         val (receiver, result) = instructions[index].registersUsed
-        check(receiver != result && maxOf(receiver, result) < implementation.registerCount - 2 &&
+        check(receiver != result && maxOf(receiver, result) < method.p0Register &&
             instructions.getOrNull(index + 1)?.opcode == Opcode.RETURN_VOID) {
             "Unexpected taxi result entry visibility flow"
         }
