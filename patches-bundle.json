@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T15:31:41",
-  "description": "## [1.0.0-dev.3](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-15)\n\n### ✨ New Features\n\n* **几何冲刺零度:** 新增DEX及主Activity替换补丁 ([c289e03](https://github.com/sjshb2157/Morphe-Patches/commit/c289e03e63486aaef91e128db52307f2ac7aea29))",
-  "download_url": "https://github.com/sjshb2157/Morphe-Patches/releases/download/v1.0.0-dev.3/patches-1.0.0-dev.3.mpp",
+  "created_at": "2026-12-15T15:34:41",
+  "description": "## [1.0.0-dev.4](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **几何冲刺零度:** 调整补丁包目录及扩展资源路径 ([e87e4ff](https://github.com/sjshb2157/Morphe-Patches/commit/e87e4ff955888025c9ed174394830b3a861c5ed3))",
+  "download_url": "https://github.com/sjshb2157/Morphe-Patches/releases/download/v1.0.0-dev.4/patches-1.0.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.3"
+  "version": "1.0.0-dev.4"
 }
