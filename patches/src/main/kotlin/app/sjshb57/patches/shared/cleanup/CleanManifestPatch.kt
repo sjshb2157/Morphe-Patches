@@ -258,3 +258,58 @@ val cleanPixelStudioManifestPatch = patch(
         }
     }
 }
+
+@Suppress("unused")
+val cleanGeometryDashSubZeroAdvertisingManifestPatch = patch(
+    name = "Clean Advertising Manifest",
+    description = "Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads.",
+    default = false
+) {
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO)
+    category("Cleanup")
+
+    execute {
+        val permissions = setOf(
+            "com.google.android.gms.permission.AD_ID",
+            "android.permission.ACCESS_ADSERVICES_AD_ID",
+            "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+            "android.permission.ACCESS_ADSERVICES_TOPICS",
+        )
+        val prefixes = setOf(
+            "com.google.android.gms.ads.",
+            "com.inmobi.ads.",
+            "com.yandex.mobile.ads.",
+            "io.bidmachine.",
+            "com.applovin.",
+            "com.vungle.ads.",
+            "com.unity3d.ads.",
+            "com.facebook.ads.",
+            "com.fyber.inneractive.sdk.",
+            "com.ironsource.",
+            "com.unity3d.ironsourceads.",
+            "com.mbridge.msdk.",
+            "io.appmetrica.analytics.",
+        )
+
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            val root = manifest.root
+            root.children("uses-permission").filter {
+                it.attribute("android:name") in permissions
+            }.forEach { it.remove() }
+
+            val application = root.children("application").single()
+            application.children.filter { node ->
+                val name = node.attribute("android:name") ?: return@filter false
+                name == "applovin.sdk.key" || prefixes.any { name.startsWith(it) }
+            }.forEach { it.remove() }
+
+            application.children("provider").filter {
+                it.attribute("android:name") == "androidx.startup.InitializationProvider"
+            }.forEach { provider ->
+                provider.children("meta-data").filter {
+                    it.attribute("android:name") == "com.unity3d.services.core.configuration.AdsSdkInitializer"
+                }.forEach { it.remove() }
+            }
+        }
+    }
+}
