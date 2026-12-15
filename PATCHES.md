@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.12.0-dev.1** (`dev`) · **143 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0-dev.2** (`dev`) · **144 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -193,6 +193,7 @@
 | **Hide Search Voice Bar** | Hides the floating voice prompt on the search page while retaining the keyboard. |
 | **Hide Splash Ads** | Skips the home map startup and resume advertisement display paths. |
 | **Hide Start Navigation Tag** | Hides promotional tags above the start navigation button. |
+| **Hide Substitute Driving Security Center Icon** | Hides the security center shortcut on the designated driving booking map. |
 | **Hide Taxi Corner Badges** | Hides dynamic text badges on taxi home function shortcuts. |
 | **Hide Taxi Feed** | Hides promotional banners and the recommendation feed on the taxi home page. |
 | **Hide Taxi Floating Ad** | Hides the floating promotion on the phone taxi map page. |

@@ -1,3 +1,9 @@
+## [1.12.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-15)
+
+### ✨ New Features
+
+* **百度地图:** 新增代驾安全中心图标隐藏补丁并默认启用顺风车补丁 ([de78757](https://github.com/sjshb57/Morphe-Patches/commit/de78757ebd45d1f91eb204815060b17dc447ac0c))
+
 ## [1.12.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.2-dev.1...v1.12.0-dev.1) (2026-12-15)
 
 ### ✨ New Features
