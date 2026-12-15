@@ -1,4 +1,4 @@
-package app.sjshb57.patches.geometrydashsubzero.ads
+package app.sjshb57.patches.geometrydashsub.ads
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml

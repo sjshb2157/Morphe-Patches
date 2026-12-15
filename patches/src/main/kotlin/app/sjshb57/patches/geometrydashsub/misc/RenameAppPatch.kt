@@ -1,4 +1,4 @@
-package app.sjshb57.patches.geometrydashsubzero.misc
+package app.sjshb57.patches.geometrydashsub.misc
 
 import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.patch

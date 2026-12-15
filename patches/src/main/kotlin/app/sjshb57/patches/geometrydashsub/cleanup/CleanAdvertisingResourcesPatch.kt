@@ -1,4 +1,4 @@
-package app.sjshb57.patches.geometrydashsubzero.cleanup
+package app.sjshb57.patches.geometrydashsub.cleanup
 
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.listApkEntries
