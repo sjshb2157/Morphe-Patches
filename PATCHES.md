@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **143 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **145 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -31,6 +31,8 @@
 | Patch | Details |
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
+| **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
+| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
 | **Rename App** | Changes the display name of Geometry Dash SubZero. |
 
 ---
