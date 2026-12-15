@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T16:02:16",
-  "description": "## [1.0.0-dev.7](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-15)\n\n### 🔧 Improvements\n\n* 复用 Unity Ads 初始化声明清理逻辑 ([5af1b2e](https://github.com/sjshb2157/Morphe-Patches/commit/5af1b2e9bd8e5f1006e878749c4d0bbf902b34a3))",
-  "download_url": "https://github.com/sjshb2157/Morphe-Patches/releases/download/v1.0.0-dev.7/patches-1.0.0-dev.7.mpp",
+  "created_at": "2026-12-15T16:10:09",
+  "description": "## [1.0.0-dev.8](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-15)\n\n### 🔧 Improvements\n\n* **几何冲刺零度:** 复用主Activity常量及精简Manifest属性清理 ([39b70e7](https://github.com/sjshb2157/Morphe-Patches/commit/39b70e72cbb63eb66b75a4c881996cb7f2c5082b))",
+  "download_url": "https://github.com/sjshb2157/Morphe-Patches/releases/download/v1.0.0-dev.8/patches-1.0.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.7"
+  "version": "1.0.0-dev.8"
 }
