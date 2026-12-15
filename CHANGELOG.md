@@ -1,3 +1,9 @@
+## [1.12.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.2-dev.1...v1.12.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **百度地图:** 新增顺风车安全中心快捷入口隐藏补丁 ([748f2f7](https://github.com/sjshb57/Morphe-Patches/commit/748f2f75bc9bc26f71cddb3cbac7e0bc535de8bb))
+
 ## [1.11.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.1...v1.11.2-dev.1) (2026-12-15)
 
 ### 🔧 Improvements

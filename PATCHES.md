@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.2-dev.1** (`dev`) · **142 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0-dev.1** (`dev`) · **143 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -157,6 +157,7 @@
 | **Hide Bus Taxi Animation** | Hides the animated taxi shortcut icon on bus route detail pages while retaining the taxi button. |
 | **Hide Bus Taxi Corner Badge** | Hides the promotional corner badge on the taxi combination filter in bus route results. |
 | **Hide Cycling Floating Ad** | Hides the floating promotional entry on cycling route result maps. |
+| **Hide Hitchhike Security Center Icon** | Hides the security center shortcut on the hitchhike route result map before booking. |
 | **Hide Home Event Entry** | Hides the floating promotional event entry on the home map. |
 | **Hide Home Feed** | Hides the home recommendation feed while preserving the route shortcuts and address controls. |
 | **Hide Home Search Hot Words** | Restores the default search hint instead of rotating or static recommended queries. |
