@@ -1,3 +1,9 @@
+## [1.0.0-dev.8](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-15)
+
+### 🔧 Improvements
+
+* **几何冲刺零度:** 复用主Activity常量及精简Manifest属性清理 ([39b70e7](https://github.com/sjshb2157/Morphe-Patches/commit/39b70e72cbb63eb66b75a4c881996cb7f2c5082b))
+
 ## [1.0.0-dev.7](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-15)
 
 ### 🔧 Improvements
