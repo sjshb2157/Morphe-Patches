@@ -1,3 +1,9 @@
+## [1.0.0-dev.3](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-15)
+
+### ✨ New Features
+
+* **几何冲刺零度:** 新增DEX及主Activity替换补丁 ([c289e03](https://github.com/sjshb2157/Morphe-Patches/commit/c289e03e63486aaef91e128db52307f2ac7aea29))
+
 ## [1.0.0-dev.2](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-15)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.2** (`dev`) · **146 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.3** (`dev`) · **148 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -35,6 +35,8 @@
 | **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
 | **Remove Split Resources** | Removes the split resource declaration and splits0.xml from the merged APK. |
 | **Rename App** | Changes the display name of Geometry Dash SubZero. |
+| **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
+| **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
 
 ---
 
