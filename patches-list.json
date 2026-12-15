@@ -270,38 +270,6 @@
     },
     {
       "name": "Clean Manifest",
-      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
-      "default": true,
-      "category": "Cleanup",
-      "compatiblePackages": [
-        {
-          "packageName": "com.PixelStudio",
-          "name": "Pixel Studio",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.57",
-              "versionCodes": {
-                "ARM64_V8A": 557,
-                "ARMEABI_V7A": 557,
-                "X86_64": 557,
-                "X86": 557
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Clean Manifest",
       "description": "Removes selected telemetry, advertising and unused integration declarations. May affect purchases, WeChat and background tasks.",
       "default": true,
       "category": "Cleanup",
@@ -386,6 +354,38 @@
                 "ARMEABI_V7A": 21,
                 "X86_64": 21,
                 "X86": 21
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Manifest",
+      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
+      "default": true,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.PixelStudio",
+          "name": "Pixel Studio",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.57",
+              "versionCodes": {
+                "ARM64_V8A": 557,
+                "ARMEABI_V7A": 557,
+                "X86_64": 557,
+                "X86": 557
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4663,6 +4663,70 @@
                 "ARMEABI_V7A": 7000,
                 "X86_64": 7000,
                 "X86": 7000
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Replace Activity",
+      "description": "Replaces the main activity and strips advertising and unused manifest declarations.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Replace Dex",
+      "description": "Replaces all original DEX files with a clean ad-free DEX.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
               },
               "isExperimental": false,
               "minSdk": null,
