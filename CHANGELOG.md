@@ -1,3 +1,9 @@
+## [1.11.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.1...v1.11.2-dev.1) (2026-12-15)
+
+### 🔧 Improvements
+
+* 优化代码部分语义 ([b46b1e9](https://github.com/sjshb57/Morphe-Patches/commit/b46b1e9d3f2520c12e74f4c98e4e84612e73aaa1))
+
 ## [1.11.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0...v1.11.1) (2026-12-14)
 
 ### 🔧 Improvements
