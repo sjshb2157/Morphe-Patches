@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T06:20:28",
-  "description": "## [1.12.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.2-dev.1...v1.12.0-dev.1) (2026-12-15)\n\n### ✨ New Features\n\n* **百度地图:** 新增顺风车安全中心快捷入口隐藏补丁 ([748f2f7](https://github.com/sjshb57/Morphe-Patches/commit/748f2f75bc9bc26f71cddb3cbac7e0bc535de8bb))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.12.0-dev.1/patches-1.12.0-dev.1.mpp",
+  "created_at": "2026-12-15T06:34:05",
+  "description": "## [1.12.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-15)\n\n### ✨ New Features\n\n* **百度地图:** 新增代驾安全中心图标隐藏补丁并默认启用顺风车补丁 ([de78757](https://github.com/sjshb57/Morphe-Patches/commit/de78757ebd45d1f91eb204815060b17dc447ac0c))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.12.0-dev.2/patches-1.12.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.12.0-dev.1"
+  "version": "1.12.0-dev.2"
 }
