@@ -17,6 +17,11 @@ val cleanApkFilesPatch = patch(
 
     finalize {
         val entries = listApkEntries().toSet()
+        val retainedFiles = if (packageMetadata.packageName == "com.robtopx.geometrydashsubzero") {
+            setOf("hsdp.properties", "stamp-cert-sha256")
+        } else {
+            emptySet()
+        }
         listOf(
             "account.proto",
             "ads-mobile-sdk.properties",
@@ -78,9 +83,6 @@ val cleanApkFilesPatch = patch(
             "review.properties",
             "stamp-cert-sha256",
             "user-messaging-platform.properties",
-        ).filter { it in entries }.filterNot {
-            packageMetadata.packageName == "com.robtopx.geometrydashsubzero" &&
-                it in setOf("hsdp.properties", "stamp-cert-sha256")
-        }.forEach { deleteResource(it) }
+        ).filter { it in entries && it !in retainedFiles }.forEach { deleteResource(it) }
     }
 }
