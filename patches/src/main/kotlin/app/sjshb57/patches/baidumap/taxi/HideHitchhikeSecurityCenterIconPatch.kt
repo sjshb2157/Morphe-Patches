@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.Opcode
 val hideHitchhikeSecurityCenterIconPatch = patch(
     name = "Hide Hitchhike Security Center Icon",
     description = "Hides the security center shortcut on the hitchhike route result map before booking.",
-    default = false
+    default = true
 ) {
     compatibleWith(AppCompatibilities.BAIDU_MAP)
     category("Taxi")
