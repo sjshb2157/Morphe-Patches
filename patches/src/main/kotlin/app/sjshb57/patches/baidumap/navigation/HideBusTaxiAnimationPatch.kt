@@ -63,7 +63,8 @@ val hideBusTaxiAnimationPatch = patch(
         val gifEnd = instructions.getOrNull(gifIndex + 1) as? BuilderOffsetInstruction
         val dynamicEnd = instructions.getOrNull(dynamic + 1) as? BuilderOffsetInstruction
         val gifRegisters = instructions[gifIndex].registersUsed
-        check(gifIndex < dynamic && dynamic < static &&
+        check(
+            dynamic in (gifIndex + 1)..<static &&
             gifRegisters.size == 3 && gifRegisters.first() == receiverRegister &&
             instructions[gifIndex - 2].opcode == Opcode.IGET_OBJECT &&
             instructions[gifIndex - 2].getReference<FieldReference>()?.toString() == dynamicField &&

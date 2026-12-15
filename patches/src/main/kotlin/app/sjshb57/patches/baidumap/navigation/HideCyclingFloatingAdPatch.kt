@@ -49,7 +49,7 @@ val hideCyclingFloatingAdPatch = patch(
             "Unexpected cycling floating entry restoration"
         }
 
-        val visibility = checkNotNull(call).registersUsed.last()
+        val visibility = call.registersUsed.last()
         method.addInstruction(index + 2, "const/16 v$visibility, 0x8")
     }
 }

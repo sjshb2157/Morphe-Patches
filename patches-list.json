@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.11.1",
+  "version": "1.12.0-dev.3",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -177,19 +177,10 @@
               "description": null
             }
           ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Clean Manifest",
-      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
-      "default": true,
-      "category": "Cleanup",
-      "compatiblePackages": [
+        },
         {
-          "packageName": "com.PixelStudio",
-          "name": "Pixel Studio",
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": null,
@@ -197,12 +188,76 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "5.57",
+              "version": "2.2.148",
               "versionCodes": {
-                "ARM64_V8A": 557,
-                "ARMEABI_V7A": 557,
-                "X86_64": 557,
-                "X86": 557
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Advertising Manifest",
+      "description": "Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads.",
+      "default": false,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Advertising Resources",
+      "description": "Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization.",
+      "default": false,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
               },
               "isExperimental": false,
               "minSdk": null,
@@ -299,6 +354,38 @@
                 "ARMEABI_V7A": 21,
                 "X86_64": 21,
                 "X86": 21
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Manifest",
+      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
+      "default": true,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.PixelStudio",
+          "name": "Pixel Studio",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.57",
+              "versionCodes": {
+                "ARM64_V8A": 557,
+                "ARMEABI_V7A": 557,
+                "X86_64": 557,
+                "X86": 557
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1672,6 +1759,38 @@
                 "ARMEABI_V7A": 4410123,
                 "X86_64": 4410123,
                 "X86": 4410123
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Hitchhike Security Center Icon",
+      "description": "Hides the security center shortcut on the hitchhike route result map before booking.",
+      "default": true,
+      "category": "Taxi",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.BaiduMap",
+          "name": "百度地图",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 1680,
+                "ARMEABI_V7A": 1680,
+                "X86_64": 1680,
+                "X86": 1680
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3603,6 +3722,38 @@
       "options": []
     },
     {
+      "name": "Hide Substitute Driving Security Center Icon",
+      "description": "Hides the security center shortcut on the designated driving booking map.",
+      "default": true,
+      "category": "Taxi",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.BaiduMap",
+          "name": "百度地图",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 1680,
+                "ARMEABI_V7A": 1680,
+                "X86_64": 1680,
+                "X86": 1680
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Taxi Corner Badges",
       "description": "Hides dynamic text badges on taxi home function shortcuts.",
       "default": true,
@@ -4116,7 +4267,7 @@
     },
     {
       "name": "Remove Split Resources",
-      "description": "Removes splits0.xml and split and distribution stamp metadata.",
+      "description": "Removes splits0.xml and selected associated metadata from the merged APK.",
       "default": true,
       "category": "Cleanup",
       "compatiblePackages": [
@@ -4159,6 +4310,29 @@
                 "ARMEABI_V7A": 557,
                 "X86_64": 557,
                 "X86": 557
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4437,6 +4611,38 @@
     },
     {
       "name": "Rename App",
+      "description": "Changes the display name of Geometry Dash SubZero.",
+      "default": true,
+      "category": "Misc",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Rename App",
       "description": "Replaces Weibo Lite branding in string resources with Weibo.",
       "default": true,
       "category": "Misc",
@@ -4457,6 +4663,70 @@
                 "ARMEABI_V7A": 7000,
                 "X86_64": 7000,
                 "X86": 7000
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Replace Activity",
+      "description": "Replaces the main activity and strips advertising and unused manifest declarations.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Replace Dex",
+      "description": "Replaces all original DEX files with a clean ad-free DEX.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
               },
               "isExperimental": false,
               "minSdk": null,

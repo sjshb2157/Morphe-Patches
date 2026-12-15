@@ -54,12 +54,12 @@ val hideHomeTaxiCornerBadgePatch = patch(
         }
 
         val register = selector.registersUsed.single()
-        val dispatchIndex = checkNotNull(next).target.location.index
+        val dispatchIndex = next.target.location.index
         val dispatch = instructions[dispatchIndex] as? BuilderOffsetInstruction
         check(dispatch?.opcode == Opcode.PACKED_SWITCH && dispatch.registersUsed == listOf(register)) {
             "Unexpected home badge dispatch"
         }
-        val payload = instructions[checkNotNull(dispatch).target.location.index] as BuilderSwitchPayload
+        val payload = instructions[dispatch.target.location.index] as BuilderSwitchPayload
         val key = (selector as NarrowLiteralInstruction).narrowLiteral
         val caseStart = payload.switchElements.single { it.key == key }.target.location.index
         val caseEnd = payload.switchElements.map { it.target.location.index }.filter { it > caseStart }.min()

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.1** (`main`) · **142 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0-dev.3** (`dev`) · **151 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -24,6 +24,22 @@
 
 ---
 
+## Geometry Dash SubZero (com.robtopx.geometrydashsubzero)
+
+**Supported versions:** `2.2.148`
+
+| Patch | Details |
+|---|---|
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
+| **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
+| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
+| **Rename App** | Changes the display name of Geometry Dash SubZero. |
+| **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
+| **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
+
+---
+
 ## Neat Reader (com.gzhi.neatreader.r2.main)
 
 **Supported versions:** `8.3.5`
@@ -37,7 +53,7 @@
 | **Hide Book Upload Indicator** | Hides upload indicators without disabling uploads or download indicators. |
 | **Hide Bottom Navigation Items** | Hides the selected cloud and membership tabs from the bottom navigation bar.<br><sub>Options: Hide cloud tab, Hide premium tab</sub> |
 | **Hide Membership Promotions** | Hides membership upgrade controls on the account page. |
-| **Remove Split Resources** | Removes splits0.xml and split and distribution stamp metadata. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Remove pairip protection** | Removes Pairip classes and unused constant holder, and restores the original Application. |
 
@@ -56,7 +72,7 @@
 | **Disable Unity Ads** | Uses the unsupported platform implementation instead of initializing the Android ads SDK. |
 | **Disable Yandex Metrica** | Uses the dummy Metrica implementation instead of the Android SDK. |
 | **Enable Pro** | Unlocks Pro features. |
-| **Remove Split Resources** | Removes splits0.xml and split and distribution stamp metadata. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Remove Unused SDKs** | Removes advertising, Firebase and selected analytics SDKs after repairing shared DEX dependencies. May affect related integrations. |
 
@@ -157,6 +173,7 @@
 | **Hide Bus Taxi Animation** | Hides the animated taxi shortcut icon on bus route detail pages while retaining the taxi button. |
 | **Hide Bus Taxi Corner Badge** | Hides the promotional corner badge on the taxi combination filter in bus route results. |
 | **Hide Cycling Floating Ad** | Hides the floating promotional entry on cycling route result maps. |
+| **Hide Hitchhike Security Center Icon** | Hides the security center shortcut on the hitchhike route result map before booking. |
 | **Hide Home Event Entry** | Hides the floating promotional event entry on the home map. |
 | **Hide Home Feed** | Hides the home recommendation feed while preserving the route shortcuts and address controls. |
 | **Hide Home Search Hot Words** | Restores the default search hint instead of rotating or static recommended queries. |
@@ -192,6 +209,7 @@
 | **Hide Search Voice Bar** | Hides the floating voice prompt on the search page while retaining the keyboard. |
 | **Hide Splash Ads** | Skips the home map startup and resume advertisement display paths. |
 | **Hide Start Navigation Tag** | Hides promotional tags above the start navigation button. |
+| **Hide Substitute Driving Security Center Icon** | Hides the security center shortcut on the designated driving booking map. |
 | **Hide Taxi Corner Badges** | Hides dynamic text badges on taxi home function shortcuts. |
 | **Hide Taxi Feed** | Hides promotional banners and the recommendation feed on the taxi home page. |
 | **Hide Taxi Floating Ad** | Hides the floating promotion on the phone taxi map page. |
