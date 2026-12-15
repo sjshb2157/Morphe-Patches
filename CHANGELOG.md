@@ -1,3 +1,9 @@
+## [1.0.0-dev.4](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **几何冲刺零度:** 调整补丁包目录及扩展资源路径 ([e87e4ff](https://github.com/sjshb2157/Morphe-Patches/commit/e87e4ff955888025c9ed174394830b3a861c5ed3))
+
 ## [1.0.0-dev.3](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-15)
 
 ### ✨ New Features
