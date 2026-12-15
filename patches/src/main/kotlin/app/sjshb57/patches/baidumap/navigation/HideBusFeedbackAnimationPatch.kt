@@ -43,7 +43,7 @@ val hideBusFeedbackAnimationPatch = patch(
             "Unexpected bus feedback icon URL flow"
         }
 
-        val emptyIndex = checkNotNull(guard).target.location.index
+        val emptyIndex = guard.target.location.index
         val empty = instructions[emptyIndex]
         val skip = instructions[emptyIndex + 1] as? BuilderOffsetInstruction
         val register = result.registersUsed.single()

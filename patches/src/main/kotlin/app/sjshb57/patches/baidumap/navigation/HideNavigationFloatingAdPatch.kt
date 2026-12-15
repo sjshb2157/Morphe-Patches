@@ -32,6 +32,7 @@ val hideNavigationFloatingAdPatch = patch(
             it.name == "init" && it.parameterTypes.isEmpty() && it.returnType == "V"
         }
         val controller = checkNotNull(init.instructionsOrNull)
+            .asSequence()
             .filter { it.opcode == Opcode.INVOKE_DIRECT }
             .mapNotNull { it.getReference<MethodReference>() }
             .filter { it.name == "<init>" && it.parameterTypes.isEmpty() && it.returnType == "V" }
