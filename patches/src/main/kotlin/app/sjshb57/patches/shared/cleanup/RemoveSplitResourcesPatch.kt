@@ -34,3 +34,26 @@ val removeSplitResourcesPatch = patch(
         deleteResource("res/xml/splits0.xml")
     }
 }
+
+@Suppress("unused")
+val removeGeometryDashSubZeroSplitResourcesPatch = patch(
+    name = "Remove Split Resources",
+    description = "Removes the split resource declaration and splits0.xml from the merged APK.",
+    default = true
+) {
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO)
+    category("Cleanup")
+
+    execute {
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            val application = manifest.root.children("application").single()
+            application.children("meta-data").filter {
+                it.attribute("android:name") == "com.android.vending.splits"
+            }.forEach { it.remove() }
+        }
+    }
+
+    finalize {
+        deleteResource("res/xml/splits0.xml")
+    }
+}
