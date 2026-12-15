@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.12.0-dev.2** (`dev`) · **144 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0-dev.3** (`dev`) · **146 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -21,6 +21,17 @@
 | **Hide Premium Icon** | Hides the Premium icon without changing subscription status or click actions. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Unlock Premium** | Changes local subscription plan flags and subscription state. |
+
+---
+
+## Geometry Dash SubZero (com.robtopx.geometrydashsubzero)
+
+**Supported versions:** `2.2.148`
+
+| Patch | Details |
+|---|---|
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
+| **Rename App** | Changes the display name of Geometry Dash SubZero. |
 
 ---
 
