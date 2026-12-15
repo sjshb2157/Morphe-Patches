@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-15)
+
+### ✨ New Features
+
+* **几何冲刺零度:** 新增分包资源清理补丁 ([17357c3](https://github.com/sjshb2157/Morphe-Patches/commit/17357c36de3ae3f9b3f4b5c21975c86e8cd53fd2))
+
 ## 1.0.0-dev.1 (2026-12-15)
 
 ### ✨ New Features
