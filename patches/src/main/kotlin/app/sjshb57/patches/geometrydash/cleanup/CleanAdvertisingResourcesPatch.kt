@@ -15,15 +15,14 @@ val cleanAdvertisingResourcesPatch = patch(
     category("Cleanup")
 
     finalize {
-        val directories = setOf(
+        val directories = listOf(
             "assets/ad-viewer/",
             "assets/audience_network/",
             "assets/bm_networks/",
             "assets/iads/",
         )
-        listApkEntries().filter { path ->
-            path == "lib/arm64-v8a/libapplovin-native-crash-reporter.so" ||
-                directories.any { path.startsWith(it) }
-        }.forEach { deleteResource(it) }
+        directories.forEach { deleteResource(it) }
+        val nativeLibrary = "lib/arm64-v8a/libapplovin-native-crash-reporter.so"
+        if (nativeLibrary in listApkEntries("lib/arm64-v8a/")) deleteResource(nativeLibrary)
     }
 }
