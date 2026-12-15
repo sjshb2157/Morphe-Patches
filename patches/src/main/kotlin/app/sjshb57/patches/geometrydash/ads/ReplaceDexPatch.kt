@@ -1,4 +1,4 @@
-package app.sjshb57.patches.geometrydashsub.ads
+package app.sjshb57.patches.geometrydash.ads
 
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
@@ -20,7 +20,7 @@ val replaceDexPatch = patch(
     compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO)
     category("Ads")
     dependsOn(clearOriginalClassesPatch)
-    extendWith("extensions/geometrydashsub/classes.dex")
+    extendWith("extensions/geometrydash/classes.dex")
 
     execute {
         check(classDefByOrNull("Lcom/robtopx/geometryjump/GeometryJump;") != null) {
