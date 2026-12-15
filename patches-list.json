@@ -177,6 +177,61 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Manifest",
+      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
+      "default": true,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.PixelStudio",
+          "name": "Pixel Studio",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.57",
+              "versionCodes": {
+                "ARM64_V8A": 557,
+                "ARMEABI_V7A": 557,
+                "X86_64": 557,
+                "X86": 557
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -267,38 +322,6 @@
                 "ARMEABI_V7A": 21,
                 "X86_64": 21,
                 "X86": 21
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Clean Manifest",
-      "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
-      "default": true,
-      "category": "Cleanup",
-      "compatiblePackages": [
-        {
-          "packageName": "com.PixelStudio",
-          "name": "Pixel Studio",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.57",
-              "versionCodes": {
-                "ARM64_V8A": 557,
-                "ARMEABI_V7A": 557,
-                "X86_64": 557,
-                "X86": 557
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4393,6 +4416,38 @@
                 "ARMEABI_V7A": 222,
                 "X86_64": 222,
                 "X86": 222
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Rename App",
+      "description": "Changes the display name of Geometry Dash SubZero.",
+      "default": true,
+      "category": "Misc",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
               },
               "isExperimental": false,
               "minSdk": null,
