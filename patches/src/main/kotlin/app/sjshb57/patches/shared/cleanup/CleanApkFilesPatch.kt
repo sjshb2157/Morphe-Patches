@@ -2,6 +2,7 @@ package app.sjshb57.patches.shared.cleanup
 
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.listApkEntries
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
@@ -11,7 +12,7 @@ val cleanApkFilesPatch = patch(
     description = "Removes selected auxiliary files from the APK root. May affect some features.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU, AppCompatibilities.VOMIC, AppCompatibilities.PIXEL_STUDIO)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU, AppCompatibilities.VOMIC, AppCompatibilities.PIXEL_STUDIO, AppCompatibilities.GEOMETRY_DASH_SUBZERO)
     category("Cleanup")
 
     finalize {
@@ -45,6 +46,7 @@ val cleanApkFilesPatch = patch(
             "kotlin-tooling-metadata.json",
             "messaging_event_extension.proto",
             "messaging_event.proto",
+            "play-services-ads-api.properties",
             "play-services-ads-base.properties",
             "play-services-ads-identifier.properties",
             "play-services-ads-lite.properties",
@@ -76,6 +78,9 @@ val cleanApkFilesPatch = patch(
             "review.properties",
             "stamp-cert-sha256",
             "user-messaging-platform.properties",
-        ).filter { it in entries }.forEach { deleteResource(it) }
+        ).filter { it in entries }.filterNot {
+            packageMetadata.packageName == "com.robtopx.geometrydashsubzero" &&
+                it in setOf("hsdp.properties", "stamp-cert-sha256")
+        }.forEach { deleteResource(it) }
     }
 }
