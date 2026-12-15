@@ -205,6 +205,70 @@
       "options": []
     },
     {
+      "name": "Clean Advertising Manifest",
+      "description": "Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads.",
+      "default": false,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Advertising Resources",
+      "description": "Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization.",
+      "default": false,
+      "category": "Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Clean Manifest",
       "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
       "default": true,
@@ -4203,7 +4267,7 @@
     },
     {
       "name": "Remove Split Resources",
-      "description": "Removes splits0.xml and split and distribution stamp metadata.",
+      "description": "Removes splits0.xml and selected associated metadata from the merged APK.",
       "default": true,
       "category": "Cleanup",
       "compatiblePackages": [
@@ -4246,6 +4310,29 @@
                 "ARMEABI_V7A": 557,
                 "X86_64": 557,
                 "X86": 557
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.robtopx.geometrydashsubzero",
+          "name": "Geometry Dash SubZero",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 13,
+                "ARMEABI_V7A": 13,
+                "X86_64": 13,
+                "X86": 13
               },
               "isExperimental": false,
               "minSdk": null,

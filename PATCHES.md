@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.12.0-dev.3** (`dev`) · **146 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0-dev.3** (`dev`) · **149 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -31,6 +31,9 @@
 | Patch | Details |
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
+| **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
+| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Rename App** | Changes the display name of Geometry Dash SubZero. |
 
 ---
@@ -48,7 +51,7 @@
 | **Hide Book Upload Indicator** | Hides upload indicators without disabling uploads or download indicators. |
 | **Hide Bottom Navigation Items** | Hides the selected cloud and membership tabs from the bottom navigation bar.<br><sub>Options: Hide cloud tab, Hide premium tab</sub> |
 | **Hide Membership Promotions** | Hides membership upgrade controls on the account page. |
-| **Remove Split Resources** | Removes splits0.xml and split and distribution stamp metadata. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Remove pairip protection** | Removes Pairip classes and unused constant holder, and restores the original Application. |
 
@@ -67,7 +70,7 @@
 | **Disable Unity Ads** | Uses the unsupported platform implementation instead of initializing the Android ads SDK. |
 | **Disable Yandex Metrica** | Uses the dummy Metrica implementation instead of the Android SDK. |
 | **Enable Pro** | Unlocks Pro features. |
-| **Remove Split Resources** | Removes splits0.xml and split and distribution stamp metadata. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Remove Unused SDKs** | Removes advertising, Firebase and selected analytics SDKs after repairing shared DEX dependencies. May affect related integrations. |
 
