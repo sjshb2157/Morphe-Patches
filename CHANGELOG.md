@@ -1,3 +1,9 @@
+## [1.0.0-dev.7](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-15)
+
+### 🔧 Improvements
+
+* 复用 Unity Ads 初始化声明清理逻辑 ([5af1b2e](https://github.com/sjshb2157/Morphe-Patches/commit/5af1b2e9bd8e5f1006e878749c4d0bbf902b34a3))
+
 ## [1.0.0-dev.6](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-15)
 
 ### 🔧 Improvements
