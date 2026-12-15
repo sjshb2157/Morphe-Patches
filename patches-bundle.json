@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T23:21:17",
-  "description": "## [1.11.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.0...v1.11.1) (2026-12-14)\n\n### 🔧 Improvements\n\n* **百度地图:** 精简 AI 标签及搜索热榜隐藏逻辑 ([f2cd215](https://github.com/sjshb57/Morphe-Patches/commit/f2cd2158651e4cc82d3564edcd5dd9048dae4c32))\n* **百度地图:** 精简打车下拉推广隐藏逻辑 ([bee57a6](https://github.com/sjshb57/Morphe-Patches/commit/bee57a60d508a0f0acee50d76e033952ed9d4ff5))\n* **百度地图:** 精简推广字段及 Talos 配置取值 ([1bdbedb](https://github.com/sjshb57/Morphe-Patches/commit/1bdbedb5a2d070f383e553a5097da0741bb62d95))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.11.1/patches-1.11.1.mpp",
+  "created_at": "2026-12-15T01:36:25",
+  "description": "## [1.11.2-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.1...v1.11.2-dev.1) (2026-12-15)\n\n### 🔧 Improvements\n\n* 优化代码部分语义 ([b46b1e9](https://github.com/sjshb57/Morphe-Patches/commit/b46b1e9d3f2520c12e74f4c98e4e84612e73aaa1))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.11.2-dev.1/patches-1.11.2-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.11.1"
+  "version": "1.11.2-dev.1"
 }
