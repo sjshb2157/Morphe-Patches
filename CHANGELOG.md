@@ -1,3 +1,9 @@
+## [1.0.0-dev.5](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **几何冲刺零度:** 将目录及扩展路径统一为 geometrydash ([b29e743](https://github.com/sjshb2157/Morphe-Patches/commit/b29e7435a159da23d9314bf3d7c8672e2801eeae))
+
 ## [1.0.0-dev.4](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-15)
 
 ### 🐛 Bug Fixes
