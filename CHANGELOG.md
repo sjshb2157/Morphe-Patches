@@ -1,3 +1,9 @@
+## [1.0.0-dev.6](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-15)
+
+### 🔧 Improvements
+
+* **几何冲刺零度:** 合并公共拆分资源补丁及精简文件清理 ([7c4bfb2](https://github.com/sjshb2157/Morphe-Patches/commit/7c4bfb2c7490ec4cd822a9c56b17c72cdc697c70))
+
 ## [1.0.0-dev.5](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-15)
 
 ### 🐛 Bug Fixes
