@@ -23,8 +23,9 @@ val replaceDexPatch = patch(
     extendWith("extensions/geometrydash/classes.dex")
 
     execute {
-        check(classDefByOrNull("Lcom/robtopx/geometryjump/GeometryJump;") != null) {
-            "Missing replacement GeometryJump class"
+        val mainActivityDescriptor = "L${REPLACEMENT_MAIN_ACTIVITY.replace('.', '/')};"
+        check(classDefByOrNull(mainActivityDescriptor) != null) {
+            "Missing replacement class: $mainActivityDescriptor"
         }
     }
 }

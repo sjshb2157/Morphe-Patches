@@ -5,7 +5,7 @@ import app.morphe.patcher.patch.resourceXml
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
 private const val ORIGINAL_MAIN_ACTIVITY = "com.robtopx.geometryjumplite.GeometryDashLite"
-private const val REPLACEMENT_MAIN_ACTIVITY = "com.robtopx.geometryjump.GeometryJump"
+internal const val REPLACEMENT_MAIN_ACTIVITY = "com.robtopx.geometryjump.GeometryJump"
 
 private val keptManifestTags = setOf(
     "uses-sdk",
@@ -24,6 +24,12 @@ private val keptPermissions = setOf(
 private val keptMetaData = setOf(
     "android.app.lib_name",
     "com.google.android.gms.games.APP_ID",
+)
+
+private val removedApplicationAttributes = listOf(
+    "android:name",
+    "android:extractNativeLibs",
+    "android:appComponentFactory",
 )
 
 @Suppress("unused")
@@ -45,14 +51,14 @@ val replaceActivityPatch = patch(
             }.forEach { it.remove() }
 
             val application = root.children("application").single()
-            application.removeAttribute("android:name")
-            application.removeAttribute("android:extractNativeLibs")
-            application.removeAttribute("android:appComponentFactory")
+            removedApplicationAttributes.forEach(application::removeAttribute)
 
-            val mainActivity = application.children("activity").firstOrNull {
-                val name = it.attribute("android:name")
-                name == ORIGINAL_MAIN_ACTIVITY || name == REPLACEMENT_MAIN_ACTIVITY
-            } ?: error("Missing main activity in AndroidManifest.xml")
+            val mainActivity = checkNotNull(
+                application.children("activity").firstOrNull {
+                    val name = it.attribute("android:name")
+                    name == ORIGINAL_MAIN_ACTIVITY || name == REPLACEMENT_MAIN_ACTIVITY
+                }
+            ) { "Missing main activity in AndroidManifest.xml" }
             mainActivity.setAttribute("android:name", REPLACEMENT_MAIN_ACTIVITY)
 
             application.children.filter { child ->
