@@ -1,3 +1,9 @@
+## [1.13.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 新增 Lite 应用适配 ([157a63c](https://github.com/sjshb57/Morphe-Patches/commit/157a63cdbec8f8d033716c1355e742a5b20c0e83))
+
 ## [1.13.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-16)
 
 ### ✨ New Features

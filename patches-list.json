@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.13.0-dev.3",
+  "version": "1.13.0-dev.4",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -246,6 +246,29 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.robtopx.geometryjumplite",
+          "name": "Geometry Dash Lite",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 44,
+                "ARMEABI_V7A": 44,
+                "X86_64": 44,
+                "X86": 44
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -324,6 +347,29 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.robtopx.geometryjumplite",
+          "name": "Geometry Dash Lite",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 44,
+                "ARMEABI_V7A": 44,
+                "X86_64": 44,
+                "X86": 44
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -396,6 +442,29 @@
                 "ARMEABI_V7A": 16,
                 "X86_64": 16,
                 "X86": 16
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.robtopx.geometryjumplite",
+          "name": "Geometry Dash Lite",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 44,
+                "ARMEABI_V7A": 44,
+                "X86_64": 44,
+                "X86": 44
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4523,6 +4592,29 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.robtopx.geometryjumplite",
+          "name": "Geometry Dash Lite",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 44,
+                "ARMEABI_V7A": 44,
+                "X86_64": 44,
+                "X86": 44
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -4861,6 +4953,29 @@
                 "ARMEABI_V7A": 16,
                 "X86_64": 16,
                 "X86": 16
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.robtopx.geometryjumplite",
+          "name": "Geometry Dash Lite",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.148",
+              "versionCodes": {
+                "ARM64_V8A": 44,
+                "ARMEABI_V7A": 44,
+                "X86_64": 44,
+                "X86": 44
               },
               "isExperimental": false,
               "minSdk": null,

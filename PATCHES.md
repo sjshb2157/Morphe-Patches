@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.13.0-dev.3** (`dev`) · **165 patches** across **10 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.13.0-dev.4** (`dev`) · **170 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -21,6 +21,20 @@
 | **Hide Premium Icon** | Hides the Premium icon without changing subscription status or click actions. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Unlock Premium** | Changes local subscription plan flags and subscription state. |
+
+---
+
+## Geometry Dash Lite (com.robtopx.geometryjumplite)
+
+**Supported versions:** `2.2.148`
+
+| Patch | Details |
+|---|---|
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
+| **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
+| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
+| **Rename App** | Changes the display name of Geometry Dash. |
 
 ---
 
