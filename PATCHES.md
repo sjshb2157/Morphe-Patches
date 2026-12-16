@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.8** (`dev`) · **148 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.9** (`dev`) · **155 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -24,6 +24,22 @@
 
 ---
 
+## Geometry Dash Meltdown (com.robtopx.geometrydashmeltdown)
+
+**Supported versions:** `2.2.148`
+
+| Patch | Details |
+|---|---|
+| **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
+| **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
+| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
+| **Rename App** | Changes the display name of Geometry Dash. |
+| **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
+| **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
+
+---
+
 ## Geometry Dash SubZero (com.robtopx.geometrydashsubzero)
 
 **Supported versions:** `2.2.148`
@@ -34,7 +50,7 @@
 | **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
 | **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
-| **Rename App** | Changes the display name of Geometry Dash SubZero. |
+| **Rename App** | Changes the display name of Geometry Dash. |
 | **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
 | **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
 

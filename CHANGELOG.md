@@ -1,3 +1,10 @@
+## [1.0.0-dev.9](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 为 DEX 及主 Activity 替换补丁新增 Meltdown 适配 ([5e90268](https://github.com/sjshb2157/Morphe-Patches/commit/5e902689a44f4284de2518b9f18e74631b3609d3))
+* **几何冲刺:** 同步 Meltdown 应用适配及广告资源清理优化 ([f0f0695](https://github.com/sjshb2157/Morphe-Patches/commit/f0f069571515c90a99c155f69e8d326c5c0905ce))
+
 ## [1.0.0-dev.8](https://github.com/sjshb2157/Morphe-Patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-15)
 
 ### 🔧 Improvements
