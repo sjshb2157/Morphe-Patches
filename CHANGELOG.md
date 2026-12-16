@@ -1,3 +1,9 @@
+## [1.13.0-dev.8](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.7...v1.13.0-dev.8) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 清理 Unity Ads 原生库 ([6a0e9a3](https://github.com/sjshb57/Morphe-Patches/commit/6a0e9a323e2611ebab795362de4fc7c214142062))
+
 ## [1.13.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.6...v1.13.0-dev.7) (2026-12-16)
 
 ### ✨ New Features

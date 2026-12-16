@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.13.0-dev.7** (`dev`) · **176 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.13.0-dev.8** (`dev`) · **176 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -32,7 +32,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
-| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
@@ -49,7 +49,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
-| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
@@ -66,7 +66,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
-| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
@@ -83,7 +83,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Manifest** | Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads. |
-| **Clean Advertising Resources** | Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization. |
+| **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
