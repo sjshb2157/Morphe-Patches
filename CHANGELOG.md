@@ -1,3 +1,9 @@
+## [1.13.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0...v1.13.1-dev.1) (2026-12-16)
+
+### 🔧 Improvements
+
+* **几何冲刺:** 移除冗余的广告清单清理补丁 ([f55a6b9](https://github.com/sjshb57/Morphe-Patches/commit/f55a6b9847e45f15f0edbde1d05575494185db29))
+
 ## [1.13.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.12.0...v1.13.0) (2026-12-16)
 
 ### ✨ New Features
