@@ -76,4 +76,13 @@ internal object AppCompatibilities {
             AppTarget(version = "2.2.148", versionCode = 13),
         ),
     )
+
+    val GEOMETRY_DASH_MELTDOWN = Compatibility(
+        name = "Geometry Dash Meltdown",
+        packageName = "com.robtopx.geometrydashmeltdown",
+        apkFileType = ApkFileType.APKS,
+        targets = listOf(
+            AppTarget(version = "2.2.148", versionCode = 15),
+        ),
+    )
 }

@@ -12,12 +12,12 @@ val cleanApkFilesPatch = patch(
     description = "Removes selected auxiliary files from the APK root. May affect some features.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU, AppCompatibilities.VOMIC, AppCompatibilities.PIXEL_STUDIO, AppCompatibilities.GEOMETRY_DASH_SUBZERO)
+    compatibleWith(AppCompatibilities.MI_MUSIC, AppCompatibilities.WEIBO_INTL, AppCompatibilities.NEAT_READER, AppCompatibilities.BATTERY_GURU, AppCompatibilities.VOMIC, AppCompatibilities.PIXEL_STUDIO, AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN)
     category("Cleanup")
 
     finalize {
         val entries = listApkEntries().toSet()
-        val retainedFiles = if (packageMetadata.packageName == "com.robtopx.geometrydashsubzero") {
+        val retainedFiles = if (packageMetadata.packageName in setOf("com.robtopx.geometrydashsubzero", "com.robtopx.geometrydashmeltdown")) {
             setOf("hsdp.properties", "stamp-cert-sha256")
         } else {
             emptySet()

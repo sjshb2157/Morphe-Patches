@@ -10,7 +10,7 @@ val cleanAdvertisingResourcesPatch = patch(
     description = "Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization.",
     default = false
 ) {
-    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO)
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN)
     category("Cleanup")
 
     finalize {
