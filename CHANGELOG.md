@@ -1,3 +1,9 @@
+## [1.13.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 为 DEX 及主 Activity 替换补丁新增 Lite 适配 ([62269d7](https://github.com/sjshb57/Morphe-Patches/commit/62269d76b07bf6e5863f81f8579513e216b78bdc))
+
 ## [1.13.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-16)
 
 ### ✨ New Features
