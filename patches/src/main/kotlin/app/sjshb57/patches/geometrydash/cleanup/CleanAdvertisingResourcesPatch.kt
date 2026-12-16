@@ -1,7 +1,6 @@
 package app.sjshb57.patches.geometrydash.cleanup
 
 import app.morphe.patcher.patch.deleteResource
-import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
@@ -11,18 +10,16 @@ val cleanAdvertisingResourcesPatch = patch(
     description = "Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization.",
     default = false
 ) {
-    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO)
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN)
     category("Cleanup")
 
     finalize {
-        val directories = listOf(
+        listOf(
             "assets/ad-viewer/",
             "assets/audience_network/",
             "assets/bm_networks/",
             "assets/iads/",
-        )
-        directories.forEach { deleteResource(it) }
-        val nativeLibrary = "lib/arm64-v8a/libapplovin-native-crash-reporter.so"
-        if (nativeLibrary in listApkEntries("lib/arm64-v8a/")) deleteResource(nativeLibrary)
+            "lib/arm64-v8a/libapplovin-native-crash-reporter.so",
+        ).forEach { deleteResource(it) }
     }
 }
