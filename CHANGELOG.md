@@ -1,3 +1,9 @@
+## [1.13.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 新增 DEX 及主 Activity 替换补丁 ([7bad571](https://github.com/sjshb57/Morphe-Patches/commit/7bad57104fdf105e6d9ccedbb6ef3498b45da59a))
+
 ## [1.13.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.12.0...v1.13.0-dev.1) (2026-12-16)
 
 ### ✨ New Features
