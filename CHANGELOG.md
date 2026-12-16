@@ -1,3 +1,9 @@
+## [1.14.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.1-dev.1...v1.14.0-dev.1) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 新增主菜单宝箱隐藏补丁 ([994efb1](https://github.com/sjshb57/Morphe-Patches/commit/994efb19057cf8add01fdd6b0efe26a7c0cdd06d))
+
 ## [1.13.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0...v1.13.1-dev.1) (2026-12-16)
 
 ### 🔧 Improvements

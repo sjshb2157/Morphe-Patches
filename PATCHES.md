@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.13.1-dev.1** (`dev`) · **172 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.14.0-dev.1** (`dev`) · **176 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -32,6 +32,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
+| **Hide Free Chest** | Hides the chest button on the main menu. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
@@ -48,6 +49,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
+| **Hide Free Chest** | Hides the chest button on the main menu. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
@@ -64,6 +66,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
+| **Hide Free Chest** | Hides the chest button on the main menu. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
@@ -80,6 +83,7 @@
 |---|---|
 | **Clean APK Files** | Removes selected auxiliary files from the APK root. May affect some features. |
 | **Clean Advertising Resources** | Removes selected advertising assets and native libraries. May affect SDK initialization. |
+| **Hide Free Chest** | Hides the chest button on the main menu. |
 | **Remove Split Resources** | Removes splits0.xml and selected associated metadata from the merged APK. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Rename App** | Changes the display name of Geometry Dash. |
