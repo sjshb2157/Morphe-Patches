@@ -1,3 +1,9 @@
+## [1.13.0-dev.7](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.6...v1.13.0-dev.7) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 适配语言清理及完善辅助文件清理 ([a33ea9d](https://github.com/sjshb57/Morphe-Patches/commit/a33ea9d91bb629d8a1c793d1f64e0b6b0e7871fa))
+
 ## [1.13.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.5...v1.13.0-dev.6) (2026-12-16)
 
 ### 🔧 Improvements
