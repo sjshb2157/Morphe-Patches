@@ -1,3 +1,9 @@
+## [1.13.0-dev.6](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.5...v1.13.0-dev.6) (2026-12-16)
+
+### 🔧 Improvements
+
+* **几何冲刺:** 默认启用清理补丁及精简命名 ([45978dd](https://github.com/sjshb57/Morphe-Patches/commit/45978dd8cf23e891aabbce6d4c36374674ac592a))
+
 ## [1.13.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-16)
 
 ### ✨ New Features
