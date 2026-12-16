@@ -17,7 +17,7 @@ val replaceDexPatch = patch(
     description = "Replaces all original DEX files with a clean ad-free DEX.",
     default = true,
 ) {
-    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO)
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN)
     category("Ads")
     dependsOn(clearOriginalClassesPatch)
     extendWith("extensions/geometrydash/classes.dex")
