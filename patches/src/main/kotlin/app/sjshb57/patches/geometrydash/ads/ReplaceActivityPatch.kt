@@ -38,7 +38,7 @@ val replaceActivityPatch = patch(
     description = "Replaces the main activity and strips advertising and unused manifest declarations.",
     default = true,
 ) {
-    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO)
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN)
     category("Ads")
     dependsOn(replaceDexPatch)
 
