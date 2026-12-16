@@ -1,3 +1,9 @@
+## [1.13.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.12.0...v1.13.0-dev.1) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 新增 Meltdown 应用适配 ([e706acb](https://github.com/sjshb57/Morphe-Patches/commit/e706acb38e90a7e9e1e6a710230036e4d1f727c1))
+
 ## [1.12.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.11.1...v1.12.0) (2026-12-15)
 
 ### ✨ New Features
