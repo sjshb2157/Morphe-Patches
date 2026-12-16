@@ -1,3 +1,9 @@
+## [1.14.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0-dev.1...v1.14.0-dev.2) (2026-12-16)
+
+### ✨ New Features
+
+* **几何冲刺:** 新增外观解锁补丁 ([b96da07](https://github.com/sjshb57/Morphe-Patches/commit/b96da0768dd18d5d8fe6e5d386dea66f8a3d5fb0))
+
 ## [1.14.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.1-dev.1...v1.14.0-dev.1) (2026-12-16)
 
 ### ✨ New Features

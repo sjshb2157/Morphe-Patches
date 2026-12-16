@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.14.0-dev.1** (`dev`) · **176 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.14.0-dev.2** (`dev`) · **180 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -38,6 +38,7 @@
 | **Rename App** | Changes the display name of Geometry Dash. |
 | **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
 | **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
+| **Unlock Icons** | Unlocks locally available player icons and colors. |
 
 ---
 
@@ -55,6 +56,7 @@
 | **Rename App** | Changes the display name of Geometry Dash. |
 | **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
 | **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
+| **Unlock Icons** | Unlocks locally available player icons and colors. |
 
 ---
 
@@ -72,6 +74,7 @@
 | **Rename App** | Changes the display name of Geometry Dash. |
 | **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
 | **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
+| **Unlock Icons** | Unlocks locally available player icons and colors. |
 
 ---
 
@@ -89,6 +92,7 @@
 | **Rename App** | Changes the display name of Geometry Dash. |
 | **Replace Activity** | Replaces the main activity and strips advertising and unused manifest declarations. |
 | **Replace Dex** | Replaces all original DEX files with a clean ad-free DEX. |
+| **Unlock Icons** | Unlocks locally available player icons and colors. |
 
 ---
 
