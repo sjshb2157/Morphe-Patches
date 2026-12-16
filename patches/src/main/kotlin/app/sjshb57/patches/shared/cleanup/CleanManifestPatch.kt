@@ -269,7 +269,7 @@ val cleanGeometryDashAdvertisingManifestPatch = patch(
     description = "Removes advertising and analytics declarations. May affect SDK initialization and rewarded ads.",
     default = false
 ) {
-    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN, AppCompatibilities.GEOMETRY_DASH_WORLD)
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN, AppCompatibilities.GEOMETRY_DASH_WORLD, AppCompatibilities.GEOMETRY_DASH_LITE)
     category("Cleanup")
 
     execute {

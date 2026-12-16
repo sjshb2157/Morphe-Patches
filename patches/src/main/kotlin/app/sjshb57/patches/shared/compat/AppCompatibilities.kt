@@ -94,4 +94,13 @@ internal object AppCompatibilities {
             AppTarget(version = "2.2.148", versionCode = 16),
         ),
     )
+
+    val GEOMETRY_DASH_LITE = Compatibility(
+        name = "Geometry Dash Lite",
+        packageName = "com.robtopx.geometryjumplite",
+        apkFileType = ApkFileType.APKS,
+        targets = listOf(
+            AppTarget(version = "2.2.148", versionCode = 44),
+        ),
+    )
 }
