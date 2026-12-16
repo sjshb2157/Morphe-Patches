@@ -12,13 +12,14 @@ val renameAppPatch = patch(
     description = "Changes the display name of Geometry Dash.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN)
+    compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN, AppCompatibilities.GEOMETRY_DASH_WORLD)
     category("Misc")
 
     execute {
         val appName = when (packageMetadata.packageName) {
             "com.robtopx.geometrydashsubzero" -> "几何冲刺 零度"
             "com.robtopx.geometrydashmeltdown" -> "几何冲刺 崩溃"
+            "com.robtopx.geometrydashworld" -> "几何冲刺 世界"
             else -> error("Unsupported Geometry Dash package")
         }
         var renamed = false

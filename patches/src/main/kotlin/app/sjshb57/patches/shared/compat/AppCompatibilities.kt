@@ -85,4 +85,13 @@ internal object AppCompatibilities {
             AppTarget(version = "2.2.148", versionCode = 15),
         ),
     )
+
+    val GEOMETRY_DASH_WORLD = Compatibility(
+        name = "Geometry Dash World",
+        packageName = "com.robtopx.geometrydashworld",
+        apkFileType = ApkFileType.APKS,
+        targets = listOf(
+            AppTarget(version = "2.2.148", versionCode = 16),
+        ),
+    )
 }

@@ -12,13 +12,13 @@ val removeSplitResourcesPatch = patch(
     description = "Removes splits0.xml and selected associated metadata from the merged APK.",
     default = true
 ) {
-    compatibleWith(AppCompatibilities.NEAT_READER, AppCompatibilities.PIXEL_STUDIO, AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN)
+    compatibleWith(AppCompatibilities.NEAT_READER, AppCompatibilities.PIXEL_STUDIO, AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN, AppCompatibilities.GEOMETRY_DASH_WORLD)
     category("Cleanup")
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
             val application = manifest.root.children("application").single()
-            val metadata = if (packageMetadata.packageName in setOf("com.robtopx.geometrydashsubzero", "com.robtopx.geometrydashmeltdown")) {
+            val metadata = if (packageMetadata.packageName in setOf("com.robtopx.geometrydashsubzero", "com.robtopx.geometrydashmeltdown", "com.robtopx.geometrydashworld")) {
                 setOf("com.android.vending.splits")
             } else {
                 setOf(
