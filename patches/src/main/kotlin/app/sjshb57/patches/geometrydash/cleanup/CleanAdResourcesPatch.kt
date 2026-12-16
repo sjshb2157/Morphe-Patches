@@ -5,10 +5,10 @@ import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val cleanAdvertisingResourcesPatch = patch(
+val cleanAdResourcesPatch = patch(
     name = "Clean Advertising Resources",
     description = "Removes selected advertising assets and the AppLovin native crash reporter. May affect SDK initialization.",
-    default = false
+    default = true
 ) {
     compatibleWith(AppCompatibilities.GEOMETRY_DASH_SUBZERO, AppCompatibilities.GEOMETRY_DASH_MELTDOWN, AppCompatibilities.GEOMETRY_DASH_WORLD, AppCompatibilities.GEOMETRY_DASH_LITE)
     category("Cleanup")
