@@ -1,3 +1,9 @@
+## [1.14.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0-dev.2...v1.14.0-dev.3) (2026-12-17)
+
+### 🔧 Improvements
+
+* 优化 APK 辅助文件清理规则 ([36d6a43](https://github.com/sjshb57/Morphe-Patches/commit/36d6a430df7ec9b3b0169b38efa1050fca423d2f))
+
 ## [1.14.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0-dev.1...v1.14.0-dev.2) (2026-12-16)
 
 ### ✨ New Features
