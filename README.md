@@ -6,16 +6,16 @@
 
 点击下方按钮，将本仓库添加至 Morphe Manager。
 
-<a href="https://morphe.software/add-source?github=sjshb57/Morphe-Patches">
+<a href="https://morphe.software/add-source?github=sjshb2157/Morphe-Patches">
   <img src=".github/assets/add-to-morphe.svg" alt="添加至 Morphe" height="48">
 </a>
 
-也可以手动添加补丁来源：`https://github.com/sjshb57/Morphe-Patches`。
+也可以手动添加补丁来源：`https://github.com/sjshb2157/Morphe-Patches`。
 
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.14.0-dev.3](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.14.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**180 patches** across **11 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.1](https://github.com/sjshb2157/Morphe-Patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**180 patches** across **11 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
