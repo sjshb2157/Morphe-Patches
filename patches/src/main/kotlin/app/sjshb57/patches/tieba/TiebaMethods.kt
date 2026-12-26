@@ -2,6 +2,7 @@ package app.sjshb57.patches.tieba
 
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
@@ -10,7 +11,21 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.Reference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+
+private const val PREFIX = "Lcom/baidu/tieba/"
+
+internal fun tiebaMethod(owner: String, signature: String): MutableMethod =
+    mutableClassDefBy("$PREFIX$owner;").methods.single {
+        "${it.name}(${it.parameterTypes.joinToString("")})${it.returnType}" == signature
+    }
+
+internal fun MutableMethod.referenceIndex(opcode: Opcode, reference: String): Int =
+    implementation!!.instructions.indices.single {
+        val instruction = implementation!!.instructions[it]
+        instruction.opcode == opcode && instruction.getReference<Reference>()?.toString() == reference
+    }
 
 internal fun Method.calls(owner: String): Boolean = instructionsOrNull?.any {
     it.getReference<MethodReference>()?.definingClass == owner
