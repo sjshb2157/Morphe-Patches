@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.16.0** (`main`) · **182 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **193 patches** across **12 apps** · back to [README](README.md)
 
 ---
 
@@ -282,5 +282,25 @@
 | **Hide Version Update Dialog** | Hides the optional application update dialog without changing the update-check flow. |
 | **Hide Walk Bike Taxi Promotions** | Hides the animated taxi shortcut icon and promotional badge on walking and cycling route result pages. |
 | **Hide Walking Floating Ad** | Hides the floating promotional entry on walking route result maps. |
+
+---
+
+## 百度贴吧 (com.baidu.tieba)
+
+**Supported versions:** `23.0.1.0`
+
+| Patch | Details |
+|---|---|
+| **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
+| **Hide Forum Feed Ads** | Prevents ad insertion in forum feeds while keeping pinned threads and recommendations. |
+| **Hide Home Feed Ads** | Prevents ad insertion in the current and legacy home feeds. |
+| **Hide Home Floating Ads** | Hides the floating ad on the home feed without changing post pages. |
+| **Hide Home Interstitial Ads** | Skips home interstitial requests and lets the dialog queue continue. |
+| **Hide Post Banner Ads** | Hides post header banners, including cached, fallback and deferred ads. |
+| **Hide Post Comment Ads** | Prevents inline ads and game promotions in post replies, including reloaded comments. |
+| **Hide Post Falling Ads** | Prevents falling ad animations on regular and video posts. |
+| **Hide Post Floating Ads** | Hides post page floating ads from both page responses and cached data. |
+| **Hide Recommended Forums** | Hides recommended forum cards in forum feeds. |
+| **Hide Splash Ads** | Uses the built-in splash skip path on startup and resume. |
 
 ---

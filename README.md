@@ -6,16 +6,16 @@
 
 点击下方按钮，将本仓库添加至 Morphe Manager。
 
-<a href="https://morphe.software/add-source?github=sjshb57/Morphe-Patches">
+<a href="https://morphe.software/add-source?github=sjshb2157/Morphe-Patches">
   <img src=".github/assets/add-to-morphe.svg" alt="添加至 Morphe" height="48">
 </a>
 
-也可以手动添加补丁来源：`https://github.com/sjshb57/Morphe-Patches`。
+也可以手动添加补丁来源：`https://github.com/sjshb2157/Morphe-Patches`。
 
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.16.0](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.16.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**182 patches** across **11 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.1](https://github.com/sjshb2157/Morphe-Patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**193 patches** across **12 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@
 | 9 | [**小米音乐**](PATCHES.md#小米音乐-commiuiplayer) | 18 | `4.41.1.23-R` | [`com.miui.player`](https://play.google.com/store/apps/details?id=com.miui.player) |
 | 10 | [**微博国际版**](PATCHES.md#微博国际版-comweicointernational) | 25 | `7.0.0` | [`com.weico.international`](https://play.google.com/store/apps/details?id=com.weico.international) |
 | 11 | [**百度地图**](PATCHES.md#百度地图-combaidubaidumap) | 60 | `22.4.0` | [`com.baidu.BaiduMap`](https://play.google.com/store/apps/details?id=com.baidu.BaiduMap) |
+| 12 | [**百度贴吧**](PATCHES.md#百度贴吧-combaidutieba) | 11 | `23.0.1.0` | [`com.baidu.tieba`](https://play.google.com/store/apps/details?id=com.baidu.tieba) |
 <!-- PATCHES_END -->
 
 ## 本地构建

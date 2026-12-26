@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.16.0",
+  "version": "1.0.0-dev.1",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -1287,6 +1287,38 @@
       "category": "Misc",
       "compatiblePackages": [
         {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix Signature Compatibility",
+      "description": "Uses the original APK certificate for local signature queries after re-signing.",
+      "default": true,
+      "category": "Misc",
+      "compatiblePackages": [
+        {
           "packageName": "com.weico.international",
           "name": "微博国际版",
           "description": null,
@@ -1876,6 +1908,38 @@
       "options": []
     },
     {
+      "name": "Hide Forum Feed Ads",
+      "description": "Prevents ad insertion in forum feeds while keeping pinned threads and recommendations.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Free Chest",
       "description": "Hides the chest button on the main menu.",
       "default": true,
@@ -2126,6 +2190,102 @@
                 "ARMEABI_V7A": 1685,
                 "X86_64": 1685,
                 "X86": 1685
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Home Feed Ads",
+      "description": "Prevents ad insertion in the current and legacy home feeds.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Home Floating Ads",
+      "description": "Hides the floating ad on the home feed without changing post pages.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Home Interstitial Ads",
+      "description": "Skips home interstitial requests and lets the dialog queue continue.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3225,6 +3385,134 @@
       "options": []
     },
     {
+      "name": "Hide Post Banner Ads",
+      "description": "Hides post header banners, including cached, fallback and deferred ads.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Post Comment Ads",
+      "description": "Prevents inline ads and game promotions in post replies, including reloaded comments.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Post Falling Ads",
+      "description": "Prevents falling ad animations on regular and video posts.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Post Floating Ads",
+      "description": "Hides post page floating ads from both page responses and cached data.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Premium Icon",
       "description": "Hides the Premium icon without changing subscription status or click actions.",
       "default": true,
@@ -3502,6 +3790,38 @@
                 "ARMEABI_V7A": 4410123,
                 "X86_64": 4410123,
                 "X86": 4410123
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Recommended Forums",
+      "description": "Hides recommended forum cards in forum feeds.",
+      "default": false,
+      "category": "Forum",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3886,6 +4206,38 @@
                 "ARMEABI_V7A": 1685,
                 "X86_64": 1685,
                 "X86": 1685
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Splash Ads",
+      "description": "Uses the built-in splash skip path on startup and resume.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
