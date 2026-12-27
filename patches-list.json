@@ -1814,7 +1814,7 @@
     {
       "name": "Hide Discussion Cards",
       "description": "Hides discussion recommendation cards in feeds.",
-      "default": false,
+      "default": true,
       "category": "Feed",
       "compatiblePackages": [
         {
@@ -2299,7 +2299,7 @@
     {
       "name": "Hide Home Game Entry",
       "description": "Hides the top bar game icon and its promotional tips on the home page.",
-      "default": false,
+      "default": true,
       "category": "Home",
       "compatiblePackages": [
         {
@@ -2523,7 +2523,7 @@
     {
       "name": "Hide Hot Topic Cards",
       "description": "Hides trending and hot topic cards in feeds.",
-      "default": false,
+      "default": true,
       "category": "Feed",
       "compatiblePackages": [
         {
@@ -4027,7 +4027,7 @@
     {
       "name": "Hide Recommended Forums",
       "description": "Hides recommended forum cards in forum feeds.",
-      "default": false,
+      "default": true,
       "category": "Forum",
       "compatiblePackages": [
         {
@@ -4507,7 +4507,7 @@
     {
       "name": "Hide Store Tab",
       "description": "Replaces the store tab with the original bottom post button.",
-      "default": false,
+      "default": true,
       "category": "Navigation",
       "compatiblePackages": [
         {
