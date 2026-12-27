@@ -1812,6 +1812,38 @@
       "options": []
     },
     {
+      "name": "Hide Discussion Cards",
+      "description": "Hides discussion recommendation cards in feeds.",
+      "default": false,
+      "category": "Feed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Driving Car Connection Banner",
       "description": "Hides the car connection promotion on the driving route input page.",
       "default": true,
@@ -2265,6 +2297,38 @@
       "options": []
     },
     {
+      "name": "Hide Home Game Entry",
+      "description": "Hides the top bar game icon and its promotional tips on the home page.",
+      "default": false,
+      "category": "Home",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Home Interstitial Ads",
       "description": "Skips home interstitial requests and lets the dialog queue continue.",
       "default": true,
@@ -2446,6 +2510,38 @@
                 "ARMEABI_V7A": 1685,
                 "X86_64": 1685,
                 "X86": 1685
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Hot Topic Cards",
+      "description": "Hides trending and hot topic cards in feeds.",
+      "default": false,
+      "category": "Feed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3609,6 +3705,70 @@
       "options": []
     },
     {
+      "name": "Hide Profile Banners",
+      "description": "Hides promotional banners below the profile shortcuts and keeps the membership header.",
+      "default": true,
+      "category": "Profile",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Profile Games",
+      "description": "Hides the games section on the profile tab.",
+      "default": true,
+      "category": "Profile",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Profile Item Indicators",
       "description": "Hides right-side text and notification badges in profile items.",
       "default": true,
@@ -3673,6 +3833,38 @@
       "options": []
     },
     {
+      "name": "Hide Profile Task Cards",
+      "description": "Hides the store, badge and task cards below the profile shortcuts.",
+      "default": true,
+      "category": "Profile",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Profile VIP Card",
       "description": "Hides the VIP promotion card on the profile page.",
       "default": true,
@@ -3726,6 +3918,38 @@
                 "ARMEABI_V7A": 7000,
                 "X86_64": 7000,
                 "X86": 7000
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Profile Wallet",
+      "description": "Hides the wallet and loan offers on the profile tab.",
+      "default": true,
+      "category": "Profile",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4270,6 +4494,38 @@
                 "ARMEABI_V7A": 1685,
                 "X86_64": 1685,
                 "X86": 1685
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Store Tab",
+      "description": "Replaces the store tab with the original bottom post button.",
+      "default": false,
+      "category": "Navigation",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
