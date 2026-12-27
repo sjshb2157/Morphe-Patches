@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 val hideStoreTabPatch = patch(
     name = "Hide Store Tab",
     description = "Replaces the store tab with the original bottom post button.",
-    default = false
+    default = true
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Navigation")
@@ -31,7 +31,6 @@ val hideStoreTabPatch = patch(
                 ref.parameterTypes.isEmpty() && ref.returnType == "Z"
         }
         val publish = instructions[call].getReference<MethodReference>()
-        // 小卖部与底栏发帖按钮共用一个位置，沿用应用自身的互斥布局。
         val result = instructions[call + 1] as OneRegisterInstruction
         val invert = instructions[call + 2] as Instruction22b
         val end = instructions[call + 3] as OneRegisterInstruction

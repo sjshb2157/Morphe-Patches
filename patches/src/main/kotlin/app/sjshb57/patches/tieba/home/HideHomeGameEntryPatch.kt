@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 val hideHomeGameEntryPatch = patch(
     name = "Hide Home Game Entry",
     description = "Hides the top bar game icon and its promotional tips on the home page.",
-    default = false
+    default = true
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Home")

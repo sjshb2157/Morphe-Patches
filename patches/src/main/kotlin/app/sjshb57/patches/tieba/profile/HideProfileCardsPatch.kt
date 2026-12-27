@@ -38,7 +38,6 @@ val hideProfileTaskCardsPatch = profilePatch(
         common.emptyJsonList(COMMON, "common_func_other_new")
     }
 
-    // 原生页组装时要求两组数据都非空，只收起下排任务列表。
     val view = mutableClassDefBy("Lcom/baidu/tieba/personpage/view/PersonCommonFuncView;")
     val setup = view.methods.single {
         it.returnType == "V" && it.parameterTypes.isEmpty() &&
@@ -102,7 +101,6 @@ private fun profileConverter(key: String, input: String) = mutableClassDefBy(
     it.parameterTypes == listOf(input) && it.returnType == "Lorg/json/JSONObject;" && it.hasString(key)
 }
 
-// 保留网页端原有的数组结构，直接走空列表的写入分支。
 private fun MutableMethod.emptyJsonList(owner: String, name: String) {
     val instructions = checkNotNull(implementation).instructions
     val read = instructions.indices.single { i ->
@@ -119,7 +117,6 @@ private fun MutableMethod.emptyJsonList(owner: String, name: String) {
 
 private fun MutableMethod.skipOptionalField(owner: String, name: String) {
     val instructions = checkNotNull(implementation).instructions
-    // 只让首次判空走缺省分支，后面组装列表、读取日志参数的指令保持原样。
     val index = instructions.indices.first { i ->
         val field = instructions[i].getReference<FieldReference>()
         instructions[i].opcode == Opcode.IGET_OBJECT && field?.definingClass == owner && field.name == name
@@ -150,7 +147,6 @@ private fun MutableMethod.skipZone(type: String): MutableMethod {
         instructions[it].getReference<MethodReference>()?.toString() == "Ljava/util/Iterator;->hasNext()Z"
     }
 
-    // 多个分区共用一个跳转，空结果不写入 JSON 数组。
     val next = instructions[call + 2]
     if (next.opcode == Opcode.IF_EQZ) {
         check((next as OneRegisterInstruction).registerA == register &&

@@ -11,7 +11,7 @@ import app.sjshb57.patches.tieba.hasString
 val hideRecommendedForumsPatch = patch(
     name = "Hide Recommended Forums",
     description = "Hides recommended forum cards in forum feeds.",
-    default = false
+    default = true
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Forum")

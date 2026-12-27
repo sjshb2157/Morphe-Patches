@@ -22,7 +22,7 @@ val hideDiscussionCardsPatch = feedCardPatch(
 )
 
 private fun feedCardPatch(name: String, description: String, vararg layouts: String) =
-    patch(name = name, description = description, default = false) {
+    patch(name = name, description = description, default = true) {
         compatibleWith(AppCompatibilities.BAIDU_TIEBA)
         category("Feed")
 
