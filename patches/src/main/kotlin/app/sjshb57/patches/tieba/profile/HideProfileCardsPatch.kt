@@ -13,9 +13,9 @@ import app.sjshb57.patches.shared.registerName
 import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.skipCardTypes
+import app.sjshb57.patches.tieba.skipOptionalField
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
-import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction11n
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -113,18 +113,6 @@ private fun MutableMethod.emptyJsonList(owner: String, name: String) {
     val target = (instructions[end] as BuilderOffsetInstruction).target
     check(instructions[target.location.index].getReference<StringReference>()?.string == name)
     replaceInstruction(read, BuilderInstruction20t(Opcode.GOTO_16, target))
-}
-
-private fun MutableMethod.skipOptionalField(owner: String, name: String) {
-    val instructions = checkNotNull(implementation).instructions
-    val index = instructions.indices.first { i ->
-        val field = instructions[i].getReference<FieldReference>()
-        instructions[i].opcode == Opcode.IGET_OBJECT && field?.definingClass == owner && field.name == name
-    }
-    val register = (instructions[index] as TwoRegisterInstruction).registerA
-    val guard = instructions[index + 1]
-    check(guard.opcode == Opcode.IF_EQZ && (guard as OneRegisterInstruction).registerA == register)
-    replaceInstruction(index, BuilderInstruction11n(Opcode.CONST_4, register, 0))
 }
 
 private fun MutableMethod.skipZone(type: String): MutableMethod {

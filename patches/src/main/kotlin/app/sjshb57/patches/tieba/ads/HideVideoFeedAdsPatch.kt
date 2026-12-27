@@ -1,0 +1,32 @@
+package app.sjshb57.patches.tieba.ads
+
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
+import app.sjshb57.patches.shared.compat.AppCompatibilities
+import app.sjshb57.patches.tieba.clearObjectRead
+import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.readsObject
+
+@Suppress("unused")
+val hideVideoFeedAdsPatch = patch(
+    name = "Hide Video Feed Ads",
+    description = "Prevents ads in the vertical video feed and post video recommendations.",
+    default = true
+) {
+    compatibleWith(AppCompatibilities.BAIDU_TIEBA)
+    category("Ads")
+
+    execute {
+        mutableClassDefBy("Lcom/baidu/tbadk/switchs/VideoMiddleAdSwitch;").methods.single {
+            it.returnType == "Z" && it.parameterTypes.isEmpty() && it.hasString("video_bear_flow_switch")
+        }.returnEarly(false)
+
+        val ads = "Ltbclient/BannerList;->video_recommend_ad:Ljava/util/List;"
+        val parser = classDefByStrings("appData.advertAppInfo").single()
+        mutableClassDefBy(parser).methods.single {
+            "Ltbclient/PbPage/DataRes;" in it.parameterTypes && it.readsObject(ads)
+        }.clearObjectRead(ads)
+    }
+}
