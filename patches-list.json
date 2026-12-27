@@ -865,6 +865,38 @@
       "options": []
     },
     {
+      "name": "Disable Clipboard Commands",
+      "description": "Skips automatic clipboard checks for share commands on startup and resume.",
+      "default": true,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Crash Reporting",
       "description": "Disables Firebase Crashlytics automatic collection and explicit exception reporting.",
       "default": true,
@@ -929,6 +961,38 @@
       "options": []
     },
     {
+      "name": "Disable Feed Ad Requests",
+      "description": "Uses the built-in ad request blocks for home, forum and post feeds.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Feed Ads",
       "description": "Prevents feed ad insertion and filters existing ad posts.",
       "default": true,
@@ -982,6 +1046,70 @@
                 "ARMEABI_V7A": 557,
                 "X86_64": 557,
                 "X86": 557
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Live Keep Alive",
+      "description": "Disables the background keep-alive service for live streams.",
+      "default": true,
+      "category": "Misc",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Personalized Ads",
+      "description": "Uses the local opt-out for personalized ads without changing account settings.",
+      "default": true,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2004,6 +2132,38 @@
       "options": []
     },
     {
+      "name": "Hide Forum Banner Ads",
+      "description": "Hides forum banners marked as ads while keeping ordinary announcements.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Forum Feed Ads",
       "description": "Prevents ad insertion in forum feeds while keeping pinned threads and recommendations.",
       "default": true,
@@ -2158,6 +2318,38 @@
                 "ARMEABI_V7A": 44,
                 "X86_64": 44,
                 "X86": 44
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Game Promotion Bars",
+      "description": "Hides game download and reservation bars at the bottom of forums and posts.",
+      "default": true,
+      "category": "Feed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3481,6 +3673,38 @@
       "options": []
     },
     {
+      "name": "Hide Navigation Promotions",
+      "description": "Hides live tab prompts, forum entry guides and timed profile tab animations.",
+      "default": true,
+      "category": "Navigation",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Nearby Corner Badges",
       "description": "Hides promotional corner badges on Nearby page grid items.",
       "default": true,
@@ -3662,6 +3886,38 @@
                 "ARMEABI_V7A": 4410123,
                 "X86_64": 4410123,
                 "X86": 4410123
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Post App Cards",
+      "description": "Hides attached app download cards while keeping the main item and ordinary reviews.",
+      "default": true,
+      "category": "Posts",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4250,7 +4506,7 @@
     },
     {
       "name": "Hide Promotional Red Dots",
-      "description": "Hides promotional red dots on the profile and membership tabs while keeping unread notifications.",
+      "description": "Hides promotional red dots on the home, profile and membership tabs while keeping unread notifications.",
       "default": true,
       "category": "Navigation",
       "compatiblePackages": [
@@ -4718,6 +4974,38 @@
                 "ARMEABI_V7A": 7000,
                 "X86_64": 7000,
                 "X86": 7000
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Sidebar Promotions",
+      "description": "Hides sign-in rewards, campaign tasks, mini apps, games, store and wallet entries in the sidebar.",
+      "default": true,
+      "category": "Navigation",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
