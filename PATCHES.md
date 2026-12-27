@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **209 patches** across **12 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **213 patches** across **12 apps** · back to [README](README.md)
 
 ---
 
@@ -292,15 +292,17 @@
 | Patch | Details |
 |---|---|
 | **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
+| **Hide Comment Emoji Promotions** | Hides reuse and AI emoji creation prompts below comments. |
 | **Hide Discussion Cards** | Hides discussion recommendation cards in feeds. |
 | **Hide Easter Egg Ads** | Skips home screen Easter egg ads and Chinese New Year campaign dialogs. |
 | **Hide Forum Feed Ads** | Prevents ad insertion in forum feeds while keeping pinned threads and recommendations. |
+| **Hide Forum Feedback Cards** | Hides forum moderation rating cards while keeping pinned threads. |
 | **Hide Home Feed Ads** | Prevents ad insertion in the current and legacy home feeds. |
 | **Hide Home Floating Ads** | Hides the floating ad on the home feed without changing post pages. |
 | **Hide Home Game Entry** | Hides the top bar game icon and its promotional tips on the home page. |
 | **Hide Home Interstitial Ads** | Skips home interstitial requests and lets the dialog queue continue. |
 | **Hide Horizontal Recommendations** | Hides horizontal strips of vertical recommendation cards in feeds. |
-| **Hide Hot Topic Cards** | Hides trending and hot topic cards in feeds. |
+| **Hide Hot Topic Cards** | Hides trending topics and hot thread cards in home and forum feeds. |
 | **Hide Image Viewer Ads** | Skips ad requests and embedded ads when browsing images. |
 | **Hide Live Recommendations** | Hides live stream and voice room recommendations in feeds, forums and media viewers. |
 | **Hide Post Banner Ads** | Hides post header banners, including cached, fallback and deferred ads. |
@@ -314,9 +316,11 @@
 | **Hide Profile Task Cards** | Hides the store, badge and task cards below the profile shortcuts. |
 | **Hide Profile Wallet** | Hides the wallet and loan offers on the profile tab. |
 | **Hide Promotional Dialogs** | Skips known campaign, game and live promotions in the cloud dialog queue. |
-| **Hide Recommended Forums** | Hides recommended forum cards in forum feeds. |
+| **Hide Promotional Red Dots** | Hides promotional red dots on the profile and membership tabs while keeping unread notifications. |
+| **Hide Recommended Forums** | Hides recommended forum cards in home and forum feeds. |
 | **Hide Splash Ads** | Uses the built-in splash skip path on startup and resume. |
 | **Hide Store Tab** | Replaces the store tab with the original bottom post button. |
-| **Hide Video Feed Ads** | Prevents ads in the vertical video feed and post video recommendations. |
+| **Hide Update Dialogs** | Skips automatic update prompts while keeping manual checks and required updates. |
+| **Hide Video Feed Ads** | Hides embedded video ads, vertical video feed ads and post video recommendations. |
 
 ---
