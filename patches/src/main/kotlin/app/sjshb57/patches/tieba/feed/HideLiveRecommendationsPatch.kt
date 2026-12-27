@@ -11,8 +11,10 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
 import app.sjshb57.patches.tieba.clearObjectRead
+import app.sjshb57.patches.tieba.feedComponentParser
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.referenceIndex
+import app.sjshb57.patches.tieba.skipHomeThreadsWhen
 import app.sjshb57.patches.tieba.skipOptionalField
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
@@ -29,19 +31,23 @@ val hideLiveRecommendationsPatch = patch(
     category("Feed")
 
     execute {
-        val feed = classDefByStrings("feed_live").single { candidate ->
-            candidate.methods.any { it.returnType == "V" && it.hasString("feed_link_voice_room") }
-        }
-        val parse = mutableClassDefBy(feed).methods.single {
-            it.hasString("feed_live") && it.hasString("feed_link_voice_room")
-        }
+        skipHomeThreadsWhen("isLiveThread")
+        mutableClassDefBy(classDefByStrings("liveFollow").single()).methods.single {
+            it.returnType == "V" && it.hasString("ala_live_attention") &&
+                "Ltbclient/Userlike/UserFollowLive;" in it.parameterTypes
+        }.returnEarly()
+
+        val parse = feedComponentParser("feed_live")
         parse.clearObjectRead("Ltbclient/ComponentFactory;->feed_live:Ltbclient/FeedLiveComponent;")
         parse.clearObjectRead("Ltbclient/ComponentFactory;->feed_link_voice_room:Ltbclient/FeedLinkVoiceRoomComponent;")
 
         val forum = "Ltbclient/FrsPage/DataRes;"
         mutableClassDefBy(classDefByStrings("frs_service_version_").single()).methods.single {
             it.parameterTypes == listOf(forum) && it.returnType == "V"
-        }.skipOptionalField(forum, "ala_live_insert")
+        }.apply {
+            skipOptionalField(forum, "ala_live_insert")
+            skipOptionalField(forum, "ala_stage_list")
+        }
 
         val images = mutableClassDefBy(classDefByStrings("recom_live_list").single())
         for (key in listOf("recom_live_list", "recom_ala_info")) {

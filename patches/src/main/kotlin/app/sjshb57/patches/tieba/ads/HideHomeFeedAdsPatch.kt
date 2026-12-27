@@ -9,6 +9,7 @@ import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.clearObjectRead
 import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.skipHomeThreadsWhen
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 @Suppress("unused")
@@ -21,6 +22,12 @@ val hideHomeFeedAdsPatch = patch(
     category("Ads")
 
     execute {
+        skipHomeThreadsWhen("getShowAdSubscript")
+        val banner = "recommend_banner_ad_video"
+        mutableClassDefBy(classDefByStrings(banner).single()).methods.single {
+            it.returnType == "Z" && it.parameterTypes == listOf("I") && it.hasString(banner)
+        }.returnEarly(false)
+
         val service = "Lcom/baidu/tieba/ad/under/service/IHomeAdxInsertService;"
         val implementation = classDefByStrings("adCacheWrapperMap").single { service in it.interfaces }
         val inserts = mutableClassDefBy(implementation).methods.filter {
