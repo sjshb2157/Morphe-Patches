@@ -2,6 +2,7 @@ package app.sjshb57.patches.tieba
 
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -60,4 +61,12 @@ internal fun MutableMethod.skipOptionalField(owner: String, name: String) {
     val guard = instructions[index + 1]
     check(guard.opcode == Opcode.IF_EQZ && (guard as OneRegisterInstruction).registerA == register)
     replaceInstruction(index, BuilderInstruction11n(Opcode.CONST_4, register, 0))
+}
+
+internal fun forumDataConverter(field: String): MutableMethod {
+    val converter = classDefByStrings("page_data_tab_id").flatMap { it.methods }.single {
+        it.parameterTypes == listOf("Ltbclient/FrsPage/DataRes;") &&
+            it.returnType.startsWith(PREFIX) && it.readsObject(field)
+    }
+    return mutableClassDefBy(converter.definingClass).methods.single { it == converter }
 }
