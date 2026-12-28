@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **237 patches** across **12 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **233 patches** across **12 apps** · back to [README](README.md)
 
 ---
 
@@ -291,7 +291,6 @@
 
 | Patch | Details |
 |---|---|
-| **Copy Video Link** | Adds a direct video link menu when long-pressing the share button on the video page. |
 | **Disable Ad Preloading** | Skips automatic DSP initialization and splash, home, forum and post ad preloading. |
 | **Disable Ad Statistics** | Disables ad request, impression, click and bidding statistics. |
 | **Disable Clipboard Commands** | Skips automatic clipboard checks for share commands on startup and resume. |
@@ -343,8 +342,5 @@
 | **Hide Store Tab** | Replaces the store tab with the original bottom post button. |
 | **Hide Update Dialogs** | Skips automatic update prompts while keeping manual checks and required updates. |
 | **Hide Video Feed Ads** | Hides embedded video ads, vertical video feed ads and post video recommendations. |
-| **Restore Native One-Click Sign-In** | Opens the original native one-click sign-in page instead of the web promotion page. |
-| **Save Original Images** | Prefers the original image when saving, with the normal save path as a fallback. |
-| **Show Original Image Button** | Shows the original image button when an original image is available. |
 
 ---
