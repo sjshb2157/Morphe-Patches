@@ -12,11 +12,9 @@ val hideForumPromotionCardsPatch = patch(
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Ads")
 
+    dependsOn(webPromotionsPatch)
+
     execute {
-        hideWebPromotions(
-            "hybrid-main-forumtab/mainPage",
-            ".forum-album-wrapper>.item-forum:has(>.operational-card-wrapper)" +
-                "{height:0!important;min-height:0!important;margin:0!important;overflow:hidden;visibility:hidden}"
-        )
+        enableWebPromotionFilter("hideForumPromotions")
     }
 }

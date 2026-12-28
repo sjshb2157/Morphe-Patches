@@ -21,12 +21,11 @@ val hidePromotionalDialogsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Ads")
+    extendWith("extensions/tieba.mpe")
 
     execute {
         val data = "Lcom/baidu/tbadk/data/DialogStrategiesData;"
-        val promotions = "dialoginternal://(operateNew|homeLiveRemind|newGod|jointGameToastTip|" +
-            "homeTopicBubble|frsWishingLights)([/?#].*)?|" +
-            "https?://tieba[.]baidu[.]com/mo/q/hybrid/popups[?]page=god-invite([&#].*)?"
+        val filter = "Lapp/sjshb57/extension/tieba/DialogFilter;"
         for (marker in listOf("client_preload", "default")) {
             val callback = classDefByStrings(marker).single {
                 it.type.startsWith("Lcom/baidu/tbadk/core/dialog/yun/YunDialogManager\$")
@@ -47,12 +46,9 @@ val hidePromotionalDialogsPatch = patch(
                 """
                     invoke-virtual {$item}, $data->getDialogUrl()Ljava/lang/String;
                     move-result-object t0
-                    if-eqz t0, :keep
-                    const-string t1, "$promotions"
-                    invoke-virtual {t0, t1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+                    invoke-static {t0}, $filter->isPromotion(Ljava/lang/String;)Z
                     move-result t0
                     if-nez t0, :next
-                    :keep
                 """,
                 ExternalLabel("next", loop)
             )

@@ -1,5 +1,6 @@
 package app.sjshb57.patches.tieba.profile
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefByStrings
@@ -7,12 +8,12 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
 import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.hasString
-import app.sjshb57.patches.tieba.skipCardTypes
 import app.sjshb57.patches.tieba.skipOptionalField
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
@@ -26,6 +27,26 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 private const val PROFILE = "Ltbclient/Profile/DataRes;"
 private const val ZONE = "Ltbclient/Profile/ZoneInfo;"
 private const val COMMON = "Ltbclient/Profile/CommonFuncInfo;"
+private const val FILTER = "Lapp/sjshb57/extension/tieba/ProfileFilter;"
+
+private val profileZonesPatch = patch {
+    extendWith("extensions/tieba.mpe")
+
+    execute {
+        val method = profileConverter("zone_info", PROFILE)
+        val instructions = checkNotNull(method.implementation).instructions
+        val key = instructions.indices.single {
+            instructions[it].getReference<StringReference>()?.string == "zone_info"
+        }
+        val call = instructions[key + 1]
+        val reference = call.getReference<MethodReference>()
+        check(call.opcode == Opcode.INVOKE_STATIC &&
+            reference?.parameterTypes == listOf("Lorg/json/JSONObject;", "Ljava/lang/String;", "Ljava/lang/Object;") &&
+            call.registersUsed[1] == instructions[key].registersUsed.single())
+        val array = method.registerName(call.registersUsed.last())
+        method.addInstruction(key + 1, "invoke-static/range {$array .. $array}, $FILTER->filterZones(Lorg/json/JSONArray;)V")
+    }
+}
 
 @Suppress("unused")
 val hideProfileTaskCardsPatch = profilePatch(
@@ -61,36 +82,40 @@ val hideProfileTaskCardsPatch = profilePatch(
 @Suppress("unused")
 val hideProfileWalletPatch = profilePatch(
     name = "Hide Profile Wallet",
-    description = "Hides the wallet and loan offers on the profile tab."
+    description = "Hides the wallet and loan offers on the profile tab.",
+    zoneFilter = true
 ) {
     val data = profileConverter("zone_info", PROFILE)
     data.skipOptionalField(PROFILE, "finance_tab")
     data.skipOptionalField(PROFILE, "namoaixud_entry")
-    data.skipZone("commerce").skipOptionalField(ZONE, "namoaixud_entry")
+    hideZone("commerce", "hideWallet")
 }
 
 @Suppress("unused")
 val hideProfileBannersPatch = profilePatch(
     name = "Hide Profile Banners",
-    description = "Hides promotional banners below the profile shortcuts and keeps the membership header."
+    description = "Hides promotional banners below the profile shortcuts and keeps the membership header.",
+    zoneFilter = true
 ) {
     val data = profileConverter("zone_info", PROFILE)
     data.emptyJsonList(PROFILE, "banner")
-    data.skipZone("banner")
+    hideZone("banner", "hideBanners")
 }
 
 @Suppress("unused")
 val hideProfileGamesPatch = profilePatch(
     name = "Hide Profile Games",
-    description = "Hides the games section on the profile tab."
+    description = "Hides the games section on the profile tab.",
+    zoneFilter = true
 ) {
-    profileConverter("zone_info", PROFILE).skipZone("game")
+    hideZone("game", "hideGames")
 }
 
-private fun profilePatch(name: String, description: String, edit: () -> Unit) =
+private fun profilePatch(name: String, description: String, zoneFilter: Boolean = false, edit: () -> Unit) =
     patch(name = name, description = description, default = true) {
         compatibleWith(AppCompatibilities.BAIDU_TIEBA)
         category("Profile")
+        if (zoneFilter) dependsOn(profileZonesPatch)
 
         execute { edit() }
     }
@@ -115,37 +140,12 @@ private fun MutableMethod.emptyJsonList(owner: String, name: String) {
     replaceInstruction(read, BuilderInstruction20t(Opcode.GOTO_16, target))
 }
 
-private fun MutableMethod.skipZone(type: String): MutableMethod {
+private fun hideZone(type: String, filter: String) {
     val native = classDefByStrings("start build zone info").single()
     mutableClassDefBy(native).methods.single {
         it.parameterTypes == listOf(PROFILE) && it.returnType == "V" && it.hasString(type)
     }.skipOptionalField(ZONE, type)
-
-    val instructions = checkNotNull(implementation).instructions
-    val call = instructions.indices.single { i ->
-        val method = instructions[i].getReference<MethodReference>()
-        instructions[i].opcode == Opcode.INVOKE_STATIC && method?.parameterTypes == listOf(ZONE) &&
-            method.returnType == "Lorg/json/JSONObject;"
-    }
-    val convert = checkNotNull(instructions[call].getReference<MethodReference>())
-    val result = instructions[call + 1]
-    check(result.opcode == Opcode.MOVE_RESULT_OBJECT)
-    val register = (result as OneRegisterInstruction).registerA
-    val loop = (call - 1 downTo 0).first {
-        instructions[it].getReference<MethodReference>()?.toString() == "Ljava/util/Iterator;->hasNext()Z"
-    }
-
-    val next = instructions[call + 2]
-    if (next.opcode == Opcode.IF_EQZ) {
-        check((next as OneRegisterInstruction).registerA == register &&
-            (next as BuilderOffsetInstruction).target.location.index == loop)
-    } else {
-        check(next.getReference<MethodReference>()?.toString() ==
-            "Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;")
-        addInstructions(call + 2, "if-eqz ${registerName(register)}, :next", ExternalLabel("next", loop))
-    }
-
-    val zone = mutableClassDefBy(convert.definingClass).methods.single { it == convert }
-    zone.skipCardTypes("type", type)
-    return zone
+    mutableClassDefBy(FILTER).methods.single {
+        it.name == filter && it.returnType == "Z" && it.parameterTypes.isEmpty()
+    }.returnEarly(true)
 }

@@ -12,10 +12,9 @@ val hideSearchPromotionsPatch = patch(
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Ads")
 
+    dependsOn(webPromotionsPatch)
+
     execute {
-        hideWebPromotions(
-            "hybrid-usergrow-search/searchGlobal",
-            "#colligate-yscroller .index-feed-cards:is(.banner-card,.offical-subscribe-card){display:none!important}"
-        )
+        enableWebPromotionFilter("hideSearchPromotions")
     }
 }

@@ -1,15 +1,19 @@
 package app.sjshb57.patches.tieba.forum
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
 import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.hasString
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -49,29 +53,35 @@ val hideRecommendedForumsPatch = patch(
             instructions[it].getReference<MethodReference>()?.returnType == scene
         } + 1
         check(instructions[result].opcode == Opcode.MOVE_RESULT_OBJECT)
-        val feedback = (0 until result).single {
-            instructions[it].opcode == Opcode.IGET_OBJECT &&
-                instructions[it].getReference<FieldReference>()?.toString() ==
-                "Ltbclient/SidewayLayout;->feedback:Ltbclient/FeedFeedback;"
+        val marker = instructions.indices.single {
+            instructions[it].getReference<StringReference>()?.string == "recommend_forum"
         }
+        val feedback = (marker + 1 until instructions.size).first {
+            instructions[it].getReference<FieldReference>()?.toString() ==
+                "Ltbclient/FeedFeedback;->type:Ljava/lang/String;"
+        }
+        val compare = (feedback + 1 until instructions.size).first {
+            instructions[it].getReference<MethodReference>()?.toString() ==
+                "Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z"
+        }
+        check(instructions[marker].registersUsed.single() in instructions[compare].registersUsed &&
+            instructions[feedback].registersUsed.first() in instructions[compare].registersUsed &&
+            instructions[compare + 1].opcode == Opcode.MOVE_RESULT)
+        val guard = instructions[compare + 2] as BuilderOffsetInstruction
+        check(guard.opcode == Opcode.IF_EQZ &&
+            guard.registersUsed.single() == instructions[compare + 1].registersUsed.single())
+        val skip = guard.target.location.index - 1
+        check(instructions[skip].opcode == Opcode.RETURN_OBJECT &&
+            instructions[compare + 3].getReference<FieldReference>()?.toString() ==
+                "Ltbclient/SidewayLayout;->appendix:Ljava/util/List;")
+        card.replaceInstruction(compare + 3, BuilderInstruction20t(Opcode.GOTO_16,
+            checkNotNull(card.implementation).newLabelForIndex(skip)))
+
         val source = card.registerName((instructions[result] as OneRegisterInstruction).registerA)
         card.addInstructions(result + 1, """
             move-object/from16 t0, $source
             sget-object t1, $scene->DEFAULT_PERSONALIZE:$scene
             if-eq t0, t1, :keep
-            const/4 t0, 0x0
-            return-object t0
-            :keep
-        """)
-        val info = card.registerName((instructions[feedback] as OneRegisterInstruction).registerA)
-        card.addInstructions(feedback + 1, """
-            move-object/from16 t0, $info
-            if-eqz t0, :keep
-            iget-object t0, t0, Ltbclient/FeedFeedback;->type:Ljava/lang/String;
-            const-string t1, "recommend_forum"
-            invoke-virtual {t1, t0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-            move-result t0
-            if-eqz t0, :keep
             const/4 t0, 0x0
             return-object t0
             :keep
