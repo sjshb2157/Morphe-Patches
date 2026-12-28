@@ -535,6 +535,38 @@
       "options": []
     },
     {
+      "name": "Copy Video Link",
+      "description": "Adds a direct video link menu when long-pressing the share button on the video page.",
+      "default": false,
+      "category": "Player",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Custom Membership Text",
       "description": "Changes the Simplified Chinese membership label to the text specified in patch options.",
       "default": true,
@@ -6966,6 +6998,102 @@
                 "ARMEABI_V7A": 44,
                 "X86_64": 44,
                 "X86": 44
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Restore Native One-Click Sign-In",
+      "description": "Opens the original native one-click sign-in page instead of the web promotion page.",
+      "default": false,
+      "category": "Forum",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Save Original Images",
+      "description": "Prefers the original image when saving, with the normal save path as a fallback.",
+      "default": false,
+      "category": "Images",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show Original Image Button",
+      "description": "Shows the original image button when an original image is available.",
+      "default": false,
+      "category": "Images",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
