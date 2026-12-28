@@ -44,11 +44,9 @@ private fun feedCardPatch(name: String, description: String, vararg layouts: Str
         category("Feed")
 
         execute {
-            val registry = classDefByStrings("hot_topic_card")
+            val registry = classDefByStrings(layouts.first())
                 .flatMap { it.methods }.single {
-                    it.name == "<clinit>" &&
-                        it.hasString("feed") && it.hasString("hot_topic_card") &&
-                        it.hasString("bawu_feedback_card") && it.hasString("discuss_card")
+                    it.name == "<clinit>" && it.hasString("feed") && layouts.all(it::hasString)
                 }
             val init = mutableClassDefBy(registry.definingClass).methods.single { it == registry }
             for (layout in layouts) {

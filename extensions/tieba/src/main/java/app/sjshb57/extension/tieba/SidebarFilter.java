@@ -11,11 +11,15 @@ public final class SidebarFilter {
         if (data == null) return;
 
         data.remove("task_list");
+        data.remove("checkin_module");
         data.remove("aiapps");
         data.remove("game_center");
+        JSONObject game = data.optJSONObject("game_card");
+        if (game != null) game.remove("mini_game");
 
         JSONObject tools = data.optJSONObject("tools");
         if (tools == null) return;
+        filterTools(tools.optJSONArray("common_tools_list"));
         filterTools(tools.optJSONArray("all_tools_list"));
         filterTools(tools.optJSONArray("yunying_tools_list"));
 
