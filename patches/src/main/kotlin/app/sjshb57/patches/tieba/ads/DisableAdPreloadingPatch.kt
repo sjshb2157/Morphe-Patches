@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 @Suppress("unused")
 val disableAdPreloadingPatch = patch(
     name = "Disable Ad Preloading",
-    description = "Skips automatic DSP initialization and splash, home, forum and post ad preloading.",
+    description = "Skips automatic DSP initialization, ad preloading and FunAd cache refill requests.",
     default = true
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
@@ -31,6 +31,16 @@ val disableAdPreloadingPatch = patch(
         mutableClassDefBy(gate.definingClass).methods.single {
             it == gate && it.calls("Lcom/baidu/tbadk/TbSingleton;")
         }.returnEarly(false)
+
+        val cacheMarker = "] adload屏蔽期命中，跳过 "
+        val cache = classDefByStrings(cacheMarker).single()
+        val refill = cache.methods.single { it.returnType == "V" && it.hasString(cacheMarker) }
+        val blocked = refill.instructionsOrNull!!.mapNotNull {
+            it.getReference<MethodReference>()
+        }.single {
+            it.definingClass == cache.type && it.parameterTypes == listOf("Ljava/lang/String;") && it.returnType == "Z"
+        }
+        mutableClassDefBy(cache).methods.single { it == blocked }.returnEarly(true)
 
         val tests = mutableClassDefBy("Lcom/baidu/tbadk/abtest/UbsABTestHelper;").methods
         val switches = listOf(
