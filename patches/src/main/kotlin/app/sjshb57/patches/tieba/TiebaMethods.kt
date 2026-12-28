@@ -70,3 +70,10 @@ internal fun forumDataConverter(field: String): MutableMethod {
     }
     return mutableClassDefBy(converter.definingClass).methods.single { it == converter }
 }
+
+internal fun postDataConverter(field: String): MutableMethod {
+    val converter = classDefByStrings("game_ext").flatMap { it.methods }.single {
+        it.parameterTypes == listOf("Ltbclient/PbPage/DataRes;") && it.returnType == "V" && it.readsObject(field)
+    }
+    return mutableClassDefBy(converter.definingClass).methods.single { it == converter }
+}

@@ -38,6 +38,11 @@ val hideForumBannerAdsPatch = patch(
             it.returnType == "V" && it.readsObject(PROMOTION)
         }
         mutableClassDefBy(prefetch.definingClass).methods.single { it == prefetch }.ignoreAd(PROMOTION)
+
+        val web = classDefByStrings("business_promot").flatMap { it.methods }.single {
+            it.parameterTypes == listOf(FORUM) && it.returnType == "Lorg/json/JSONObject;" && it.readsObject(PROMOTION)
+        }
+        mutableClassDefBy(web.definingClass).methods.single { it == web }.ignoreAd(PROMOTION)
     }
 }
 
