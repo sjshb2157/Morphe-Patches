@@ -3,11 +3,12 @@ package app.sjshb57.patches.tieba.ads
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.calls
-import app.sjshb57.patches.tieba.clearObjectRead
+import app.sjshb57.patches.tieba.clearFieldRead
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.skipHomeThreadsWhen
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -33,7 +34,7 @@ val hideHomeFeedAdsPatch = patch(
         val inserts = mutableClassDefBy(implementation).methods.filter {
             it.returnType == "V" && it.hasString("tempDataList") && it.hasString("commonLogParams")
         }
-        check(inserts.size == 3)
+        check(inserts.size == 3) { "Expected 3 home ad insertions, found ${inserts.size}" }
         inserts.forEach { it.returnEarly() }
 
         val data = "Ltbclient/Personalized/DataRes\$Builder;"
@@ -51,7 +52,6 @@ val hideHomeFeedAdsPatch = patch(
             it.returnType == "Ljava/util/List;" &&
                 it.parameterTypes.map(CharSequence::toString) == listOf(data, "Ljava/util/Map;")
         }
-        mutableClassDefBy(cards.definingClass).methods.single { it == cards }
-            .clearObjectRead("$data->banner_list:Ltbclient/BannerList;")
+        cards.getMutableMethod().clearFieldRead("$data->banner_list:Ltbclient/BannerList;")
     }
 }

@@ -6,6 +6,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
@@ -88,7 +89,7 @@ val hideProfileWalletPatch = profilePatch(
     val data = profileConverter("zone_info", PROFILE)
     data.skipOptionalField(PROFILE, "finance_tab")
     data.skipOptionalField(PROFILE, "namoaixud_entry")
-    hideZone("commerce", "hideWallet")
+    hideZone("commerce", "hideWallet", "commerce")
 }
 
 @Suppress("unused")
@@ -99,7 +100,7 @@ val hideProfileBannersPatch = profilePatch(
 ) {
     val data = profileConverter("zone_info", PROFILE)
     data.emptyJsonList(PROFILE, "banner")
-    hideZone("banner", "hideBanners")
+    hideZone("banner", "hideBanners", "banner_list")
 }
 
 @Suppress("unused")
@@ -120,11 +121,10 @@ private fun profilePatch(name: String, description: String, zoneFilter: Boolean 
         execute { edit() }
     }
 
-private fun profileConverter(key: String, input: String) = mutableClassDefBy(
-    classDefByStrings(key).single()
-).methods.single {
-    it.parameterTypes == listOf(input) && it.returnType == "Lorg/json/JSONObject;" && it.hasString(key)
-}
+private fun profileConverter(key: String, input: String) =
+    classDefByStrings(key).flatMap { it.methods }.single {
+        it.parameterTypes == listOf(input) && it.returnType == "Lorg/json/JSONObject;" && it.hasString(key)
+    }.getMutableMethod()
 
 private fun MutableMethod.emptyJsonList(owner: String, name: String) {
     val instructions = checkNotNull(implementation).instructions
@@ -140,11 +140,10 @@ private fun MutableMethod.emptyJsonList(owner: String, name: String) {
     replaceInstruction(read, BuilderInstruction20t(Opcode.GOTO_16, target))
 }
 
-private fun hideZone(type: String, filter: String) {
-    val native = classDefByStrings("start build zone info").single()
-    mutableClassDefBy(native).methods.single {
+private fun hideZone(type: String, filter: String, listField: String? = null) {
+    classDefByStrings("start build zone info").flatMap { it.methods }.single {
         it.parameterTypes == listOf(PROFILE) && it.returnType == "V" && it.hasString(type)
-    }.skipOptionalField(ZONE, type)
+    }.getMutableMethod().skipOptionalField(ZONE, type, listField)
     mutableClassDefBy(FILTER).methods.single {
         it.name == filter && it.returnType == "Z" && it.parameterTypes.isEmpty()
     }.returnEarly(true)

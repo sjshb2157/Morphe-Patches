@@ -6,11 +6,12 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
-import app.sjshb57.patches.tieba.clearObjectRead
+import app.sjshb57.patches.tieba.clearFieldRead
 import app.sjshb57.patches.tieba.feedComponentParser
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.referenceIndex
@@ -38,20 +39,24 @@ val hideLiveRecommendationsPatch = patch(
         }.returnEarly()
 
         val parse = feedComponentParser("feed_live")
-        parse.clearObjectRead("Ltbclient/ComponentFactory;->feed_live:Ltbclient/FeedLiveComponent;")
-        parse.clearObjectRead("Ltbclient/ComponentFactory;->feed_link_voice_room:Ltbclient/FeedLinkVoiceRoomComponent;")
+        parse.clearFieldRead("Ltbclient/ComponentFactory;->feed_live:Ltbclient/FeedLiveComponent;")
+        parse.clearFieldRead("Ltbclient/ComponentFactory;->feed_link_voice_room:Ltbclient/FeedLinkVoiceRoomComponent;")
 
         val forum = "Ltbclient/FrsPage/DataRes;"
-        mutableClassDefBy(classDefByStrings("frs_service_version_").single()).methods.single {
-            it.parameterTypes == listOf(forum) && it.returnType == "V"
-        }.apply {
+        val marker = "frs_service_version_"
+        classDefByStrings(marker).flatMap { it.methods }.single {
+            it.parameterTypes == listOf(forum) && it.returnType == "V" && it.hasString(marker)
+        }.getMutableMethod().apply {
             skipOptionalField(forum, "ala_live_insert")
             skipOptionalField(forum, "ala_stage_list")
         }
 
-        val images = mutableClassDefBy(classDefByStrings("recom_live_list").single())
-        for (key in listOf("recom_live_list", "recom_ala_info")) {
-            images.methods.single { it.returnType == "V" && it.hasString(key) }.returnEarly()
+        val keys = listOf("recom_live_list", "recom_ala_info")
+        val images = classDefByStrings(keys.first()).map { candidate ->
+            candidate.methods.filter { it.returnType == "V" && it.parameterTypes.firstOrNull() == "Lorg/json/JSONObject;" }
+        }.single { methods -> keys.all { key -> methods.any { it.hasString(key) } } }
+        for (key in keys) {
+            images.single { it.hasString(key) }.getMutableMethod().returnEarly()
         }
 
         val sideway = "Lcom/baidu/tieba/feed/data/protobuf/SidewayListComponentExtensionKt;"

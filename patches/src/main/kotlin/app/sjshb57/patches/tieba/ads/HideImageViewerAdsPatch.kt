@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
@@ -40,10 +41,9 @@ val hideImageViewerAdsPatch = patch(
         check(skip.location == (forbid as BuilderOffsetInstruction).target.location)
         init.replaceInstruction(call - 1, BuilderInstruction20t(Opcode.GOTO_16, skip))
 
-        val parser = classDefByStrings("recom_live_list").single()
-        mutableClassDefBy(parser).methods.single {
+        classDefByStrings("recom_live_list").flatMap { it.methods }.single {
             it.returnType == "V" && it.parameterTypes == listOf("Lorg/json/JSONObject;") &&
                 it.hasString("ad_id") && it.calls("Lcom/baidu/tbadk/core/data/AdvertAppInfo;")
-        }.returnEarly()
+        }.getMutableMethod().returnEarly()
     }
 }

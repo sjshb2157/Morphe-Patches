@@ -5,6 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
@@ -32,10 +33,9 @@ val hideUpdateDialogsPatch = patch(
             it.name == "isDue" && it.returnType == "Z" && it.hasString("sp_upgrade_pop_window_show_date")
         }.returnEarly(false)
 
-        val cloud = classDefByStrings("updateDialog").flatMap { it.methods }.single {
+        classDefByStrings("updateDialog").flatMap { it.methods }.single {
             it.parameterTypes == listOf("Ljava/util/Map;") && it.calls(VERSION_DATA)
-        }
-        mutableClassDefBy(cloud.definingClass).methods.single { it == cloud }.skipAutomaticUpdate()
+        }.getMutableMethod().skipAutomaticUpdate()
 
         val client = classDefByStrings("lcUpdateDialog").single { candidate ->
             candidate.methods.any { it.hasString("is_force_update") }

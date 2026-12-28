@@ -2,8 +2,8 @@ package app.sjshb57.patches.tieba.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.classDefByStrings
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
@@ -28,8 +28,7 @@ val disableFeedAdRequestsPatch = patch(
         val checks = dispatch.instructionsOrNull!!.mapNotNull {
             it.getReference<MethodReference>()
         }.filter { it.definingClass == config.type && it.parameterTypes.isEmpty() && it.returnType == "Z" }.toSet()
-        check(checks.size == 3)
-        val methods = mutableClassDefBy(config).methods
-        checks.forEach { ref -> methods.single { it == ref }.returnEarly(true) }
+        check(checks.size == 3) { "Expected 3 feed ad switches, found ${checks.size}" }
+        checks.forEach { it.getMutableMethod().returnEarly(true) }
     }
 }

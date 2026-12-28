@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.hasString
@@ -20,10 +21,9 @@ val disableAdStatisticsPatch = patch(
 
     execute {
         for (key in listOf("pref_key_fun_ad_server_record_enable", "unified_pool_bidding_log_switch")) {
-            val toggle = classDefByStrings(key).flatMap { it.methods }.single {
+            classDefByStrings(key).flatMap { it.methods }.single {
                 it.name == "isOpen" && it.returnType == "Z" && it.parameterTypes.isEmpty() && it.hasString(key)
-            }
-            mutableClassDefBy(toggle.definingClass).methods.single { it == toggle }.returnEarly(false)
+            }.getMutableMethod().returnEarly(false)
         }
 
         val sender = classDefByStrings("https://als.baidu.com/clog/clog").single()

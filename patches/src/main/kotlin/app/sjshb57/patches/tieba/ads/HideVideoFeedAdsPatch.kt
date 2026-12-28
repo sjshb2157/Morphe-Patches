@@ -3,9 +3,10 @@ package app.sjshb57.patches.tieba.ads
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
-import app.sjshb57.patches.tieba.clearObjectRead
+import app.sjshb57.patches.tieba.clearFieldRead
 import app.sjshb57.patches.tieba.feedComponentParser
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.readsObject
@@ -29,9 +30,8 @@ val hideVideoFeedAdsPatch = patch(
         }.returnEarly(false)
 
         val ads = "Ltbclient/BannerList;->video_recommend_ad:Ljava/util/List;"
-        val parser = classDefByStrings("appData.advertAppInfo").single()
-        mutableClassDefBy(parser).methods.single {
-            "Ltbclient/PbPage/DataRes;" in it.parameterTypes && it.readsObject(ads)
-        }.clearObjectRead(ads)
+        classDefByStrings("appData.advertAppInfo").flatMap { it.methods }.single {
+            it.returnType == "V" && "Ltbclient/PbPage/DataRes;" in it.parameterTypes && it.readsObject(ads)
+        }.getMutableMethod().clearFieldRead(ads)
     }
 }

@@ -2,8 +2,8 @@ package app.sjshb57.patches.tieba.feed
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefByStrings
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -33,10 +33,10 @@ val hideVideoPostsPatch = patch(
         skipHomeThreadsWhen("isVideoThreadType")
 
         val thread = "Lcom/baidu/tbadk/core/data/ThreadData;"
-        val legacy = mutableClassDefBy(classDefByStrings("frs_service_version_").single()).methods.single {
-            it.name == "convertThreadInfoToThreadData" &&
+        val legacy = classDefByStrings("frs_service_version_").flatMap { it.methods }.single {
+            it.name == "convertThreadInfoToThreadData" && it.returnType == "V" &&
                 it.parameterTypes == listOf("Ltbclient/FrsPage/DataRes;", "Ljava/util/List;", "J")
-        }
+        }.getMutableMethod()
         val parse = legacy.referenceIndex(Opcode.INVOKE_VIRTUAL, "$thread->parserProtobuf(Ltbclient/ThreadInfo;)V")
         val next = legacy.referenceIndex(Opcode.INVOKE_INTERFACE, "Ljava/util/Iterator;->hasNext()Z")
         val data = legacy.registerName((checkNotNull(legacy.implementation).instructions[parse] as FiveRegisterInstruction).registerC)
@@ -76,7 +76,7 @@ val hideVideoPostsPatch = patch(
         val home = classDefByStrings("commonLogParams").flatMap { it.methods }.single {
             it.parameterTypes == listOf(layout, "Ljava/util/Map;", "Z") &&
                 it.hasString("layoutFactory") && it.hasString("commonLogParams")
-        }.let { method -> mutableClassDefBy(method.definingClass).methods.single { it == method } }
+        }.getMutableMethod()
         val body = checkNotNull(home.implementation).instructions
         val read = home.referenceIndex(Opcode.IGET_OBJECT, "$layout->layout:Ljava/lang/String;")
         val item = home.registerName((body[read] as TwoRegisterInstruction).registerB)
@@ -90,7 +90,7 @@ val hideVideoPostsPatch = patch(
         val forum = classDefByStrings("BaseForumResParser").flatMap { it.methods }.single {
             it.returnType == "Ljava/util/List;" && it.hasString("template_stub_hot_forum_group") &&
                 it.hasString("BaseForumResParser")
-        }.let { method -> mutableClassDefBy(method.definingClass).methods.single { it == method } }
+        }.getMutableMethod()
         val cast = forum.referenceIndex(Opcode.CHECK_CAST, layout)
         val instructions = checkNotNull(forum.implementation).instructions
         val loop = (0 until cast).single {

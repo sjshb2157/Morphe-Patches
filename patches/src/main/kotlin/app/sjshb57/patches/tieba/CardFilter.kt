@@ -4,19 +4,17 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.sjshb57.patches.shared.registerName
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
-internal fun feedComponentParser(component: String): MutableMethod {
-    val parser = classDefByStrings(component).flatMap { it.methods }.single {
+internal fun feedComponentParser(component: String): MutableMethod =
+    classDefByStrings(component).flatMap { it.methods }.single {
         it.returnType == "V" && it.hasString(component) && it.hasString("feedExtraData")
-    }
-    return mutableClassDefBy(parser.definingClass).methods.single { it == parser }
-}
+    }.getMutableMethod()
 
 internal fun skipHomeThreadsWhen(predicate: String) {
     val thread = "Lcom/baidu/tbadk/core/data/ThreadData;"

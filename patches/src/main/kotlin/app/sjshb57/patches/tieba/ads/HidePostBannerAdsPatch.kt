@@ -27,7 +27,7 @@ val hidePostBannerAdsPatch = patch(
         val banner = header.methods.single { it.hasString("PB Banner异步接口缓存返回") }
         val marker = " stage=banner_fallback_add pos="
         val hosts = classDefByStrings(marker)
-        check(hosts.size == 2)
+        check(hosts.size == 2) { "Expected 2 post banner hosts, found ${hosts.size}" }
         hosts.forEach { owner ->
             val method = mutableClassDefBy(owner).methods.single { it.hasString(marker) }
             val instructions = checkNotNull(method.implementation).instructions

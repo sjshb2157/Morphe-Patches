@@ -3,10 +3,12 @@ package app.sjshb57.patches.tieba.ads
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
-import app.sjshb57.patches.tieba.clearObjectRead
+import app.sjshb57.patches.tieba.clearFieldRead
 import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.readsObject
 
 @Suppress("unused")
 val hidePostCommentAdsPatch = patch(
@@ -29,10 +31,10 @@ val hidePostCommentAdsPatch = patch(
             legacy.methods.single { it.returnType == "V" && it.hasString(marker) }.returnEarly()
         }
 
-        val parser = classDefByStrings("appData.advertAppInfo").single()
-        mutableClassDefBy(parser).methods.single {
+        val ads = "Ltbclient/BannerList;->comment_game_ad:Ljava/util/List;"
+        classDefByStrings("appData.advertAppInfo").flatMap { it.methods }.single {
             it.returnType == "V" && it.hasString("app.ext_info") &&
-                "Ltbclient/PbPage/DataRes;" in it.parameterTypes
-        }.clearObjectRead("Ltbclient/BannerList;->comment_game_ad:Ljava/util/List;")
+                "Ltbclient/PbPage/DataRes;" in it.parameterTypes && it.readsObject(ads)
+        }.getMutableMethod().clearFieldRead(ads)
     }
 }

@@ -2,8 +2,8 @@ package app.sjshb57.patches.tieba.home
 
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.classDefByStrings
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
@@ -28,6 +28,6 @@ val hideHomeGameEntryPatch = patch(
             it.getReference<MethodReference>()
         }.distinct().single { it.parameterTypes.isEmpty() && it.returnType == icon.type }
 
-        mutableClassDefBy(getter.definingClass).methods.single { it == getter }.returnEarly(null)
+        getter.getMutableMethod().returnEarly(null)
     }
 }

@@ -1,13 +1,9 @@
 package app.sjshb57.patches.tieba.forum
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
+import app.morphe.patcher.patch.replaceStrings
+import app.morphe.patcher.string
 import app.sjshb57.patches.shared.compat.AppCompatibilities
-import app.sjshb57.patches.tieba.hasString
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 @Suppress("unused")
 val restoreNativeSignInPatch = patch(
@@ -20,17 +16,17 @@ val restoreNativeSignInPatch = patch(
 
     execute {
         val url = "https://tieba.baidu.com/mo/q/hybrid-business-vip/oneClickSign?nonavigationbar=1&customfullscreen=1&loadingSignal=1"
-        for (owner in listOf(
+        val owners = setOf(
             "Lcom/baidu/tbadk/dispatcher/OneKeySignDispatcher;",
             "Lcom/baidu/tieba/homepage/personalize/view/HomePageRecentForumLayout;"
-        )) {
-            val method = mutableClassDefBy(owner).methods.single { it.hasString(url) }
-            val instructions = method.implementation!!.instructions
-            val index = instructions.indices.single {
-                instructions[it].getReference<StringReference>()?.string == url
-            }
-            val register = (instructions[index] as OneRegisterInstruction).registerA
-            method.replaceInstruction(index, "const-string v$register, \"onekeysign:\"")
+        )
+        val matched = mutableSetOf<String>()
+        replaceStrings(string(url)) { method, _, _ ->
+            val owner = method.definingClass
+            if (owner !in owners) return@replaceStrings null
+            check(matched.add(owner)) { "Duplicate one-click sign-in URL in $owner" }
+            "onekeysign:"
         }
+        check(matched == owners) { "Missing one-click sign-in URL in ${owners - matched}" }
     }
 }

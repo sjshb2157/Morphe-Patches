@@ -2,7 +2,7 @@ package app.sjshb57.patches.tieba.ads
 
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
-import app.sjshb57.patches.tieba.clearObjectRead
+import app.sjshb57.patches.tieba.clearFieldRead
 import app.sjshb57.patches.tieba.postDataConverter
 
 @Suppress("unused")
@@ -16,6 +16,6 @@ val hidePostGamePopupsPatch = patch(
 
     execute {
         val popup = "Ltbclient/PbPage/DataRes;->pb_game_pop:Ltbclient/PbPage/PbGamePop;"
-        postDataConverter(popup).clearObjectRead(popup)
+        postDataConverter(popup).clearFieldRead(popup)
     }
 }

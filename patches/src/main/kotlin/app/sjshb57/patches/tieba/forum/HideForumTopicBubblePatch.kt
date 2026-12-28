@@ -1,8 +1,8 @@
 package app.sjshb57.patches.tieba.forum
 
 import app.morphe.patcher.patch.classDefByStrings
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.hasString
@@ -18,9 +18,8 @@ val hideForumTopicBubblePatch = patch(
 
     execute {
         val marker = "NAFrsTopicInspirationGuide, fid = "
-        val policy = classDefByStrings(marker).flatMap { it.methods }.single {
+        classDefByStrings(marker).flatMap { it.methods }.single {
             it.returnType == "Z" && it.parameterTypes.isEmpty() && it.hasString(marker)
-        }
-        mutableClassDefBy(policy.definingClass).methods.single { it == policy }.returnEarly(false)
+        }.getMutableMethod().returnEarly(false)
     }
 }

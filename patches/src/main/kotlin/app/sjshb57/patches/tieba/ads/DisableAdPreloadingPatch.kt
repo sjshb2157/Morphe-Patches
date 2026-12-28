@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
@@ -40,7 +41,7 @@ val disableAdPreloadingPatch = patch(
         }.single {
             it.definingClass == cache.type && it.parameterTypes == listOf("Ljava/lang/String;") && it.returnType == "Z"
         }
-        mutableClassDefBy(cache).methods.single { it == blocked }.returnEarly(true)
+        blocked.getMutableMethod().returnEarly(true)
 
         val tests = mutableClassDefBy("Lcom/baidu/tbadk/abtest/UbsABTestHelper;").methods
         val switches = listOf(
