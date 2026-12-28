@@ -15,7 +15,7 @@
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.1](https://github.com/sjshb2157/Morphe-Patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**222 patches** across **12 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.1](https://github.com/sjshb2157/Morphe-Patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**233 patches** across **12 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@
 | 9 | [**小米音乐**](PATCHES.md#小米音乐-commiuiplayer) | 18 | `4.41.1.23-R` | [`com.miui.player`](https://play.google.com/store/apps/details?id=com.miui.player) |
 | 10 | [**微博国际版**](PATCHES.md#微博国际版-comweicointernational) | 25 | `7.0.0` | [`com.weico.international`](https://play.google.com/store/apps/details?id=com.weico.international) |
 | 11 | [**百度地图**](PATCHES.md#百度地图-combaidubaidumap) | 60 | `22.4.0` | [`com.baidu.BaiduMap`](https://play.google.com/store/apps/details?id=com.baidu.BaiduMap) |
-| 12 | [**百度贴吧**](PATCHES.md#百度贴吧-combaidutieba) | 40 | `23.0.1.0` | [`com.baidu.tieba`](https://play.google.com/store/apps/details?id=com.baidu.tieba) |
+| 12 | [**百度贴吧**](PATCHES.md#百度贴吧-combaidutieba) | 51 | `23.0.1.0` | [`com.baidu.tieba`](https://play.google.com/store/apps/details?id=com.baidu.tieba) |
 <!-- PATCHES_END -->
 
 ## 本地构建

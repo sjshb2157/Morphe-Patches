@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **222 patches** across **12 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.1** (`dev`) · **233 patches** across **12 apps** · back to [README](README.md)
 
 ---
 
@@ -291,17 +291,25 @@
 
 | Patch | Details |
 |---|---|
+| **Disable Ad Preloading** | Skips automatic DSP initialization and splash, home, forum and post ad preloading. |
+| **Disable Ad Statistics** | Disables ad request, impression, click and bidding statistics. |
 | **Disable Clipboard Commands** | Skips automatic clipboard checks for share commands on startup and resume. |
+| **Disable DSP Ad Requests** | Uses the built-in DSP request interceptor for splash and feed ads. |
 | **Disable Feed Ad Requests** | Uses the built-in ad request blocks for home, forum and post feeds. |
 | **Disable Live Keep Alive** | Disables the background keep-alive service for live streams. |
 | **Disable Personalized Ads** | Uses the local opt-out for personalized ads without changing account settings. |
+| **Disable Search Ad Tracking** | Stops the search ad bridge from sharing location and device identifiers. |
+| **Disable Usage Statistics** | Disables usage events, UBC telemetry and extra home feed logs. |
 | **Fix Signature Compatibility** | Uses the original APK certificate for local signature queries after re-signing. |
 | **Hide Comment Emoji Promotions** | Hides reuse and AI emoji creation prompts below comments. |
 | **Hide Discussion Cards** | Hides discussion recommendation cards in feeds. |
 | **Hide Easter Egg Ads** | Skips home screen Easter egg ads and Chinese New Year campaign dialogs. |
 | **Hide Forum Banner Ads** | Hides forum banners marked as ads while keeping ordinary announcements. |
+| **Hide Forum Entry Bubbles** | Hides activity and trending forum guide bubbles on the forum tab. |
 | **Hide Forum Feed Ads** | Prevents ad insertion in forum feeds while keeping pinned threads and recommendations. |
 | **Hide Forum Feedback Cards** | Hides forum moderation rating cards while keeping pinned threads. |
+| **Hide Forum Promotion Cards** | Hides promotional cards between forum albums on the forum tab. |
+| **Hide Forum Topic Bubble** | Hides topic inspiration prompts in forums without affecting message bubbles. |
 | **Hide Game Promotion Bars** | Hides game download and reservation bars at the bottom of forums and posts. |
 | **Hide Home Feed Ads** | Prevents ad insertion in the current and legacy home feeds. |
 | **Hide Home Floating Ads** | Hides the floating ad on the home feed without changing post pages. |
@@ -311,12 +319,14 @@
 | **Hide Hot Topic Cards** | Hides trending topics and hot thread cards in home and forum feeds. |
 | **Hide Image Viewer Ads** | Skips ad requests and embedded ads when browsing images. |
 | **Hide Live Recommendations** | Hides live stream and voice room recommendations in feeds, forums and media viewers. |
+| **Hide Native Ad Cards** | Rejects native ad cards before they are inserted into lists and banners. |
 | **Hide Navigation Promotions** | Hides live tab prompts, forum entry guides and timed profile tab animations. |
 | **Hide Post App Cards** | Hides attached app download cards while keeping the main item and ordinary reviews. |
 | **Hide Post Banner Ads** | Hides post header banners, including cached, fallback and deferred ads. |
 | **Hide Post Comment Ads** | Prevents inline ads and game promotions in post replies, including reloaded comments. |
 | **Hide Post Falling Ads** | Prevents falling ad animations on regular and video posts. |
 | **Hide Post Floating Ads** | Hides post page floating ads from both page responses and cached data. |
+| **Hide Post Game Popups** | Prevents delayed game download and reservation web popups in posts. |
 | **Hide Post Novel Recommendations** | Hides novel recommendation cards in the first post of a thread. |
 | **Hide Post Product Cards** | Hides product lists in the first post while keeping ordinary links. |
 | **Hide Profile Banners** | Hides promotional banners below the profile shortcuts and keeps the membership header. |
@@ -326,6 +336,7 @@
 | **Hide Promotional Dialogs** | Skips known campaign, game and live promotions in the cloud dialog queue. |
 | **Hide Promotional Red Dots** | Hides promotional red dots on the home, profile and membership tabs while keeping unread notifications. |
 | **Hide Recommended Forums** | Hides recommended forum cards in home and forum feeds. |
+| **Hide Search Promotions** | Hides image banners and game reservation cards in search results. |
 | **Hide Sidebar Promotions** | Hides sign-in rewards, campaign tasks, mini apps, games, store and wallet entries in the sidebar. |
 | **Hide Splash Ads** | Uses the built-in splash skip path on startup and resume. |
 | **Hide Store Tab** | Replaces the store tab with the original bottom post button. |
