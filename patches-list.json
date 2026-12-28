@@ -674,7 +674,7 @@
     },
     {
       "name": "Disable Ad Preloading",
-      "description": "Skips automatic DSP initialization and splash, home, forum and post ad preloading.",
+      "description": "Skips automatic DSP initialization, ad preloading and FunAd cache refill requests.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -6045,6 +6045,38 @@
       "description": "Hides embedded video ads, vertical video feed ads and post video recommendations.",
       "default": true,
       "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.baidu.tieba",
+          "name": "百度贴吧",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "23.0.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 385876224,
+                "ARMEABI_V7A": 385876224,
+                "X86_64": 385876224,
+                "X86": 385876224
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Video Posts",
+      "description": "Filters video posts from the home and forum feeds.",
+      "default": true,
+      "category": "Feed",
       "compatiblePackages": [
         {
           "packageName": "com.baidu.tieba",
