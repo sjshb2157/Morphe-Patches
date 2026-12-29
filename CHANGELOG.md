@@ -1,3 +1,9 @@
+## [1.18.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.18.0-dev.1...v1.18.0-dev.2) (2026-12-29)
+
+### ✨ New Features
+
+* **百度地图:** 新增地点详情页「大家还在看」隐藏补丁 ([5e5d600](https://github.com/sjshb57/Morphe-Patches/commit/5e5d6003fcdeed2ec8c4a4c6d5b9f405a3414063))
+
 ## [1.18.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.17.0...v1.18.0-dev.1) (2026-12-29)
 
 ### ✨ New Features
