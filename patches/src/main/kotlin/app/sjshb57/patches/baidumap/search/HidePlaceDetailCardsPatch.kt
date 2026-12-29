@@ -39,8 +39,15 @@ val hidePlaceDetailHotelRecommendationsPatch = placeDetailCardPatch(
 @Suppress("unused")
 val hidePlaceDetailMorePatch = placeDetailCardPatch(
     name = "Hide Place Detail More Section",
-    description = "Hides the More tab and its cards, including related notes and nearby gas station recommendations.",
+    description = "Hides cards in the More section, including related notes and nearby gas station recommendations.",
     filter = "hideMore",
+)
+
+@Suppress("unused")
+val hidePlaceDetailBusinessRecommendationsPatch = placeDetailCardPatch(
+    name = "Hide Place Detail Business Recommendations",
+    description = "Hides recommendations for similar businesses on place detail pages.",
+    filter = "hideRelatedBusinesses",
 )
 
 private fun placeDetailCardPatch(name: String, description: String, filter: String) = patch(

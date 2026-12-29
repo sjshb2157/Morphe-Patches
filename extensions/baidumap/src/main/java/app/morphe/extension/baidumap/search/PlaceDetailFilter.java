@@ -10,13 +10,15 @@ public final class PlaceDetailFilter {
     private static boolean hideFeed() { return false; }
     private static boolean hideHotels() { return false; }
     private static boolean hideMore() { return false; }
+    private static boolean hideRelatedBusinesses() { return false; }
 
     public static String filter(String json) {
         if (json == null || !json.contains("avocado") || !json.contains("\"cards\"")) return json;
         boolean feed = hideFeed() && json.contains("mediafeedcard");
         boolean hotels = hideHotels() && json.contains("hotelnearbyhotsale2");
         boolean more = hideMore();
-        if (!feed && !hotels && !more) return json;
+        boolean relatedBusinesses = hideRelatedBusinesses() && json.contains("meglocalrelated");
+        if (!feed && !hotels && !more && !relatedBusinesses) return json;
         try {
             JSONObject root = new JSONObject(json);
             JSONObject avocado = root.optJSONObject("avocado");
@@ -32,7 +34,8 @@ public final class PlaceDetailFilter {
                     JSONObject info = card.optJSONObject("info");
                     if ((more && isMoreCard(cardInfo, info))
                             || (feed && matches(info, "mediafeedcard"))
-                            || (hotels && matches(info, "hotelnearbyhotsale2"))) continue;
+                            || (hotels && matches(info, "hotelnearbyhotsale2"))
+                            || (relatedBusinesses && matches(info, "meglocalrelated"))) continue;
                 }
                 filtered.put(cards.opt(i));
             }
