@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.18.0-dev.2",
+  "version": "1.0.0-dev.1",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -550,12 +550,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -674,7 +674,7 @@
     },
     {
       "name": "Disable Ad Preloading",
-      "description": "Skips automatic DSP initialization, ad preloading and FunAd cache refill requests.",
+      "description": "Skips automatic Bear SDK startup and home and forum ad preloads.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -688,12 +688,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -706,7 +706,7 @@
     },
     {
       "name": "Disable Ad Statistics",
-      "description": "Disables ad request, impression, click and bidding statistics.",
+      "description": "Disables FunAd request, impression, click and splash skip records.",
       "default": true,
       "category": "Privacy",
       "compatiblePackages": [
@@ -720,12 +720,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -962,7 +962,7 @@
     },
     {
       "name": "Disable Clipboard Commands",
-      "description": "Skips automatic clipboard checks for share commands on startup and resume.",
+      "description": "Disables automatic clipboard checks for Baidu share tokens.",
       "default": true,
       "category": "Privacy",
       "compatiblePackages": [
@@ -976,12 +976,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1057,40 +1057,8 @@
       "options": []
     },
     {
-      "name": "Disable DSP Ad Requests",
-      "description": "Uses the built-in DSP request interceptor for splash and feed ads.",
-      "default": true,
-      "category": "Ads",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Disable Feed Ad Requests",
-      "description": "Uses the built-in ad request blocks for home, forum and post feeds.",
+      "description": "Blocks FunAd requests for the home, forum and comment feeds.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -1104,12 +1072,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1200,44 +1168,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Disable Personalized Ads",
-      "description": "Uses the local opt-out for personalized ads without changing account settings.",
-      "default": true,
-      "category": "Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1296,12 +1232,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1410,7 +1346,7 @@
     },
     {
       "name": "Disable Usage Statistics",
-      "description": "Disables usage events, UBC telemetry and extra home feed logs.",
+      "description": "Disables usage events and extra home feed logs.",
       "default": true,
       "category": "Privacy",
       "compatiblePackages": [
@@ -1424,12 +1360,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1616,12 +1552,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1972,38 +1908,6 @@
       "options": []
     },
     {
-      "name": "Hide Comment Emoji Promotions",
-      "description": "Hides reuse and AI emoji creation prompts below comments.",
-      "default": true,
-      "category": "Posts",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Hide Comment Recommendations",
       "description": "Prevents recommendation cards from being inserted between comments.",
       "default": true,
@@ -2164,38 +2068,6 @@
       "options": []
     },
     {
-      "name": "Hide Discussion Cards",
-      "description": "Hides discussion recommendation cards in feeds.",
-      "default": true,
-      "category": "Feed",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Hide Driving Car Connection Banner",
       "description": "Hides the car connection promotion on the driving route input page.",
       "default": true,
@@ -2217,38 +2089,6 @@
                 "ARMEABI_V7A": 1685,
                 "X86_64": 1685,
                 "X86": 1685
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Easter Egg Ads",
-      "description": "Skips home screen Easter egg ads and Chinese New Year campaign dialogs.",
-      "default": true,
-      "category": "Ads",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2339,12 +2179,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2356,10 +2196,10 @@
       "options": []
     },
     {
-      "name": "Hide Forum Entry Bubbles",
-      "description": "Hides activity and trending forum guide bubbles on the forum tab.",
+      "name": "Hide Forum Entry Ads",
+      "description": "Skips the forum tab ad request and hides the cached placement.",
       "default": true,
-      "category": "Forum",
+      "category": "Ads",
       "compatiblePackages": [
         {
           "packageName": "com.baidu.tieba",
@@ -2371,12 +2211,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2389,7 +2229,7 @@
     },
     {
       "name": "Hide Forum Feed Ads",
-      "description": "Prevents ad insertion in forum feeds while keeping pinned threads and recommendations.",
+      "description": "Hides mixed ads and FunAd placements in forums while keeping pinned threads.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -2403,108 +2243,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Forum Feedback Cards",
-      "description": "Hides forum moderation rating cards while keeping pinned threads.",
-      "default": true,
-      "category": "Feed",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Forum Promotion Cards",
-      "description": "Hides promotional cards between forum albums on the forum tab.",
-      "default": true,
-      "category": "Ads",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Forum Topic Bubble",
-      "description": "Hides topic inspiration prompts in forums without affecting message bubbles.",
-      "default": true,
-      "category": "Forum",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2606,38 +2350,6 @@
                 "ARMEABI_V7A": 44,
                 "X86_64": 44,
                 "X86": 44
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Game Promotion Bars",
-      "description": "Hides game download and reservation bars at the bottom of forums and posts.",
-      "default": true,
-      "category": "Feed",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2810,7 +2522,7 @@
     },
     {
       "name": "Hide Home Feed Ads",
-      "description": "Prevents ad insertion in the current and legacy home feeds.",
+      "description": "Hides ad threads, FunAd placeholders and banner ads in the home feed.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -2824,12 +2536,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2856,44 +2568,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Home Game Entry",
-      "description": "Hides the top bar game icon and its promotional tips on the home page.",
-      "default": true,
-      "category": "Home",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -2920,12 +2600,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3097,40 +2777,8 @@
       "options": []
     },
     {
-      "name": "Hide Horizontal Recommendations",
-      "description": "Hides horizontal strips of vertical recommendation cards in feeds.",
-      "default": true,
-      "category": "Feed",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Hide Hot Topic Cards",
-      "description": "Hides trending topics and hot thread cards in home and forum feeds.",
+      "description": "Hides recommended topic cards in feeds and banners.",
       "default": true,
       "category": "Feed",
       "compatiblePackages": [
@@ -3144,12 +2792,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3176,12 +2824,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3194,7 +2842,7 @@
     },
     {
       "name": "Hide Live Recommendations",
-      "description": "Hides live stream and voice room recommendations in feeds, forums and media viewers.",
+      "description": "Hides live recommendations in home and forum feeds and the image viewer.",
       "default": true,
       "category": "Feed",
       "compatiblePackages": [
@@ -3208,12 +2856,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3976,12 +3624,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4026,7 +3674,7 @@
     },
     {
       "name": "Hide Navigation Promotions",
-      "description": "Hides live tab prompts, forum entry guides and timed profile tab animations.",
+      "description": "Hides timed promotional animations on the profile tab.",
       "default": true,
       "category": "Navigation",
       "compatiblePackages": [
@@ -4040,12 +3688,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4328,12 +3976,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4346,7 +3994,7 @@
     },
     {
       "name": "Hide Post Banner Ads",
-      "description": "Hides post header banners, including cached, fallback and deferred ads.",
+      "description": "Hides FunAd and cached banners above post replies.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -4360,12 +4008,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4378,7 +4026,7 @@
     },
     {
       "name": "Hide Post Comment Ads",
-      "description": "Prevents inline ads and game promotions in post replies, including reloaded comments.",
+      "description": "Hides comment ads without removing replies or post headers.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -4392,12 +4040,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4424,12 +4072,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4442,7 +4090,7 @@
     },
     {
       "name": "Hide Post Floating Ads",
-      "description": "Hides post page floating ads from both page responses and cached data.",
+      "description": "Hides floating ads on post pages and clears a previously displayed ad.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -4456,44 +4104,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Post Game Popups",
-      "description": "Prevents delayed game download and reservation web popups in posts.",
-      "default": true,
-      "category": "Ads",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4520,12 +4136,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4552,12 +4168,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4666,7 +4282,7 @@
     },
     {
       "name": "Hide Profile Banners",
-      "description": "Hides promotional banners below the profile shortcuts and keeps the membership header.",
+      "description": "Hides profile banners while keeping the membership header.",
       "default": true,
       "category": "Profile",
       "compatiblePackages": [
@@ -4680,44 +4296,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Profile Games",
-      "description": "Hides the games section on the profile tab.",
-      "default": true,
-      "category": "Profile",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4782,38 +4366,6 @@
                 "ARMEABI_V7A": 7000,
                 "X86_64": 7000,
                 "X86": 7000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Profile Task Cards",
-      "description": "Hides the store, badge and task cards below the profile shortcuts.",
-      "default": true,
-      "category": "Profile",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4890,7 +4442,7 @@
     },
     {
       "name": "Hide Profile Wallet",
-      "description": "Hides the wallet and loan offers on the profile tab.",
+      "description": "Hides wallet and loan offers on the profile tab.",
       "default": true,
       "category": "Profile",
       "compatiblePackages": [
@@ -4904,12 +4456,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4922,7 +4474,7 @@
     },
     {
       "name": "Hide Promotional Dialogs",
-      "description": "Skips known campaign, game and live promotions in the cloud dialog queue.",
+      "description": "Skips known campaign and live stream dialogs in the cloud dialog manager.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -4936,12 +4488,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -4968,12 +4520,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -5050,7 +4602,7 @@
     },
     {
       "name": "Hide Recommended Forums",
-      "description": "Hides recommended forum cards in home and forum feeds.",
+      "description": "Hides recommended forum cards in home feeds and banners.",
       "default": true,
       "category": "Forum",
       "compatiblePackages": [
@@ -5064,12 +4616,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -5337,38 +4889,6 @@
       "options": []
     },
     {
-      "name": "Hide Search Promotions",
-      "description": "Hides image banners and game reservation cards in search results.",
-      "default": true,
-      "category": "Ads",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Hide Search Trending Rank",
       "description": "Hides the ranking card on the search page while retaining search history.",
       "default": true,
@@ -5465,38 +4985,6 @@
       "options": []
     },
     {
-      "name": "Hide Sidebar Promotions",
-      "description": "Hides sign-in rewards, campaign tasks, mini apps, games, store and wallet entries in the sidebar.",
-      "default": true,
-      "category": "Navigation",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Hide Splash Ads",
       "description": "Skips the home map startup and resume advertisement display paths.",
       "default": true,
@@ -5544,12 +5032,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -5582,38 +5070,6 @@
                 "ARMEABI_V7A": 1685,
                 "X86_64": 1685,
                 "X86": 1685
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Store Tab",
-      "description": "Replaces the store tab with the original bottom post button.",
-      "default": true,
-      "category": "Navigation",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
               },
               "isExperimental": false,
               "minSdk": null,
@@ -6056,12 +5512,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -6138,7 +5594,7 @@
     },
     {
       "name": "Hide Video Feed Ads",
-      "description": "Hides embedded video ads, vertical video feed ads and post video recommendations.",
+      "description": "Hides vertical video ads and ad recommendations below posts.",
       "default": true,
       "category": "Ads",
       "compatiblePackages": [
@@ -6152,12 +5608,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -6184,12 +5640,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -7137,38 +6593,6 @@
       "options": []
     },
     {
-      "name": "Restore Native One-Click Sign-In",
-      "description": "Opens the original native one-click sign-in page instead of the web promotion page.",
-      "default": false,
-      "category": "Forum",
-      "compatiblePackages": [
-        {
-          "packageName": "com.baidu.tieba",
-          "name": "百度贴吧",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "23.0.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Save Original Images",
       "description": "Prefers the original image when saving, with the normal save path as a fallback.",
       "default": false,
@@ -7184,12 +6608,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
@@ -7216,12 +6640,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "23.0.1.0",
+              "version": "12.39.8.0",
               "versionCodes": {
-                "ARM64_V8A": 385876224,
-                "ARMEABI_V7A": 385876224,
-                "X86_64": 385876224,
-                "X86": 385876224
+                "ARM64_V8A": 203884544,
+                "ARMEABI_V7A": 203884544,
+                "X86_64": 203884544,
+                "X86": 203884544
               },
               "isExperimental": false,
               "minSdk": null,
