@@ -39,6 +39,8 @@ jobs:
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
         id: release
+        # The test fork builds dev artifacts without publishing a release.
+        if: github.repository != 'sjshb2157/Morphe-Patches' || github.ref != 'refs/heads/dev' || github.event_name != 'push'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
