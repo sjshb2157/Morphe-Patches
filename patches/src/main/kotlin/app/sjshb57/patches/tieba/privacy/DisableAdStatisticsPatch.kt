@@ -3,12 +3,12 @@ package app.sjshb57.patches.tieba.privacy
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByStrings
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
+import app.sjshb57.patches.tieba.callsMethod
 import app.sjshb57.patches.tieba.hasString
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -24,13 +24,11 @@ val disableAdStatisticsPatch = patch(
     category("Privacy")
 
     execute {
-        mutableClassDefBy("Lcom/baidu/tbadk/switchs/FunAdServerRecordSwitch;").methods.single {
-            it.name == "isOpen" && it.returnType == "Z" && it.hasString("pref_key_fun_ad_server_record_enable")
-        }.returnEarly(false)
-        val records = mutableClassDefBy("Lcom/baidu/tieba/funAd/http/FunAdRecordHttpMessage;")
-        for (name in listOf("uploadRequestRecord", "uploadShowOrClickRecord", "uploadSplashSkipRecord")) {
-            records.methods.single { it.name == name && it.returnType == "V" }.returnEarly()
+        val records = classDefBy("Lcom/baidu/tieba/funAd/http/FunAdRecordHttpMessage;").methods.filter {
+            it.returnType == "V" && it.callsMethod("Lcom/baidu/tbadk/switchs/FunAdServerRecordSwitch;", "isOpen")
         }
+        check(records.isNotEmpty()) { "Missing FunAd record uploads" }
+        records.forEach { it.getMutableMethod().returnEarly() }
 
         val logType = "Lcom/baidu/nadcore/stats/request/ClogBuilder\$LogType;"
         fun Method.reportsDiscard() = returnType == "V" && instructionsOrNull?.any {

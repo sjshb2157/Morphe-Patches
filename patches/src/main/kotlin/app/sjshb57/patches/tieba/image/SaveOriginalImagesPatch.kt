@@ -82,8 +82,10 @@ val saveOriginalImagesPatch = patch(
         val free = save.getFreeRegisterProvider(original + 1, 2, reserved.toList())
         val url = free.getFreeRegister4Bit()
         val flag = free.getFreeRegister4Bit()
-        save.getFreeRegisterProvider(dimensions + 2, 2,
-            (0 until body.registerCount).filter { it != url && it != flag })
+        val excluded = (0 until body.registerCount).filter { it != url && it != flag }
+        check(save.getFreeRegisterProvider(dimensions + 2, 2, excluded).availableCount() == 2) {
+            "Original image registers are in use after the cache check"
+        }
 
         save.addInstructions(
             dimensions + 2,

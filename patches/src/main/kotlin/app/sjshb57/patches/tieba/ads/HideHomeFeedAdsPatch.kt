@@ -1,13 +1,13 @@
 package app.sjshb57.patches.tieba.ads
 
 import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.HOME
 import app.sjshb57.patches.tieba.clearFieldRead
-import app.sjshb57.patches.tieba.homeParser
 import app.sjshb57.patches.tieba.readsObject
 import app.sjshb57.patches.tieba.skipHomeThreadsWhen
 
@@ -21,11 +21,11 @@ val hideHomeFeedAdsPatch = patch(
     category("Ads")
 
     execute {
-        skipHomeThreadsWhen("getShowAdSubscript")
-        homeParser().methods.single {
+        val parser = skipHomeThreadsWhen("getShowAdSubscript")
+        mutableClassDefBy(parser.definingClass).methods.single {
             it.returnType == "Z" && it.parameterTypes == listOf(HOME) &&
                 it.readsObject("$HOME->show_adsense:Ljava/lang/Integer;")
-        }.getMutableMethod().returnEarly(false)
+        }.returnEarly(false)
 
         // Only skip the ad list. The same response also carries forum and topic cards.
         val ads = "Ltbclient/BannerList;->app:Ljava/util/List;"
