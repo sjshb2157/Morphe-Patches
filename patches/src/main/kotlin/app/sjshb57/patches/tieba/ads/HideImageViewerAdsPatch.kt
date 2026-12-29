@@ -13,6 +13,7 @@ import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.clearFieldRead
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.referenceIndex
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -26,7 +27,6 @@ val hideImageViewerAdsPatch = patch(
     category("Ads")
 
     execute {
-        // The constructor defaults this flag to true. Suppress the reads, including the scroll listener.
         val viewer = mutableClassDefBy("Lcom/baidu/tieba/image/ImageViewerActivity;")
         val save = viewer.methods.single { it.name == "onSaveInstanceState" && it.hasString("need_request_ad") }
         val key = save.referenceIndex(Opcode.CONST_STRING, "need_request_ad")
@@ -34,9 +34,10 @@ val hideImageViewerAdsPatch = patch(
         val field = read.getReference<FieldReference>()!!
         check(read.opcode == Opcode.IGET_BOOLEAN && field.definingClass == viewer.type)
         val requests = viewer.methods.filter { method ->
-            method != save && method.instructionsOrNull?.any {
-                it.opcode == Opcode.IGET_BOOLEAN && it.getReference<FieldReference>() == field
-            } == true
+            method != save && method.returnType == "V" && !AccessFlags.STATIC.isSet(method.accessFlags) &&
+                method.instructionsOrNull?.any {
+                    it.opcode == Opcode.IGET_BOOLEAN && it.getReference<FieldReference>() == field
+                } == true
         }
         check(requests.isNotEmpty()) { "Missing image viewer ad requests" }
         requests.forEach { it.clearFieldRead(field.toString(), Opcode.IGET_BOOLEAN) }
