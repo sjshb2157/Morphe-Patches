@@ -17,10 +17,15 @@ val disableSearchAdTrackingPatch = patch(
     category("Privacy")
 
     execute {
-        val bridge = classDefByStrings("getSearchAdCookie").single()
-        mutableClassDefBy(bridge).methods.single {
-            it.returnType == "Ljava/lang/String;" && it.parameterTypes.isEmpty() &&
-                it.hasString("mercator_lat") && it.hasString("baiduid")
-        }.returnEarly("{}")
+        val bridges = classDefByStrings("getSearchAdCookie").filter { owner ->
+            owner.methods.any { it.hasString("getSearchAdCookie") && it.returnType == "Z" }
+        }
+        check(bridges.isNotEmpty()) { "Missing search ad cookie bridge" }
+        for (bridge in bridges) {
+            mutableClassDefBy(bridge).methods.single {
+                it.returnType == "Ljava/lang/String;" && it.parameterTypes.isEmpty() &&
+                    it.hasString("mercator_lat") && it.hasString("baiduid")
+            }.returnEarly("{}")
+        }
     }
 }

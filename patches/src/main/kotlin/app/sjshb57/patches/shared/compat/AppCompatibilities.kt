@@ -73,7 +73,7 @@ internal object AppCompatibilities {
         packageName = "com.baidu.tieba",
         apkFileType = ApkFileType.APK,
         targets = listOf(
-            AppTarget(version = "23.0.1.0", versionCode = 385876224),
+            AppTarget(version = "12.39.8.0", versionCode = 203884544),
         ),
     )
 

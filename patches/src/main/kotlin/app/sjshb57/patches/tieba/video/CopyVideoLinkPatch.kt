@@ -1,17 +1,21 @@
 package app.sjshb57.patches.tieba.video
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.shared.compat.AppCompatibilities
+import app.sjshb57.patches.shared.registerName
 import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.referenceIndex
 import app.sjshb57.patches.tieba.tiebaExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val VIDEO = "Lcom/baidu/tieba/video/VideoItemData;"
@@ -29,45 +33,31 @@ val copyVideoLinkPatch = patch(
     dependsOn(tiebaExtensionPatch)
 
     execute {
-        val controller = classDefByStrings("videoData.thread_id").single { candidate ->
-            candidate.methods.any { it.hasString("extra_share_status") }
+        val fragment = mutableClassDefBy("Lcom/baidu/tieba/videoplay/VideoPlayFragment;")
+        val share = classDefByStrings("c12797").single { owner ->
+            owner.methods.any { it.name == "onClick" && it.hasString("c12797") && it.calls(fragment.type) }
         }
-        val share = classDefByStrings("share_button_click").single { candidate ->
-            candidate.methods.any { it.hasString("c12797") }
+        val init = fragment.methods.single { it.name == "<init>" && it.calls(share.type) }
+        val create = init.instructions.indices.single {
+            val call = init.instructions[it].getReference<MethodReference>()
+            call?.definingClass == share.type && call.name == "<init>"
         }
-        val action = controller.methods.single { it.calls(share.type) && it.parameterTypes.size == 2 &&
-            it.implementation!!.instructions.any { instruction ->
-                instruction.getReference<MethodReference>()?.let { ref ->
-                    ref.definingClass == share.type && share.methods.any { it == ref && it.hasString("share_button_click") }
-                } == true
-            }
-        }
-        val data = controller.fields.single { it.type == VIDEO }
-        val setup = mutableClassDefBy(controller).methods.single {
-            it.returnType == "V" && it.parameterTypes.isEmpty() &&
-                it.calls("Lcom/baidu/tbadk/core/util/WebPManager;") &&
-                it.implementation!!.instructions.any { instruction ->
-                    instruction.getReference<MethodReference>()?.name == "setOnClickListener"
-                }
-        }
-        val instructions = setup.implementation!!.instructions
-        val index = instructions.indices.single { i ->
-            if (instructions[i].getReference<MethodReference>()?.name != "setOnClickListener" || i == 0) return@single false
-            val constructor = instructions[i - 1].getReference<MethodReference>() ?: return@single false
-            constructor.name == "<init>" && constructor.parameterTypes == listOf(controller.type) &&
-                classDefBy(constructor.definingClass).methods.any { method ->
-                    method.name == "onClick" && method.implementation?.instructions?.any {
-                        it.getReference<MethodReference>() == action
-                    } == true
-                }
-        }
-        check(instructions[index].opcode == Opcode.INVOKE_VIRTUAL)
-        val view = (instructions[index] as FiveRegisterInstruction).registerC
-        setup.addInstructions(index + 1, """
+        val store = init.instructions[create + 1]
+        val listener = store.getReference<FieldReference>()!!
+        check(store.opcode == Opcode.IPUT_OBJECT && listener.type == "Landroid/view/View\$OnClickListener;")
+        val data = fragment.fields.single { it.type == VIDEO }
+        val setup = fragment.methods.single { it.name == "onCreateView" && it.hasString("video_data") }
+        val index = setup.referenceIndex(Opcode.IGET_OBJECT, listener.toString())
+        val read = setup.instructions[index] as TwoRegisterInstruction
+        val bind = setup.instructions[index + 1] as FiveRegisterInstruction
+        check(bind.opcode == Opcode.INVOKE_VIRTUAL && bind.registerD == read.registerA &&
+            bind.getReference<MethodReference>()?.name == "setOnClickListener")
+        val view = setup.registerName(bind.registerC)
+        setup.addInstructions(index + 2, """
             iget-object t0, p0, $data
             if-eqz t0, :done
             iget-object t0, t0, $VIDEO->video_url:Ljava/lang/String;
-            invoke-static {v$view, t0}, $MENU->attach(Landroid/view/View;Ljava/lang/String;)V
+            invoke-static {$view, t0}, $MENU->attach(Landroid/view/View;Ljava/lang/String;)V
             :done
         """)
     }

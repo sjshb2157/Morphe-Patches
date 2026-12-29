@@ -1,40 +1,31 @@
 package app.sjshb57.patches.tieba.ads
 
-import app.morphe.patcher.patch.classDefByStrings
-import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getMutableMethod
-import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
-import app.sjshb57.patches.tieba.clearFieldRead
-import app.sjshb57.patches.tieba.hasString
-import app.sjshb57.patches.tieba.readsObject
+import app.sjshb57.patches.tieba.disableAdTest
+import app.sjshb57.patches.tieba.postResponse
+import app.sjshb57.patches.tieba.referenceIndex
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 @Suppress("unused")
 val hidePostCommentAdsPatch = patch(
     name = "Hide Post Comment Ads",
-    description = "Prevents inline ads and game promotions in post replies, including reloaded comments.",
+    description = "Hides comment ads without removing replies or post headers.",
     default = true
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Ads")
 
     execute {
-        val insert = classDefByStrings("PbComment接口返回").single()
-        mutableClassDefBy(insert).methods.single {
-            it.returnType == "V" && it.hasString("PB_COMMENT") && it.hasString("advertAppList") &&
-                it.hasString("tempDataList")
-        }.returnEarly()
+        disableAdTest("isPbCommentFunAdABTest")
 
-        val legacy = mutableClassDefBy(classDefByStrings("mHistoryFunAdList").single())
-        for (marker in listOf("adx_parse_start", "native_parse_start", "mHistoryFunAdList")) {
-            legacy.methods.single { it.returnType == "V" && it.hasString(marker) }.returnEarly()
-        }
-
-        val ads = "Ltbclient/BannerList;->comment_game_ad:Ljava/util/List;"
-        classDefByStrings("appData.advertAppInfo").flatMap { it.methods }.single {
-            it.returnType == "V" && it.hasString("app.ext_info") &&
-                "Ltbclient/PbPage/DataRes;" in it.parameterTypes && it.readsObject(ads)
-        }.getMutableMethod().clearFieldRead(ads)
+        // The parser iterates this list unconditionally before loading video recommendations.
+        val parser = postResponse()
+        val index = parser.referenceIndex(Opcode.IGET_OBJECT, "Ltbclient/BannerList;->app:Ljava/util/List;")
+        val list = (parser.instructions[index] as TwoRegisterInstruction).registerA
+        parser.replaceInstruction(index, "sget-object v$list, Ltbclient/BannerList;->DEFAULT_APP:Ljava/util/List;")
     }
 }

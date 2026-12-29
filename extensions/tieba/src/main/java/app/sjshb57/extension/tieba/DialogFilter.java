@@ -7,10 +7,7 @@ import java.util.regex.Pattern;
 public final class DialogFilter {
     private static final String POPUPS = "://tieba.baidu.com/mo/q/hybrid/popups?";
     private static final Pattern PROMOTIONS = Pattern.compile(
-            "dialoginternal://(operateNew|homeLiveRemind|newGod|jointGameToastTip|"
-                    + "homeTopicBubble|frsWishingLights)([/?#].*)?|"
-                    + "https?://tieba[.]baidu[.]com/mo/q/(hybrid-business-ad/618adPopup|"
-                    + "hybrid-main-frs/shopGuidePopup|hybrid-usergrow-activity/anniv23GuidePopup)([?#].*)?");
+            "dialoginternal://(operateNew|homeLiveRemind|newGod)([/?#].*)?");
 
     private DialogFilter() {}
 

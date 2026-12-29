@@ -1,6 +1,7 @@
 package app.sjshb57.patches.tieba.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -9,11 +10,11 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.calls
+import app.sjshb57.patches.tieba.clearFieldRead
 import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.referenceIndex
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
-import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
 val hideImageViewerAdsPatch = patch(
@@ -25,21 +26,20 @@ val hideImageViewerAdsPatch = patch(
     category("Ads")
 
     execute {
-        val helper = "Lcom/baidu/tieba/ad/under/utils/SplashForbidAdHelperKt;"
+        // The constructor defaults this flag to true. Suppress the reads, including the scroll listener.
         val viewer = mutableClassDefBy("Lcom/baidu/tieba/image/ImageViewerActivity;")
-        val init = viewer.methods.single {
-            it.hasString("need_request_ad") && it.calls(helper)
+        val save = viewer.methods.single { it.name == "onSaveInstanceState" && it.hasString("need_request_ad") }
+        val key = save.referenceIndex(Opcode.CONST_STRING, "need_request_ad")
+        val read = save.instructions[key - 1]
+        val field = read.getReference<FieldReference>()!!
+        check(read.opcode == Opcode.IGET_BOOLEAN && field.definingClass == viewer.type)
+        val requests = viewer.methods.filter { method ->
+            method != save && method.instructionsOrNull?.any {
+                it.opcode == Opcode.IGET_BOOLEAN && it.getReference<FieldReference>() == field
+            } == true
         }
-        val instructions = checkNotNull(init.implementation).instructions
-        val call = instructions.indices.single {
-            instructions[it].getReference<MethodReference>()?.definingClass == helper
-        }
-        val guard = instructions[call - 1]
-        val forbid = instructions[call + 2]
-        check(guard.opcode == Opcode.IF_EQZ && forbid.opcode == Opcode.IF_NEZ)
-        val skip = (guard as BuilderOffsetInstruction).target
-        check(skip.location == (forbid as BuilderOffsetInstruction).target.location)
-        init.replaceInstruction(call - 1, BuilderInstruction20t(Opcode.GOTO_16, skip))
+        check(requests.isNotEmpty()) { "Missing image viewer ad requests" }
+        requests.forEach { it.clearFieldRead(field.toString(), Opcode.IGET_BOOLEAN) }
 
         classDefByStrings("recom_live_list").flatMap { it.methods }.single {
             it.returnType == "V" && it.parameterTypes == listOf("Lorg/json/JSONObject;") &&

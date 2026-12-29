@@ -34,13 +34,11 @@ val hidePromotionalRedDotsPatch = patch(
 
         val strip = "homepage/framework/indicator/PagerSlidingTabStrip"
         val draw = tiebaMethod(strip, "onDraw(Landroid/graphics/Canvas;)V")
-        for (setter in listOf("setShowHotTopicRedTip(Z)V", "setYouLiaoTabRedDotShow(I)V")) {
-            val method = tiebaMethod(strip, setter)
-            val flag = checkNotNull(method.implementation).instructions.single {
-                it.opcode == Opcode.IPUT_BOOLEAN || it.opcode == Opcode.IPUT
-            }.getReference<FieldReference>()!!
-            draw.clearFieldRead(flag.toString(), if (flag.type == "Z") Opcode.IGET_BOOLEAN else Opcode.IGET)
-        }
+        val setter = tiebaMethod(strip, "setShowHotTopicRedTip(Z)V")
+        val flag = checkNotNull(setter.implementation).instructions.single {
+            it.opcode == Opcode.IPUT_BOOLEAN
+        }.getReference<FieldReference>()!!
+        draw.clearFieldRead(flag.toString(), Opcode.IGET_BOOLEAN)
 
         val marker = "maintab_member_center_red_tip_"
         val listener = classDefByStrings(marker).single {

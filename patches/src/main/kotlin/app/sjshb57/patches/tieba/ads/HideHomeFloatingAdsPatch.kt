@@ -16,9 +16,10 @@ val hideHomeFloatingAdsPatch = patch(
     category("Ads")
 
     execute {
-        val view = "Lcom/baidu/tbadk/widget/RightFloatLayerView;"
-        mutableClassDefBy(view).methods.single {
-            it.returnType == "Z" && it.parameterTypes.size == 1 && it.calls(view)
+        mutableClassDefBy("Lcom/baidu/tieba/homepage/personalize/PersonalizePageView;").methods.single {
+            it.returnType == "Z" && it.parameterTypes.size == 1 &&
+                it.calls("Lcom/baidu/tbadk/widget/RightFloatLayerView;") &&
+                it.calls("Lcom/baidu/tbadk/widget/RightFloatLayerLottieView;")
         }.returnEarly(false)
     }
 }

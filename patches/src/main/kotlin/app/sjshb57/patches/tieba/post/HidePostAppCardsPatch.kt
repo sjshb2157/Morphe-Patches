@@ -1,12 +1,12 @@
 package app.sjshb57.patches.tieba.post
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
+import app.sjshb57.patches.tieba.postParser
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -22,9 +22,7 @@ val hidePostAppCardsPatch = patch(
     category("Posts")
 
     execute {
-        val parser = mutableClassDefBy("Lcom/baidu/tieba/tbadkcore/data/PostData;").methods.single {
-            it.returnType == "V" && it.parameterTypes == listOf("Ltbclient/Post;", "Lcom/baidu/tbadk/core/data/ThreadData;")
-        }
+        val parser = postParser()
         val instructions = checkNotNull(parser.implementation).instructions
         val index = instructions.indices.single {
             instructions[it].opcode == Opcode.IGET_OBJECT &&

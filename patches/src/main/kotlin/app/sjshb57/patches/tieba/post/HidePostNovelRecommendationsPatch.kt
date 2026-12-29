@@ -4,6 +4,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
+import app.sjshb57.patches.tieba.postParser
 
 @Suppress("unused")
 val hidePostNovelRecommendationsPatch = patch(
@@ -15,7 +16,7 @@ val hidePostNovelRecommendationsPatch = patch(
     category("Posts")
 
     execute {
-        mutableClassDefBy("Lcom/baidu/tieba/tbadkcore/data/PostData;").methods.single {
+        mutableClassDefBy(postParser().definingClass).methods.single {
             it.parameterTypes.isEmpty() && it.returnType == "Ltbclient/NovelRecomCard;"
         }.returnEarly(null)
     }

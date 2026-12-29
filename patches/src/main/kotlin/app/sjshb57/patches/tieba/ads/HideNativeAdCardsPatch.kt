@@ -23,7 +23,7 @@ val hideNativeAdCardsPatch = patch(
     execute {
         val marker = "is_support_lego_ad_style"
         val validate = mutableClassDefBy("Lcom/baidu/tbadk/core/data/AdvertAppInfo;").methods.single {
-            it.name == "isValidate" && it.returnType == "I" && it.parameterTypes.isEmpty() && it.hasString(marker)
+            it.returnType == "I" && it.parameterTypes.isEmpty() && it.hasString(marker)
         }
         val instructions = checkNotNull(validate.implementation).instructions
         val flag = instructions.indexOfFirst { it.getReference<StringReference>()?.string == marker }

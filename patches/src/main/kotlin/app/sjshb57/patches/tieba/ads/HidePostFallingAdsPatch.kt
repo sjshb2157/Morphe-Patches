@@ -4,7 +4,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
-import app.sjshb57.patches.tieba.calls
+import app.sjshb57.patches.tieba.callsMethod
 
 @Suppress("unused")
 val hidePostFallingAdsPatch = patch(
@@ -17,9 +17,8 @@ val hidePostFallingAdsPatch = patch(
 
     execute {
         mutableClassDefBy("Lcom/baidu/tieba/pb/view/PbFallingView;").methods.single {
-            it.returnType == "V" && it.parameterTypes.map(CharSequence::toString) == listOf(
-                "Lcom/baidu/tbadk/data/AdverSegmentData;", "Lcom/baidu/tbadk/TbPageContext;", "I", "Z"
-            ) && it.calls("Ljava/util/concurrent/ConcurrentLinkedQueue;")
+            it.returnType == "V" && it.parameterTypes.drop(1) == listOf("Lcom/baidu/tbadk/TbPageContext;", "I", "Z") &&
+                it.callsMethod("Ljava/util/concurrent/ConcurrentLinkedQueue;", "add")
         }.returnEarly()
     }
 }
