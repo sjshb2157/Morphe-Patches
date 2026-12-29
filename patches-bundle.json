@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-29T05:05:43",
-  "description": "## [1.18.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.17.0...v1.18.0-dev.1) (2026-12-29)\n\n### ✨ New Features\n\n* **百度地图:** 新增地点详情页「更多」分组隐藏补丁 ([b62c3d2](https://github.com/sjshb57/Morphe-Patches/commit/b62c3d2bdda889a7c4e150be5ad912f841487543))",
-  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.18.0-dev.1/patches-1.18.0-dev.1.mpp",
+  "created_at": "2026-12-29T05:29:05",
+  "description": "## [1.18.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.18.0-dev.1...v1.18.0-dev.2) (2026-12-29)\n\n### ✨ New Features\n\n* **百度地图:** 新增地点详情页「大家还在看」隐藏补丁 ([5e5d600](https://github.com/sjshb57/Morphe-Patches/commit/5e5d6003fcdeed2ec8c4a4c6d5b9f405a3414063))",
+  "download_url": "https://github.com/sjshb57/Morphe-Patches/releases/download/v1.18.0-dev.2/patches-1.18.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.18.0-dev.1"
+  "version": "1.18.0-dev.2"
 }
